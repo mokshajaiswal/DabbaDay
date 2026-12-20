@@ -1,0 +1,45 @@
+/* The reminder that goes out an hour before skipping closes, for someone who hasn't opened the app. */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#343a6b}
+body{font-family:'Figtree',system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+svg{display:block}
+.lock{position:relative;isolation:isolate;display:flex;flex-direction:column;height:100%;overflow:hidden}
+.wall{position:absolute;z-index:-1;inset:0;width:100%;height:100%}
+.status{display:flex;justify-content:flex-end;align-items:center;height:46px;padding:8px 22px 0}
+header{display:flex;flex-direction:column;align-items:center;text-align:center}
+.padlock{width:20px;height:20px;margin:4px 0 12px}
+header p{margin:0;font-size:17px;font-weight:500}
+time{font-size:88px;line-height:1.05;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+
+.alert{position:relative;display:flex;align-items:center;gap:12px;margin:auto 12px 22px;padding:14px 16px 15px 14px;border-radius:24px;background:#f3f1f6d9;-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 8px 28px #1f224433;color:#2d2e2d;text-decoration:none;font-size:14px;line-height:1.38}
+.logo{flex:none;width:44px;height:44px;overflow:hidden;border-radius:11px;box-shadow:0 1px 4px #1f22442e}
+.logo img{display:block;width:100%;transform:scale(1.35)} /* the icon file leaves room for a phone to crop it */
+.alert > span{flex:1;min-width:0}
+.alert span span{display:block}
+.alert .from{display:flex;justify-content:space-between;margin-bottom:2px;font-size:12.500px;color:#5f5e69}
+.alert i{font-style:normal}
+.alert strong{display:block;font-size:15.500px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+#alertNote{margin-top:-.500px;color:#46464c;text-wrap:pretty}
+.alert:active{transform:scale(.98)}
+.alert:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+footer{position:relative;display:flex;justify-content:space-between;padding:0 44px calc(40px + env(safe-area-inset-bottom))}
+footer i{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#1f234480;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+footer svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+footer b{position:absolute;left:50%;bottom:calc(9px + env(safe-area-inset-bottom)/3);width:136px;height:5px;margin-left:-68px;border-radius:5px;background:#fff}
+
+/* The screen wakes, then the reminder lands. */
+.wake .wall{animation:wake .7s ease-out backwards}
+.wake .alert{animation:land .7s cubic-bezier(.2,1.1,.3,1) .65s backwards}
+@keyframes wake{from{filter:brightness(.35)}}
+@keyframes land{from{opacity:0;transform:translateY(44px) scale(.9)}}
+/* Tapping it: the card grows into the app, in the colour of the calendar it opens on. */
+.door{position:fixed;z-index:2;background:#f2f2f2}
+
+[data-phone] .status{height:max(12px,env(safe-area-inset-top));padding:0}
+[data-phone] .status svg,[data-phone] footer b{display:none}
+[data-phone] header{padding-top:18px}
+[data-phone] footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+@media(max-width:350px){time{font-size:76px}.alert{margin-inline:10px}footer{padding-inline:32px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}

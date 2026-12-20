@@ -1,0 +1,465 @@
+/* Registered as colours so the whole page can fade between meals. */
+@property --ground{syntax:'<color>';inherits:true;initial-value:#f2f2f2}
+@property --wash{syntax:'<color>';inherits:true;initial-value:#d9e9e0}
+@property --gleam{syntax:'<color>';inherits:true;initial-value:#ffffff38}
+@property --deep{syntax:'<color>';inherits:true;initial-value:#0b5f4a}
+*{box-sizing:border-box}
+:root{
+  --ink:#2d2e2d;--solid:#3a3c3a;--sub:#626262;--card:#fff;--line:#dcdcdc;
+  --marigold:#f4b224;--green:#0b5f4a;--indigo:#363792;
+  --font:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+body{margin:0;background:#e2e2e2;font:400 16px/1.4 var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+button:disabled{cursor:default;opacity:.4}
+h1,h2,p{margin:0}
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.app{width:min(100%,452px);height:100vh;height:100dvh;margin:auto;position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--ground)}
+.app,[data-tone]{--tint:#cfe5d9;--strong:var(--green);--onStrong:#fff;--soft:#465a50; /* grey for small text on the hero, leaning towards its colour */
+  /* Below the top: the surface, quiet fills and the text on them all lean towards the chosen meal. Keep it barely there: felt, not seen. */
+  --ground:#f1f3f2;--wash:#e0e8e4;--deep:#234a3e;--gleam:#ffffff38;transition:--gleam .45s var(--ease),--ground .45s var(--ease),--wash .45s var(--ease),--deep .45s var(--ease)}
+.app[data-meal=breakfast],[data-tone=breakfast]{--tint:#fce7b8;--strong:var(--marigold);--onStrong:#3a2b08;--soft:#63543a;--ground:#f5f3ef;--wash:#efe8d9;--deep:#54421f;--gleam:#ffffff6b}
+.app[data-meal=dinner],[data-tone=dinner]{--tint:#dadcf5;--strong:var(--indigo);--soft:#50516f;--ground:#f2f2f5;--wash:#e4e4ee;--deep:#383962}
+/* In a meal's own sheet the dark grey of the buttons leans towards that meal: still grey, never a colour. */
+[data-tone]{--solid:#33413b}[data-tone=breakfast]{--solid:#453e32}[data-tone=dinner]{--solid:#3b3c4d}
+main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+main::-webkit-scrollbar,#strip::-webkit-scrollbar{display:none}
+
+.status{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;height:46px;padding:6px 28px 0;font:600 16px system-ui,sans-serif;pointer-events:none}
+/* Scrolling content melts away under the clock: each layer is blurrier and shorter than the last, with a wash of the page colour on top.
+   --off runs from 0 to 1 over the first few pixels of scrolling. Opacity sits on the layers because on a parent it would switch their blur off. */
+.app[data-meal] .status{background:none}
+.app[data-meal] .status::before{content:none}
+.blur,.veil{position:absolute;z-index:-1;inset:0 0 auto;height:72px;opacity:var(--off,0)}
+.blur{-webkit-backdrop-filter:blur(var(--b));backdrop-filter:blur(var(--b));-webkit-mask:linear-gradient(#000 var(--from),#0000 var(--to));mask:linear-gradient(#000 var(--from),#0000 var(--to))}
+.blur:nth-child(1){--b:1px;--from:76%;--to:100%}
+.blur:nth-child(2){--b:2px;--from:60%;--to:90%}
+.blur:nth-child(3){--b:4px;--from:44%;--to:78%}
+.blur:nth-child(4){--b:10px;--from:26%;--to:64%}
+.veil{background:var(--tint);-webkit-mask:linear-gradient(#000000e6 40%,#000000a6 62%,#0000003d 82%,#0000);mask:linear-gradient(#000000e6 40%,#000000a6 62%,#0000003d 82%,#0000);transition:background-color .45s var(--ease)}
+:is(.past,.managing,.profiling) .veil{background:var(--ground)}
+
+/* Today: a pastel of the dabba's lid. The lid's full colour is kept for the delivery, the actions and the chosen meal. */
+.hero{position:relative;isolation:isolate;overflow:hidden;height:357px;padding:51px 20px 16px;border-radius:0 0 32px 32px;display:flex;flex-direction:column;background:var(--tint);transition:background-color .45s var(--ease)}
+header{display:flex;align-items:center;justify-content:space-between;height:44px}
+#hello{position:relative;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;letter-spacing:-.01em}
+#hello::after{content:'';position:absolute;inset:-7px -10px -7px -7px}
+#hello img{width:34px;height:34px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px #2d2e2d24}
+.round{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;position:relative}
+.round .icon{width:22px;height:22px;stroke-width:1.700}
+#alerts{width:40px;height:40px;background:color-mix(in srgb,var(--tint) 62%,#fff)}
+#alerts::before{content:'';position:absolute;inset:-4px}
+#alerts .icon{width:20px;height:20px}
+#alerts:not(.read)::after{content:'';position:absolute;right:9px;top:8px;width:8px;height:8px;border-radius:50%;background:#ff6a3d;border:2px solid color-mix(in srgb,var(--tint) 62%,#fff);transition:border-color .45s var(--ease)}
+/* The words sit a touch above the middle of the dabba beside them. */
+#now{margin-top:22px;flex:1;min-height:0;display:flex;flex-direction:column;align-items:flex-start}
+h1{font-size:clamp(22px,6.1vw,26px);line-height:1.24;font-weight:600;letter-spacing:-.022em}
+h1 b{font-weight:700}
+.at{display:flex;align-items:baseline;gap:7px;margin-top:1px}
+/* Barely taller than the text, so the sentence keeps its line spacing; the tappable area is still 44px. */
+.time{position:relative;display:flex;align-items:center;gap:7px;height:34px;padding:0 10px 0 9px;border-radius:11px;background:color-mix(in srgb,var(--tint) 62%,#fff);letter-spacing:inherit}
+.time::after{content:'';position:absolute;inset:-7px -6px -3px}
+.time .icon{width:16px;height:16px;stroke-width:2;color:var(--strong)}
+.wait{margin-top:12px;font-size:14px;font-weight:500;color:var(--soft)}
+.link{position:relative;font-weight:600;color:var(--strong)}
+.link .icon{width:14px;height:14px;margin-left:4px;vertical-align:-2px;color:#dc4a41}
+.link::after{content:'';position:absolute;inset:-8px -12px -16px}
+[data-meal=breakfast] .link{color:#7d5200}
+.trip{position:relative;display:flex;align-items:center;gap:6px;width:calc(100% - min(38vw,152px) - 4px);height:36px;margin-top:auto;margin-bottom:26px}
+.road{flex:1;height:6px;border-radius:6px;background:#fffc;overflow:hidden}
+.road i{display:block;width:calc(var(--done)*100%);height:100%;border-radius:6px;background:var(--strong)}
+.end,.rider{display:grid;place-items:center;border-radius:50%}
+.end{width:32px;height:32px;background:#fffc;color:#dc4a41} /* only a donated meal has one: a heart */
+.end .icon{width:17px;height:17px}
+.rider{position:absolute;left:calc(var(--done)*(100% - 36px));width:36px;height:36px;background:var(--strong);color:var(--onStrong)}
+.end + .rider{left:calc(var(--done)*(100% - 74px))}
+.rider .icon{width:23px;height:23px;stroke-width:1.600}
+.go .rider{animation:ride 1.1s var(--ease) .15s backwards}
+.go .road i{animation:fill 1.1s var(--ease) .15s backwards}
+@keyframes ride{from{left:0}}
+@keyframes fill{from{width:0}}
+.done{flex:none;width:34px;height:34px;margin:0 0 10px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--tint) 62%,#fff);color:var(--strong)}
+.done.heart{color:#dc4a41}
+.done.tick{background-color:var(--strong);color:var(--onStrong)} /* delivered is the one solid marker */
+.done .icon{width:22px;height:22px;stroke-width:2.200}
+.eta{display:flex;align-items:center;gap:6px;height:34px;margin-bottom:10px;padding:0 14px;border-radius:99px;background:color-mix(in srgb,var(--tint) 62%,#fff);font-size:14px;color:var(--soft)}
+.eta b{font-weight:600;color:var(--ink)}
+.done.go{animation:pop .45s var(--ease) .1s backwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.dish{position:absolute;z-index:-1;right:-18px;bottom:82px;width:min(38vw,152px);aspect-ratio:708/756}
+[data-meal=breakfast] :is(.time .icon,.done:not(.heart,.tick)){color:#9a6500}
+.dish img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.dish .cast{filter:brightness(0);opacity:.1;transform-origin:50% 97%;transform:skewX(28deg) scaleY(.3)}
+.dish.in{animation:serve .5s var(--ease)}
+@keyframes serve{from{transform:translateX(70px) rotate(5deg);opacity:0}}
+.today{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:20px;background:#ffffff8c}
+.today button{min-height:56px;padding:0 4px;border-radius:16px;font-size:15px;line-height:1.2;font-weight:500;transition:color .26s,transform .18s var(--ease)}
+.today button:active{transform:scale(.97)}
+.today small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--soft);opacity:.84;transition:color .26s,opacity .26s} /* as quiet as it can go and still be easy to read */
+.today [aria-pressed=true] small{color:var(--onStrong);opacity:.74}
+[data-meal=breakfast] .today [aria-pressed=true] small{opacity:.8}
+.today [aria-pressed=true]{color:var(--onStrong)}
+/* One highlight behind all three tabs: it slides to the chosen meal and takes on its colour along the way. */
+.today::before{content:'';position:absolute;z-index:-1;inset:4px auto 4px 4px;width:calc((100% - 16px)/3);border-radius:16px;background:linear-gradient(var(--gleam),color-mix(in srgb,var(--gleam) 37%,#fff0) 24%,#fff0 56%) var(--strong);transform:translateX(calc(var(--at,0)*(100% + 4px)));transition:transform .42s cubic-bezier(.45,.05,.15,1),background-color .34s ease-in-out,box-shadow .34s}
+/* Solid pieces catch light from above, like the enamel lids: a bright top edge, a soft sheen, a little weight below. */
+.rider,.tick{background-image:linear-gradient(#ffffff38,#ffffff14 24%,#fff0 56%)}
+.rider,.tick{box-shadow:inset 0 1px 0 #ffffff85,0 1px 2px #1a1a1a29,0 3px 8px #1a1a1a1f}
+[data-meal=breakfast] :is(.rider,.tick){background-image:linear-gradient(#ffffff6b,#ffffff29 24%,#fff0 56%)}
+[data-meal=breakfast] :is(.rider,.tick){box-shadow:inset 0 1px 0 #ffffffd6,0 1px 2px #6b430029,0 3px 8px #6b430024}
+/* The toggle lies on near-white, which would swallow a white edge. A hairline of its own colour goes round it first, and the light sits just inside. */
+.today::before{box-shadow:inset 0 0 0 1px var(--strong),inset 0 2.500px 0 #ffffff80,0 1px 2px #1a1a1a29,0 3px 8px #1a1a1a1f}
+[data-meal=breakfast] .today::before{box-shadow:inset 0 0 0 1px var(--strong),inset 0 2.500px 0 #ffffffc4,0 1px 2px #6b430029,0 3px 8px #6b430024}
+
+/* Plan */
+.plan{padding:8px 0 16px}
+#month{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:8px 20px 13px}
+#month h2{font-size:17px}
+/* A quiet pill opposite a title: Manage on home, Pause meals on the Manage page. */
+.chip{position:relative;flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 11px;border-radius:99px;background:var(--card);font-size:13px;font-weight:500}
+.chip::after{content:'';position:absolute;inset:-4px}
+.chip .icon{width:17px;height:17px;stroke-width:2}
+h2{font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+#strip{position:relative;display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:-8px 0 -12px;padding:10px 20px 14px}
+#strip button{transition:background-color .2s;flex:0 0 58px;height:72px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.2;color:var(--sub)}
+#strip strong{font-size:17px;font-weight:500;line-height:1.25;color:var(--ink)}
+/* The selected day lifts in white, like the card it opens. Today keeps its tinted fill either way. */
+#strip [aria-pressed=true]{background:var(--card);box-shadow:0 1px 2px #1a1a1a0d,0 4px 10px #1a1a1a0f;color:var(--ink)}
+#strip [aria-pressed=true] strong{font-weight:600}
+#strip .isToday,.cal .isToday{background:var(--wash);color:var(--deep);font-weight:500}
+#strip .isToday strong{color:inherit}
+#strip .isToday[aria-pressed=true],.cal .isToday[aria-pressed=true]{background:color-mix(in srgb,var(--deep) 12%,var(--wash))}
+.isToday i.mark::after{background:color-mix(in srgb,var(--deep) 42%,var(--wash))}
+#strip button:focus-visible{outline-offset:-3px}
+.marks{display:flex;gap:4px;margin-top:4px}
+.mark{flex:none;width:10px;height:10px;display:grid;place-items:center;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+i.mark::after{content:'';width:5px;height:5px;border-radius:50%;background:#c1c1c1}
+.mark.delivered{color:#12805a}
+.mark:is(.skipped,.paused){color:#787878}
+.mark.donated{color:#d0655f}
+
+/* One card per day. The neighbours peek in to show there's more to swipe to. */
+.rail{position:relative;display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 24px}
+#days{margin-top:18px}
+.rail::-webkit-scrollbar{display:none}
+.dragging{scroll-snap-type:none!important;cursor:grabbing;user-select:none}
+.dragging *{pointer-events:none}
+#days [hidden],#strip [hidden]{display:none}
+.day{flex:0 0 100%;scroll-snap-align:center;display:grid}
+.face{min-width:0;padding:24px 20px 10px;border-radius:26px;background:var(--card)}
+.face h2{font-size:16px}
+.until{margin-top:3px;font-size:13px;color:var(--sub)}
+.until strong{color:var(--ink);font-weight:500}
+.timer{color:#b3452f;font-weight:600;font-variant-numeric:tabular-nums}
+.meals{margin-top:8px}
+.meal{position:relative;display:flex;align-items:center;gap:8px;min-height:70px}
+.meal+.meal::before{content:'';position:absolute;left:62px;right:0;top:0;height:1px;background:linear-gradient(90deg,#e3e3e3 25%,#e3e3e300)}
+.slot{flex:1;min-width:0;display:grid;grid-template-columns:48px 1fr;column-gap:14px;align-content:center;text-align:left;line-height:1.3;border-radius:12px}
+.slot :is(img,.gave){grid-area:1/1/3/2}
+.info{position:relative;flex:none;width:34px;height:34px;margin-right:-7px;display:grid;place-items:center;color:var(--strong)}
+.info::after{content:'';position:absolute;inset:-5px}
+.info .icon{width:20px;height:20px;stroke-width:1.700}
+.gave{position:relative;z-index:1;place-self:end;width:22px;height:22px;margin:0 -3px -1px 0;padding:5px;border-radius:50%;background:#fff;color:#dc4a41;box-shadow:0 1px 5px #7a2b2033}
+.slot img{width:48px;height:52px;object-fit:contain;transition:opacity .25s,filter .25s}
+.slot strong{align-self:end;font-size:15px;font-weight:500}
+.slot span{align-self:start;display:flex;align-items:center;font-size:13px;color:var(--sub);white-space:nowrap}
+.slot span .icon{width:11px;height:11px;margin:0 0 0 6px;stroke-width:1.9}
+:is(.skipped,.paused,.pending,.sharing,.donated) img{opacity:.35;filter:grayscale(1)}
+.act{position:relative;min-width:62px;height:34px;padding:0 14px;border-radius:99px;background:var(--ground);font-size:13px;font-weight:500}
+.act::after{content:'';position:absolute;inset:-5px}
+.act .icon{width:13px;height:13px;margin-left:5px;vertical-align:-2px;color:#dc4a41}
+/* The tail of the p makes a centred "Skip" look low, so it sits a touch higher. Restore and Donate have no tails. */
+.meal:not(.skipped,.paused) [data-do=skip]{padding-bottom:1px}
+:is(.skipped,.paused) .act{background:var(--wash);color:var(--deep)}
+.none{padding:2px 0 14px;color:var(--sub);font-size:14px}
+
+/* Suggestions: same width and swipe as the day cards, but flat and tinted so they read as messages, not meals. */
+#tips{position:relative;display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 24px calc(28px + env(safe-area-inset-bottom))}
+#tips::-webkit-scrollbar{display:none}
+.nudge{flex:0 0 100%;scroll-snap-align:center;display:grid}
+.tip{position:relative;min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:20px 120px 18px 20px;border-radius:26px;overflow:hidden}
+.ahead{background:#f6e9d3}.away{background:#d9e7f0}.give{background:#f8e0da}
+.tip h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.tip p{margin:4px 0 14px;font-size:13px;line-height:1.4;color:#4d4d4d}
+.tip button{position:relative;height:34px;margin-top:auto;padding:0 14px;border-radius:99px;background:#fff;font-size:13px;font-weight:500;white-space:nowrap}
+.tip button::after{content:'';position:absolute;inset:-5px}
+.pic{position:absolute;right:18px;top:0;bottom:0;width:92px;display:grid;place-items:center}
+.pic>*{grid-area:1/1}
+.leaf{width:76px;height:84px;padding-top:27px;border-radius:18px;background:#fff;box-shadow:0 1px 2px #5a3a0a1f,0 8px 18px #5a3a0a24;transform:rotate(6deg);position:relative;text-align:center;font-size:38px;line-height:54px;font-weight:600;letter-spacing:-.03em}
+.leaf b{position:absolute;inset:0 0 auto;font-size:12px;line-height:27px;font-weight:600;letter-spacing:.02em;color:#fff;border-radius:18px 18px 0 0;background:linear-gradient(#ffffff38,#fff0 60%) #e4573d;box-shadow:inset 0 1px 0 #ffffff85}
+.away .pic svg{width:84px;height:95px;transform:rotate(-5deg);filter:drop-shadow(0 8px 10px #1f425a2e)}
+.three{position:relative;display:block;width:100px;height:92px}
+.three img{position:absolute;width:56px;height:61px;object-fit:contain;left:0;top:2px}
+.three img:nth-child(2){left:44px}
+.three img:nth-child(3){width:64px;height:70px;left:18px;top:22px}
+.three svg{position:absolute;right:2px;bottom:0;width:30px;height:30px;padding:6.500px;border-radius:50%;background:#fff;color:#dc4a41;box-shadow:0 2px 8px #7a2b2029}
+
+.tip p,.impact p,.steps p{text-wrap:balance}
+
+/* Learn more about donating */
+.impact{display:grid;justify-items:center;padding:10px 0 4px;text-align:center}
+.impact strong{margin-top:14px;font-size:20px;font-weight:600;letter-spacing:-.015em}
+.impact p{margin-top:2px}
+.steps{display:grid;gap:16px;margin:22px 0 0;padding:0;list-style:none}
+.steps li{display:flex;gap:14px}
+.steps .icon{width:22px;height:22px;margin-top:1px;stroke-width:1.700;color:#b8473d}
+.steps strong{font-size:15px;font-weight:600}
+.steps p{margin:1px 0 0;font-size:13px;line-height:1.4}
+
+.shared{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 20px calc(32px + env(safe-area-inset-bottom));padding:24px 16px 24px 24px;border-radius:24px;background:var(--marigold);color:#231900}
+.shared h2{font-size:18px}
+.shared p{margin-top:6px;font-size:14px;line-height:1.35}
+.trio{display:flex;flex:none;padding-left:22px}
+.trio img{width:54px;margin-left:-22px}
+.trio img:nth-child(2){transform:translateY(-5px)}
+
+nav{display:grid;grid-template-columns:1fr 1fr;padding:4px 24px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+nav[hidden],.shared[hidden]{display:none}
+nav button{min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;line-height:1.1;color:var(--sub);border-radius:14px}
+nav .icon{width:22px;height:22px}
+nav [aria-current]{color:var(--ink);font-weight:600}
+nav [aria-current] .icon{fill:currentColor}
+
+/* Sheets */
+dialog{width:min(100% - 24px,428px);max-width:none;max-height:none;overflow:visible;margin:auto auto calc(12px + env(safe-area-inset-bottom));border:0;padding:0;background:none;color:inherit}
+.sheet{max-height:calc(100dvh - 84px);overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:20px;border-radius:30px;background:var(--card)}
+.sheet::-webkit-scrollbar{display:none}
+/* The pill floats above the sheet: tap it or pull down to close. */
+.grab{position:absolute;left:50%;bottom:100%;width:96px;height:36px;transform:translateX(-50%);touch-action:none}
+.grab::before{content:'';position:absolute;left:50%;bottom:9px;width:56px;height:5px;margin-left:-28px;border-radius:5px;background:#ffffff8c}
+.grab:focus-visible{outline:0}
+.grab:focus-visible::before{outline:2px solid #fff;outline-offset:3px}
+.serving,.sheetHead{touch-action:none;user-select:none}
+dialog::backdrop{background:linear-gradient(#2d2e2d80,#2d2e2db3 45%,#2d2e2dcc)} /* darker lower down, where the sheet has to stand out */
+dialog[open]{animation:rise .32s var(--ease)}
+@keyframes rise{from{transform:translateY(60px);opacity:0}}
+.sheetHead{padding-top:4px}
+dialog p{color:var(--sub);margin:8px 0 0;font-size:14px}
+#sheetTitle:focus{outline:none}
+.primary,.second{width:100%;min-height:54px;border-radius:99px;font-weight:500;font-size:15px;margin-top:24px}
+.primary{background:linear-gradient(#ffffff38,#ffffff14 24%,#fff0 56%) var(--solid);color:#fff;box-shadow:inset 0 0 0 1px var(--solid),inset 0 2.500px 0 #ffffff73,0 1px 2px #1a1a1a29,0 3px 8px #1a1a1a1f}
+.primary:disabled{background:var(--solid);box-shadow:none}
+.second{margin-top:6px}
+
+/* A meal's sheet: the dabba on its own pastel, with the time picker resting over it. */
+.serving{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;min-height:210px;margin:-20px -20px 0;padding:24px 144px 42px 22px;background:var(--tint)}
+.serving .tag{align-self:flex-start;margin-bottom:8px;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--tint) 62%,#fff);font-size:13px;white-space:nowrap}
+.tag b{margin-left:2px;font-weight:600;color:var(--ink)}
+.serving h2{margin-top:0;font-size:27px;line-height:1.14;letter-spacing:-.025em;text-wrap:balance}
+.serving p{margin:0;font-size:14px;line-height:1.4;color:var(--soft)}
+.serving h2 + p{margin-top:6px;text-wrap:balance}
+.serving img{position:absolute;right:-8px;bottom:34px;width:142px;pointer-events:none}
+
+.picker{position:relative;margin:-24px -20px 0;padding:24px 20px 0;border-radius:26px 26px 0 0;background:var(--card)}
+.dial{display:flex;align-items:center;justify-content:space-between;text-align:center}
+/* Sits nearer the time than the label: the time carries the weight, so true centre looks high. */
+.dial .round{top:7px;background:var(--wash);color:var(--deep)}
+.dial .round:disabled{opacity:.45}
+.dial output{display:block;font-size:30px;line-height:1.15;font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.dial small{display:block;margin-bottom:2px;font-size:13px;color:var(--sub)}
+.picker input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:12px 0 0;background:none;cursor:pointer;touch-action:pan-y;--fill:calc(14px + (100% - 28px)*var(--at))}
+.picker input::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--strong) var(--fill),var(--wash) 0)}
+.picker input::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--strong) var(--fill),var(--wash) 0)}
+.picker input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border:4px solid #fff;border-radius:50%;background:var(--strong);box-shadow:0 0 0 1px #2d2e2d14,0 2px 8px #2d2e2d33}
+.picker input::-moz-range-thumb{box-sizing:border-box;width:28px;height:28px;border:4px solid #fff;border-radius:50%;background:var(--strong);box-shadow:0 0 0 1px #2d2e2d14,0 2px 8px #2d2e2d33}
+.picker input:focus-visible{outline:2px solid var(--strong);outline-offset:-2px;border-radius:14px}
+.hours{position:relative;height:16px;margin-top:-6px;font-size:12px;line-height:16px;color:var(--sub)}
+.hours span{position:absolute;left:calc(14px + (100% - 28px)*var(--at));transform:translateX(-50%);white-space:nowrap}
+.picker .primary{margin-top:26px}
+
+/* Manage: a page that slides over home. The calendar lies straight on the surface; only the day's meals get a card. */
+.page{position:absolute;inset:0;z-index:2;overflow-y:auto;scroll-padding-top:calc(var(--bar,46px) + 60px);overscroll-behavior:contain;scrollbar-width:none;padding:46px 20px calc(70px + env(safe-area-inset-bottom));background:var(--ground);visibility:hidden;transform:translateX(100%);transition:transform .42s var(--ease),visibility 0s .42s,--ground .45s var(--ease)}
+/* The calendar covers every meal, so it doesn't change with the one chosen on home: a neutral page, with the app's green for anything to tap. */
+#manage{--ground:#f2f2f2;--wash:#dce9e2;--deep:#17513f;--strong:var(--green);--onStrong:#fff;--solid:#33413b}
+#manage .act[data-do=skip]{color:var(--strong)}
+.page::-webkit-scrollbar{display:none}
+main{transition:transform .42s var(--ease)}
+:is(.managing #manage,.profiling #me){visibility:visible;transform:none;transition-delay:0s}
+:is(.managing,.profiling) main{transform:translateX(-24%);visibility:hidden;transition:transform .42s var(--ease),visibility 0s .42s}
+.managing.profiling #manage{transform:translateX(-24%);visibility:hidden;transition:transform .42s var(--ease),visibility 0s .42s}
+.page .round{flex:none;width:36px;height:36px;background:var(--card);transition:background-color .2s}
+.page .round::after{content:'';position:absolute;inset:-4px}
+.page .round:active{background:var(--wash)}
+.page .round .icon{width:20px;height:20px;stroke-width:2}
+.bar{--top:calc(var(--bar,46px) + 4px);position:sticky;z-index:3;top:4px;display:flex;align-items:center;gap:12px;height:44px;margin-top:4px}
+/* The title stays put and the page melts away behind it: the same layers as under the clock, tall enough to clear the buttons. */
+.page .bar :is(.blur,.veil){inset:calc(var(--top)*-1) -20px auto;height:calc(var(--top) + 78px);pointer-events:none}
+.bar .blur:nth-child(1){--from:86%;--to:100%}
+.bar .blur:nth-child(2){--from:76%;--to:96%}
+.bar .blur:nth-child(3){--from:64%;--to:90%}
+.bar .blur:nth-child(4){--from:50%;--to:82%}
+.bar .veil{background:var(--ground);-webkit-mask:linear-gradient(#000000f2 52%,#000000c7 68%,#00000073 82%,#00000026 93%,#0000);mask:linear-gradient(#000000f2 52%,#000000c7 68%,#00000073 82%,#00000026 93%,#0000)}
+.bar h2{font-size:17px}
+.calHead{display:flex;align-items:center;gap:8px;height:44px;margin:8px 0 6px}
+/* Small circles, but each still answers to a 44px square. The two squares meet in the gap without overlapping. */
+.page .calHead .round{width:30px;height:30px}
+.page .calHead .round .icon{width:17px;height:17px}
+.page .calHead .round::after{inset:-7px -5px -7px -9px}
+.page .calHead .round + .round{margin-left:2px}
+.page .calHead .round + .round::after{inset:-7px -9px -7px -5px}
+.calHead strong{flex:1;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px 4px;margin:0 -4px 18px;text-align:center}
+.cal abbr{padding:2px 0 4px;font-size:12px;color:var(--sub);text-decoration:none}
+.cal button{height:46px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;line-height:1.2;font-weight:500;transition:background-color .2s}
+.cal .gone{font-weight:400;color:var(--sub)}
+.cal .marks{margin-top:3px;gap:1px}
+.cal .mark{width:9px;height:9px}
+.cal i.mark::after{width:4px;height:4px}
+/* A guess from past skips: one small badge on the corner of the date. */
+.likely{flex:none;width:14px;height:14px;border-radius:50%;background:linear-gradient(#ffffff5c,#fff0 60%) #f2ad2e;color:#4a2d00;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round}
+.cal button{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none} /* sideways drags choose dates; up and down still scrolls */
+.pausing .cal button:enabled{touch-action:none}
+.pausing .likely{display:none}
+.cal .likely{position:absolute;left:calc(50% + 9px);top:0;box-shadow:0 0 0 1.500px var(--ground)}
+.cal [aria-pressed=true] .likely{box-shadow:0 0 0 1.500px var(--card)}
+.until .likely{margin:0 6px 0 0;vertical-align:-2.500px}
+.cal [aria-pressed=true]{background:var(--card);box-shadow:0 1px 2px #1a1a1a0d,0 4px 10px #1a1a1a12;color:var(--ink);font-weight:600}
+/* Profile */
+.who{display:grid;justify-items:center;padding:22px 0 26px;text-align:center}
+.who img{width:96px;height:96px;border:4px solid #fff;border-radius:50%;box-shadow:0 2px 10px #2d2e2d1f}
+.who h2{margin-top:14px;font-size:22px;letter-spacing:-.02em}
+.who p{margin-top:2px;font-size:14px;color:var(--sub)}
+#plan{display:grid;gap:12px}
+#plan .face{padding:22px 20px}
+#plan p{margin-top:2px;font-size:13px;color:var(--sub)}
+.left{height:8px;margin:16px 0 4px;border-radius:8px;background:var(--wash);overflow:hidden}
+.left i{display:block;height:100%;border-radius:8px;background:var(--strong)}
+.usual{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 0;padding:0;list-style:none;text-align:center;font-size:14px;font-weight:500}
+.usual img{display:block;width:52px;height:56px;margin:0 auto 8px;object-fit:contain}
+.usual span{display:block;margin-top:1px;font-size:13px;font-weight:400;color:var(--sub)}
+#plan .given{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left}
+.given :is(strong,small){display:block}
+.given strong{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.given small{margin-top:2px;font-size:13px;color:var(--sub)}
+.given > .icon{flex:none;width:28px;height:28px;padding:0;color:#dc4a41}
+.purse > .icon{stroke-width:1.700;color:var(--strong)}
+
+/* Pausing: the same calendar, now picking a first and last day. */
+.bar .chip{margin-left:auto}
+.bar .chip .icon{width:16px;height:16px;margin-right:-1px;stroke-width:2.400}
+.pausing .chip{visibility:hidden}.pausing .calHead .round{display:none}
+.cal button:disabled{opacity:.3}
+.cal button:disabled .marks{opacity:0}
+.pausing .cal .isToday{background:none;color:inherit}
+.pausing .cal button{position:relative;isolation:isolate}
+.pausing .cal .in{background:none;box-shadow:none;color:var(--deep)}
+.cal .in::before{content:'';position:absolute;z-index:-2;inset:0 -3px 0 -2px;background:color-mix(in srgb,var(--deep) 7%,var(--wash))}
+.cal .from::before,.cal button.in:nth-child(7n+1)::before{left:0;border-radius:14px 0 0 14px}
+.cal .to::before,.cal button.in:nth-child(7n)::before{right:0;border-radius:0 14px 14px 0}
+.cal button.from.to::before,.cal button.from:nth-child(7n)::before,.cal button.to:nth-child(7n+1)::before{left:0;right:0;border-radius:14px}
+.pausing .cal :is(.from,.to){color:var(--onStrong)}
+.cal :is(.from,.to)::after{content:'';position:absolute;z-index:-1;inset:0;border-radius:14px;background:linear-gradient(#ffffff38,#ffffff14 24%,#fff0 56%) var(--strong);box-shadow:inset 0 1px 0 #ffffff85,0 1px 2px #1a1a1a29,0 3px 8px #1a1a1a1f}
+.cal :is(.from,.to) .mark{color:inherit}
+.cal :is(.from,.to) i.mark::after{background:currentColor;opacity:.6}
+.break{position:relative;padding-bottom:20px}
+.break h2{font-size:22px;letter-spacing:-.025em}
+.break p{margin-top:3px;font-size:14px;color:var(--sub)}
+.case{position:absolute;right:22px;top:16px;width:58px;height:66px;transform:rotate(7deg);filter:drop-shadow(0 5px 7px #1f425a2b)}
+.break ul{display:grid;gap:9px;margin:22px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.4}
+.break li{display:flex;gap:10px}
+.break li .icon{width:19px;height:19px;stroke-width:1.800;color:var(--strong)}
+.break .primary{margin-top:22px}
+.pausing #break{animation:swap .3s var(--ease)}
+#hint{font-size:13px;color:var(--sub)}
+#chosen{margin:0 -20px} /* reaches the screen edges so the neighbours can peek in */
+#chosen,#break{scroll-margin-bottom:70px} /* leaves room for a message under the card */
+#break{margin:0 4px}
+.pausing #chosen{display:none}
+@keyframes swap{from{transform:translateY(8px);opacity:.3}}
+
+#toast{position:absolute;z-index:3;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:8px 8px 8px 18px;border-radius:18px;background:var(--solid);color:#fff;font-size:14px;line-height:1.3;visibility:hidden;opacity:0;transform:translateY(16px);transition:.25s var(--ease)}
+#toast.show{visibility:visible;opacity:1;transform:none}
+#toast button{min-height:44px;padding:0 14px;font-weight:700;color:#ffc94d}
+
+/* Donating: the meal as a gift, hearts drifting up around it, then a thank you in the same place. */
+.gift{display:grid;place-items:center;min-height:0;padding:22px 0 40px}
+.gift span{position:relative;animation:gift .5s var(--ease) backwards}
+.gift img{position:static;display:block;width:168px}
+.gift span svg{position:absolute;right:-6px;bottom:2px;width:46px;height:46px;padding:11px;border-radius:50%;background:#fff;color:#dc4a41;box-shadow:0 2px 10px #7a2b202e}
+.float{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);color:#dc4a41;opacity:var(--o);rotate:var(--r);animation:drift 3.6s ease-in-out var(--d) infinite alternate}
+.float:nth-child(1){--x:13%;--y:30%;--s:18px;--o:.55;--r:-14deg;--d:0s}
+.float:nth-child(2){--x:21%;--y:56%;--s:11px;--o:.35;--r:10deg;--d:-1.2s}
+.float:nth-child(3){--x:24%;--y:12%;--s:12px;--o:.4;--r:8deg;--d:-2.1s}
+.float:nth-child(4){--x:75%;--y:13%;--s:14px;--o:.45;--r:-8deg;--d:-.7s}
+.float:nth-child(5){--x:84%;--y:34%;--s:19px;--o:.55;--r:14deg;--d:-2.8s}
+.float:nth-child(6){--x:80%;--y:59%;--s:10px;--o:.35;--r:-10deg;--d:-1.7s}
+.offer{text-align:center}
+.offer h2{margin-top:-8px;font-size:22px;line-height:1.2;letter-spacing:-.025em}
+.offer p{max-width:290px;margin:6px auto 0;line-height:1.45;text-wrap:balance}
+.tally{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px;font-size:14px}
+.tally b{font-weight:600}
+.tally span{display:flex;gap:5px;color:#dc4a41}
+.tally .icon{width:20px;height:20px}
+.tally .icon:last-child{opacity:.28} /* the one this meal would fill */
+.offer .primary{margin-top:22px}
+.offer small{display:block;margin-top:2px;font-size:12px;color:var(--sub)}
+.thanked .tally .icon:last-child{opacity:1;animation:beat .6s var(--ease) .15s backwards}
+.thanked .gift span svg{animation:beat .6s var(--ease)}
+.thanked .float{animation:lift 1.5s ease-out both;animation-delay:calc(var(--d)*-.15)}
+@keyframes gift{from{transform:translateY(16px) scale(.94);opacity:0}}
+@keyframes drift{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
+@keyframes beat{0%{transform:scale(.5)}55%{transform:scale(1.28)}}
+@keyframes lift{0%{transform:translateY(46px) scale(.5);opacity:0}45%{opacity:1}}
+
+.offer h2 span{display:block;margin-bottom:3px;font-size:14px;font-weight:400;letter-spacing:0;color:var(--sub)}
+.offer .total{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:12px}
+.total .icon{width:13px;height:13px;color:#dc4a41}
+
+/* Skipping: slide to confirm, then the dabba closes up and the meal joins the balance. */
+.offer .steps{gap:14px;margin-top:26px;padding:0 6px;text-align:left}
+.offer .steps p{max-width:none;margin:1px 0 0;line-height:1.4}
+.offer .steps .icon{color:var(--deep)}
+.slide{--by:0px;--gone:0;position:relative;display:block;width:100%;height:58px;margin-top:24px;border-radius:99px;background:var(--wash);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.slide::before{content:'';position:absolute;inset:0 auto 0 0;width:calc(var(--by) + 58px);border-radius:99px;background:var(--strong);opacity:calc(var(--gone)*.9);transition:width .32s var(--ease),opacity .32s}
+.slide span{position:relative;display:block;padding-left:34px;font-size:15px;font-weight:500;color:#0000;background:linear-gradient(100deg,var(--deep) 42%,color-mix(in srgb,var(--deep) 35%,var(--wash)) 50%,var(--deep) 58%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;opacity:calc(1 - var(--gone)*2.2);animation:glint 2.8s linear infinite}
+.slide i{position:absolute;left:5px;top:5px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;color:#fff;background:linear-gradient(#ffffff38,#ffffff14 24%,#fff0 56%) var(--solid);box-shadow:inset 0 0 0 1px var(--solid),inset 0 2.500px 0 #ffffff73,0 2px 6px #1a1a1a33;transform:translateX(var(--by));transition:transform .32s var(--ease)}
+.slide i .icon{width:20px;height:20px;stroke-width:2.200}
+.slide.held{cursor:grabbing}
+.slide.held :is(i,span),.slide.held::before{transition:none}
+.slide:focus-visible{outline-offset:3px}
+.slide + .second{margin-top:4px}
+.pack img:nth-child(2){position:absolute;left:50%;bottom:0;width:132px;margin-left:-66px;opacity:0}
+.pack::before{content:'';position:absolute;left:50%;top:56%;width:150px;height:150px;margin:-75px;border:2px solid var(--strong);border-radius:50%;opacity:0}
+.pack b{position:absolute;right:8px;bottom:2px;width:42px;height:42px;display:grid;place-items:center;border:3px solid #fff;border-radius:50%;background:linear-gradient(#ffffff38,#ffffff14 24%,#fff0 56%) var(--strong);color:var(--onStrong);box-shadow:0 2px 8px #2d2e2d2e;opacity:0}
+.gift .pack svg{position:static;width:22px;height:22px;padding:0;border-radius:0;background:none;color:inherit;box-shadow:none;stroke-width:2.400}
+.plusOne{position:relative;display:inline-flex;align-items:center;gap:3px;margin-top:18px;padding:9px 10px 9px 16px;border-radius:99px;background:var(--wash);font-size:13px;color:var(--deep)}
+.plusOne::after{content:'';position:absolute;inset:-4px 0}
+.plusOne .icon{width:15px;height:15px;stroke-width:2.200;opacity:.75}
+.plusOne b{font-weight:700}
+.packed .pack img:first-child{opacity:0;animation:clear .3s ease-in}
+.packed .pack img:nth-child(2){opacity:1;animation:shut .62s cubic-bezier(.3,.7,.3,1) .16s backwards}
+:is(.packed,.served) .pack::before{animation:ring .8s ease-out .46s backwards}
+:is(.packed,.served) .pack b{opacity:1;animation:stamp .5s var(--ease) .66s backwards}
+:is(.packed,.served) .pack b svg{stroke-dasharray:26;animation:draw .34s ease-out .84s backwards}
+:is(.packed,.served) h2{animation:settle .42s var(--ease) .34s backwards}
+:is(.packed,.served) .offer p{animation:settle .42s var(--ease) .42s backwards}
+.packed .plusOne{animation:stamp .5s var(--ease) 1.02s backwards}
+:is(.packed,.served) :is(.primary,.second){animation:settle .42s var(--ease) .56s backwards}
+/* Restoring runs it the other way: the faded, closed dabba gives way to the open one. */
+.resting img:first-child{opacity:0}
+.pack.resting img:nth-child(2){opacity:.5;filter:grayscale(.85)}
+.served .resting img:first-child{opacity:1;animation:serveUp .6s var(--ease) .16s backwards}
+.served .pack.resting img:nth-child(2){opacity:0;animation:wake .34s ease-in}
+/* A new delivery time: the same tick, sooner, since this one only stays a moment. */
+.saved .offer{padding-bottom:14px}
+.saved h2{text-wrap:balance}
+.saved .gift .pack{animation:none;transform-origin:0 0}
+.saved .pack::before{animation-delay:.22s}
+.saved .pack b{animation-delay:.3s}
+.saved .pack b svg{animation-delay:.46s}
+.saved h2{animation-delay:.1s}
+.saved .offer p{animation-delay:.16s}
+@keyframes glint{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes clear{from{opacity:1}to{opacity:0;transform:translateY(6px) scale(.94)}}
+@keyframes shut{0%{opacity:0;transform:translateY(-34px) scale(1.04)}45%{opacity:1}58%{transform:none}72%{transform:translateY(3px) scale(1.06,.93)}88%{transform:translateY(-3px) scale(.98,1.03)}}
+@keyframes wake{0%{opacity:.5;filter:grayscale(.85)}55%{opacity:1;filter:none}100%{opacity:0;filter:none;transform:scale(1.06)}}
+@keyframes serveUp{from{opacity:0;transform:translateY(8px) scale(.86)}}
+@keyframes ring{0%{opacity:.5;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes stamp{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.12)}}
+@keyframes draw{from{stroke-dashoffset:26}}
+@keyframes settle{from{opacity:0;transform:translateY(10px)}}
+
+@media(max-width:350px){.dish{right:-28px}.hero,#strip{padding-inline:14px}.rail,#tips{padding-inline:18px}#chosen{margin-inline:-14px}.tip{padding-right:108px}.pic{right:12px}.face{padding-inline:16px}#month{margin-inline:14px}.shared{margin-inline:14px}h1{font-size:21px}.serving{padding-right:126px}.serving h2{font-size:22px}.serving img{width:126px}.gift{padding:14px 0 30px}.gift img{width:116px}.pack img:nth-child(2){width:96px;margin-left:-48px}.slide{margin-top:20px}.time{height:30px;padding:0 9px 0 8px}.time::after{inset-block:-10px -4px}.page{padding-inline:14px}.page .bar :is(.blur,.veil){inset-inline:-14px}.cal{column-gap:1px}.cal .marks{gap:0}.cal .mark{width:8px;height:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

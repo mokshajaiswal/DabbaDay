@@ -1,0 +1,14 @@
+/* A design opened on a real phone. phone.js sets data-phone; the board's framed previews never get it. */
+[data-phone]{--bar:max(12px,env(safe-area-inset-top))}
+[data-phone],[data-phone] body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+[data-phone] body{background:#cfe5d9;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+[data-phone] body:has([data-meal=breakfast].app){background:#fce7b8}
+[data-phone] body:has([data-meal=dinner].app){background:#dadcf5}
+[data-phone] body:has(.profiling){background:#f1f3f2}
+[data-phone] body:has(.managing){background:#f2f2f2}
+[data-phone] .app{width:100%}
+[data-phone] .status{height:var(--bar);padding:0}
+[data-phone] .status > :is(span,svg){display:none}
+[data-phone] :is(.blur,.veil){height:calc(var(--bar) + 26px)}
+[data-phone] .hero{margin-top:calc(var(--bar) - 46px)} /* 46px is the height of the drawn status bar */
+[data-phone] .page{padding-top:var(--bar)}

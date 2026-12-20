@@ -1,0 +1,37 @@
+/* How the coloured top meets the page. The board's options menu switches data-edge on <html>.
+   --tabs is where the meal tabs end, so nothing above the edge moves between styles. */
+[data-edge=up]{--foot:16px}
+[data-edge=down]{--foot:52px}
+[data-edge=blur]{--foot:96px}
+[data-edge] .hero{height:calc(var(--tabs) + var(--foot));padding-bottom:var(--foot);border-radius:0}
+[data-edge] .dish{bottom:calc(var(--foot) + var(--lift,66px))}
+[data-edge] .plan{position:relative;margin-top:0;border-radius:0;background:none;box-shadow:none}
+
+/* Upward curve: the colour is a card with rounded lower corners. */
+[data-edge=up] .hero{border-radius:0 0 32px 32px}
+
+/* Downward curve: the days sit on a sheet resting over the colour. */
+[data-edge=down] .plan{margin-top:-32px;border-radius:32px 32px 0 0;background:var(--ground);box-shadow:0 -4px 16px #1a1a1a0f;clip-path:inset(-20px 0 0)} /* no shadow under the sheet when the page is short */
+
+/* Blurred off: the colour melts into the page behind the tabs and the month. */
+[data-edge=blur] .plan{margin-top:-96px;isolation:isolate}
+[data-edge=blur] .plan::before{content:'';position:absolute;z-index:-1;inset:93px 0 auto;height:6px;background:var(--ground)} /* hides the seam where the colour ends */
+[data-edge=blur] .hero::after{content:'';position:absolute;z-index:-2;inset:auto 0 0;height:270px;background:linear-gradient(color-mix(in srgb,var(--ground) 0%,transparent),color-mix(in srgb,var(--ground) 8%,transparent) 14%,color-mix(in srgb,var(--ground) 30%,transparent) 32%,color-mix(in srgb,var(--ground) 60%,transparent) 52%,color-mix(in srgb,var(--ground) 86%,transparent) 72%,var(--ground) 92%)}
+[data-edge=blur] .today{background:#ffffffb3}
+[data-edge=blur] .status{background:none}
+[data-edge=blur] .status::before{content:'';position:absolute;z-index:-1;inset:0 0 -18px;background:var(--tint);-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000);transition:background-color .45s var(--ease)}
+[data-edge=blur] .past .status::before{background:var(--ground)}
+
+/* A meal's sheet follows the same choice: its colour melts into the white instead of ending at a rounded panel. */
+[data-edge=blur] .serving{background:linear-gradient(color-mix(in srgb,var(--tint) 100%,var(--card)) 34%, color-mix(in srgb,var(--tint) 92%,var(--card)) 44%, color-mix(in srgb,var(--tint) 70%,var(--card)) 57%, color-mix(in srgb,var(--tint) 40%,var(--card)) 71%, color-mix(in srgb,var(--tint) 14%,var(--card)) 84%, color-mix(in srgb,var(--tint) 0%,var(--card)) 95%)}
+[data-edge=blur] .picker{border-radius:0;background:none}
+
+/* Without the row of dates, people swipe the day cards or pick a day from the month. */
+[data-dates=hidden] #strip{display:none}
+[data-dates=hidden] #days{margin-top:4px}
+
+/* Typeface. Only the chosen one is downloaded. */
+[data-font=figtree]{--font:'Figtree',system-ui,sans-serif}
+[data-font=instrument]{--font:'Instrument Sans',system-ui,sans-serif}
+[data-font=onest]{--font:'Onest',system-ui,sans-serif}
+[data-font=anek]{--font:'Anek Latin',system-ui,sans-serif}
