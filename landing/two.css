@@ -839,7 +839,7 @@ p.plusOne::after{content:none}
 @media (prefers-reduced-motion:no-preference){.remMode[aria-checked=true] .ring{animation:ringing 1.6s ease-in-out infinite}}
 @keyframes ringing{0%,60%,100%{rotate:0deg}10%,30%,50%{rotate:-14deg}20%,40%{rotate:14deg}}
 /* Plain balance page: where each part of the balance came from. */
-.creditRows li{min-height:60px;gap:16px}
+.creditRows li{min-height:60px;padding:14px 0;gap:16px} /* a little air above and below each meal */
 #balanceDetails .creditCard{padding:26px 24px 16px} /* the last row's own height pads the bottom, so it needs less */
 .creditCard .creditRows{margin-top:10px}
 .creditRows li>b{flex:none;font-size:14px;font-weight:600;color:var(--deep)}

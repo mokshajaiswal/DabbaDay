@@ -94,6 +94,14 @@ if(current < 0) current = 2
 const when = ({offset, index}) => offset || Math.sign(index - TODAY)
 const art = (m, open) => `assets/${names[m].toLowerCase()}-${open ? 'open' : 'closed'}.png`
 const glossyCards = new URLSearchParams(location.search).get('card-art') === 'glossy'
+// The meal tiffins on the day cards, the calendar, Profile and the balance: realistic photos by default, or the illustrated set.
+// The board's design options switch it (data-tiffins on <html>), as does ?tiffins=illustrated.
+const illustrated = () => document.documentElement.dataset.tiffins === 'illustrated'
+function redrawTiffins(){
+  render()
+  if(app.classList.contains('profiling')) renderProfile()
+  if(app.classList.contains('balancing')) renderBalance()
+}
 const visualExploration = new URLSearchParams(location.search).get('iteration') === '04'
 // The meal balance page now lives in Rough work only (?balance-page). Without it, mentions of the balance are plain text.
 const balancePageOn = new URLSearchParams(location.search).has('balance-page')
@@ -208,7 +216,7 @@ function dayCard(offset, index){
       const extra = status ? '' : ` data-do="time" data-m="${m}" aria-label="${name}, ${meal.time}. Change time"`
       const open = time > 0 && !closed(offset, index)
       const action = open ? (status ? 'Restore' : 'Skip') : '' // meals are donated from home, not from the day cards
-      const picture = glossyCards
+      const picture = illustrated()
         ? `<i class="glossy-tiffin ${name.toLowerCase()}" aria-hidden="true"></i>`
         : `<img src="${art(m, status === 'Delivered')}" alt="" draggable="false">`
       return `<div class="meal ${status.toLowerCase()}">
@@ -959,7 +967,7 @@ function renderProfile(){
     <button data-do="balance" class="face given purse"><span><strong>${back ? `${back} meal${back === 1 ? '' : 's'}` : 'No meals'} in your balance${icon('right')}</strong><small>${back ? `Worth ${credit(back)}` : 'Meals you skip in time land here'}</small></span>${icon('wallet')}</button>
     <div class="face"><h2>Meal delivery preferences</h2>
       <ul class="meal-times">${names.map((name, m) => `<li>
-        ${glossyCards ? `<i class="glossy-tiffin ${name.toLowerCase()}" aria-hidden="true"></i>` : `<img src="${art(m, false)}" alt="" draggable="false">`}
+        ${illustrated() ? `<i class="glossy-tiffin ${name.toLowerCase()}" aria-hidden="true"></i>` : `<img src="${art(m, false)}" alt="" draggable="false">`}
         <strong>${name}</strong>
         <button data-pref="time" data-m="${m}" aria-label="Edit ${name.toLowerCase()} time, currently ${usual[m]}">${usual[m]}${icon('edit')}</button>
       </li>`).join('')}</ul></div>
@@ -1005,7 +1013,7 @@ function renderPlainBalance(){
   const date = index => format(dateOf(0, index), {weekday:'short', day:'numeric', month:'short'})
   const breaks = pauses.map(one => ({one, meals:pausedIn(one)})).filter(({meals}) => meals.length)
   const inBreak = index => breaks.some(({one}) => index >= one.from && index <= one.to)
-  const tiffin = (m, name, kind) => `<span class="creditArt">${glossyCards ? `<i class="glossy-tiffin ${name.toLowerCase()}"></i>` : `<img src="${art(m, false)}" alt="">`}<b class="${kind}">${icon(kind)}</b></span>`
+  const tiffin = (m, name, kind) => `<span class="creditArt">${illustrated() ? `<i class="glossy-tiffin ${name.toLowerCase()}"></i>` : `<img src="${art(m, false)}" alt="">`}<b class="${kind}">${icon(kind)}</b></span>`
   const rows = [
     ...all.filter(({meal, index}) => meal.status === 'Skipped' || !inBreak(index)).map(({meal, m, index}) => ({at:index + m / 10, art:tiffin(m, meal.name, 'skipped'), title:`${meal.name}, ${date(index)}`, text:meal.status === 'Paused' ? 'Paused' : 'Skipped', n:1})),
     ...breaks.map(({one, meals}) => ({at:one.from, art:tiffin(1, 'Lunch', 'paused'), title:`Paused, ${span(one)}`, text:count(meals.length), n:meals.length}))
