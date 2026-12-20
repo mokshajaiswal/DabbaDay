@@ -267,18 +267,11 @@ i.mark::after{content:'';width:5px;height:5px;border-radius:50%;background:#c1c1
 .tip button::after{content:'';position:absolute;inset:-5px}
 .pic{position:absolute;right:18px;top:0;bottom:0;width:92px;display:grid;place-items:center}
 .pic>*{grid-area:1/1}
-.glossy-tip:is(.away,.give) .pic{mix-blend-mode:multiply}
-.glossy-tip:is(.away,.give) .pic::before{
-  content:'';
-  width:92px;
-  height:96px;
-  background:url(assets/glossy-banner-art.png) no-repeat var(--banner-position) / var(--banner-width) auto;
-  filter:brightness(1.1);
-  transform:scale(var(--banner-scale));
-}
-.glossy-tip.away{--banner-position:-91px center;--banner-width:282px;--banner-scale:1.48}
-.glossy-tip.give{--banner-position:-162px top;--banner-width:256px;--banner-scale:1.42;padding-right:144px}
+.glossy-tip:is(.away,.give) .pic{grid-template-columns:minmax(0,1fr)}
+.glossy-tip.away .pic img{display:block;width:94px;height:135px;object-fit:contain}
+.glossy-tip.give{padding-right:144px}
 .glossy-tip.give .pic{right:30px}
+.glossy-tip.give .pic img{width:128px;height:auto}
 .leaf{width:76px;height:84px;padding-top:27px;border-radius:18px;background:#fff;box-shadow:0 1px 2px #5a3a0a1f,0 8px 18px #5a3a0a24;transform:rotate(6deg);position:relative;text-align:center;font-size:38px;line-height:54px;font-weight:600;letter-spacing:-.03em}
 .leaf b{position:absolute;inset:0 0 auto;font-size:12px;line-height:27px;font-weight:600;letter-spacing:.02em;color:#fff;border-radius:18px 18px 0 0;background:linear-gradient(#ffffff38,#fff0 60%) #e4573d;box-shadow:inset 0 1px 0 #ffffff85}
 .glossy-tip .leaf{
@@ -303,8 +296,7 @@ i.mark::after{content:'';width:5px;height:5px;border-radius:50%;background:#c1c1
 .impact{display:grid;justify-items:center;padding:10px 0 4px;text-align:center}
 .impact strong{margin-top:14px;font-size:20px;font-weight:600;letter-spacing:-.015em}
 .impact p{margin-top:2px}
-/* The donated tiffins from the home banner's art, cut from the same sheet. Brightened so its cream ground disappears into white. */
-.giveArt{display:block;width:180px;height:126px;background:url(assets/glossy-banner-art.png) no-repeat -329px -33px / 514px auto;mix-blend-mode:multiply;filter:brightness(1.07)}
+.giveArt{display:block;width:180px;height:126px;object-fit:contain}
 .srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .steps{display:grid;gap:16px;margin:22px 0 0;padding:0;list-style:none}
 .steps li{display:flex;align-items:flex-start;gap:14px}

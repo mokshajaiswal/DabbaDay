@@ -1166,6 +1166,8 @@ const tips = $('#tips'), nudges = cards(tips)
 const SHARED = donatedOn.length // meals donated before today; 0 shows the first-time message instead
 const shared = () => SHARED + today.filter(meal => meal.status === 'Donated').length
 const trio = `<span class="three">${[0, 2, 1].map(m => `<img src="${art(m, false)}" alt="" draggable="false">`).join('')}<svg><use href="#donated"/></svg></span>`
+const holidayArt = '<img src="assets/holiday-banner-suitcase.png" alt="" draggable="false">'
+const donationArt = '<img class="giveArt" src="assets/donation-banner-tiffins.png" alt="" draggable="false">'
 // What donating does and what it costs, in that order.
 function aboutDonating(){
   const steps = [
@@ -1173,7 +1175,7 @@ function aboutDonating(){
     ['rider', 'It goes to someone else', 'We deliver it to a person who needs it, instead of to you.'],
     ['wallet', 'It isn’t credited', 'Donated meals don’t add to your balance, so skip early when you can.']
   ]
-  sheet('Donating meals', `<div class="impact">${glossyCards ? '<span class="giveArt" aria-hidden="true"></span>' : trio}${shared() ? `<strong>${shared()} meal${shared() === 1 ? '' : 's'} donated so far</strong><p>Each one reached someone who needed it.</p>` : ''}</div>
+  sheet('Donating meals', `<div class="impact">${glossyCards ? donationArt : trio}${shared() ? `<strong>${shared()} meal${shared() === 1 ? '' : 's'} donated so far</strong><p>Each one reached someone who needed it.</p>` : ''}</div>
     <ul class="steps">${steps.map(([name, title, text]) => `<li>${icon(name)}<div><strong>${title}</strong><p>${text}</p></div></li>`).join('')}</ul>
     <button class="primary">Got it</button>`)
   $('#sheetTitle').classList.add('srOnly') // the picture and count say it; the title stays for screen readers
@@ -1187,10 +1189,10 @@ function renderTips(){
   const list = [
     {kind:'ahead', title:planned ? 'Sunday is sorted' : NUDGE === TODAY + 1 ? 'Skipping tomorrow?' : 'Skipping next Sunday?', text:planned ? `You can still change ${sunday} until 9 pm the night before.` : `You usually skip every second Sunday${NUDGE === TODAY + 1 ? '.' : ', so plan it ahead.'}`, action:`${planned ? 'See' : 'Plan'} ${sunday}`,
       art:'<span class="leaf"><b>Sun</b>' + (NUDGE + 1) + '</span>'},
-    {kind:'away', title:away ? 'Enjoy your break' : 'Going on a holiday?', text:away ? `Your meals are paused ${span(away)}.` : 'Pause your meals and pick up when you’re back.', action:away ? 'See dates' : 'Choose dates', art:'<svg><use href="#suitcase"/></svg>'},
+    {kind:'away', title:away ? 'Enjoy your break' : 'Going on a holiday?', text:away ? `Your meals are paused ${span(away)}.` : 'Pause your meals and pick up when you’re back.', action:away ? 'See dates' : 'Choose dates', art:glossyCards ? holidayArt : '<svg><use href="#suitcase"/></svg>'},
     {kind:'give', title:shared() ? (glossyCards ? `You have donated ${count(shared())} this month` : `You’ve donated ${count(shared())}`) : 'Can’t eat a meal? Donate it',
       text:given.length ? `Today’s ${given.join(' and ')} will make it ${shared() + given.length}. Thank you.` : shared() ? (glossyCards ? 'Delivered with care' : 'Each one reached someone who needed it.') : 'It reaches someone who needs it.',
-      action:'Learn more', art:trio}
+      action:'Learn more', art:glossyCards ? donationArt : trio}
   ]
   if(visualExploration) list.push({
     kind:'awareness',
@@ -1200,7 +1202,7 @@ function renderTips(){
     art:'<img src="assets/donation-awareness.png?v=2" alt="" draggable="false">'
   })
   const html = list.map(({kind, title, text, action, art}) => `<article class="nudge"><div class="tip ${kind}${glossyCards ? ' glossy-tip' : ''}"><h3>${title}</h3><p>${text}</p><button data-tip="${kind}">${action}</button>
-    <span class="pic" aria-hidden="true">${glossyCards && (kind === 'away' || kind === 'give') ? '' : art}</span></div></article>`).join('')
+    <span class="pic" aria-hidden="true">${art}</span></div></article>`).join('')
   if(tips.dataset.html === html) return
   const left = tips.scrollLeft
   tips.innerHTML = tips.dataset.html = html
