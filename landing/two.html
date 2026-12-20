@@ -13,22 +13,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Figtree:wght@400..800&family=Instrument+Sans:wght@400..700&family=Onest:wght@400..800&display=swap">
-<link rel="stylesheet" href="two.css?v=copy129">
+<link rel="stylesheet" href="two.css?v=copy186">
 <link rel="stylesheet" href="edge.css?v=9">
 <link rel="stylesheet" href="phone.css?v=2">
 <script src="phone.js?v=2"></script>
-<script defer src="two.js?v=copy85"></script>
+<script defer src="two.js?v=copy115"></script>
 <script defer src="preview.js?v=3"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
- <symbol id="bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7ZM10 20.5h4"/></symbol>
+ <symbol id="bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7ZM10 20.5h4"/></symbol><symbol id="alarm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 1.800M4.500 4.500 2.500 6.500M19.500 4.500l2 2"/></symbol>
  <symbol id="home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4Z"/></symbol>
  <symbol id="profile" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4 3.600-6 7.500-6s6.900 2 7.500 6"/></symbol>
  <symbol id="ok" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
  <symbol id="down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
  <symbol id="edit" viewBox="4 3.700 16.300 16.300"><path d="m5 19 .8-4L15.500 5.300a1.900 1.900 0 0 1 2.700 0l.5.5a1.900 1.900 0 0 1 0 2.700L9 18.200ZM13.500 7.300l3.200 3.200"/></symbol>
  <symbol id="rider" viewBox="0 0 24 24"><circle cx="6" cy="17.500" r="2.300"/><circle cx="18.500" cy="17.500" r="2.300"/><path d="M8.300 17.500h5.200c.2-2.600 1.400-4.300 3.500-5L15.200 6H13M17 12.500c1.800.2 3.200 1.200 3.800 2.800M3.700 17.500c-.6-3 .8-4.700 3.300-4.700h5.200M3.500 6.500h6v4.300h-6Z"/></symbol>
+ <symbol id="courier-scooter" viewBox="0 0 24 24">
+  <g fill="currentColor" stroke="none">
+   <path d="M3 9a1.5 1.5 0 0 1 1.5-1.5H9A1.5 1.5 0 0 1 10.5 9v3H3zM2.5 14a1 1 0 0 1 1-1H10l1 2.5h2.5l2.4-4.1-1.2-3.1h-2V6.4h3.5l2.4 5.2c2.4.2 4 2.4 4 4.9h-5.3l-2.2 2H4.4z"/>
+   <circle cx="6" cy="18.2" r="2.6"/><circle cx="19" cy="18.2" r="2.6"/>
+  </g>
+ </symbol>
  <symbol id="delivered" viewBox="0 0 10 10"><path d="M1.500 5.400 4 7.800l4.500-5.300"/></symbol>
  <symbol id="skipped" viewBox="0 0 10 10"><path d="m2.200 2.200 5.600 5.600M7.800 2.200 2.200 7.800"/></symbol>
  <symbol id="donated" viewBox="0 0 10 10"><path fill="currentColor" stroke="none" d="M5 9.100C2.400 7.200.7 5.600.7 3.600A2.300 2.300 0 0 1 5 2.400a2.300 2.300 0 0 1 4.300 1.200c0 2-1.700 3.600-4.300 5.500Z"/></symbol>
@@ -63,7 +69,7 @@
  <main>
   <section class="hero" aria-label="Today’s meals">
    <header>
-    <button id="hello" aria-label="Hi, Moksha! Open your profile"><img src="assets/moksha.svg" alt="">Hi, Moksha!</button>
+    <button id="hello" aria-label="Hi, Moksha! Open your profile"><img src="assets/moksha.svg?v=2" alt="">Hi, Moksha!</button>
     <button id="alerts" class="round" aria-label="Notifications"><svg class="icon"><use href="#bell"/></svg></button>
    </header>
    <div id="now" aria-live="polite"></div>
@@ -93,15 +99,42 @@
  </section>
  <section id="me" class="page" aria-labelledby="meTitle" inert>
   <div class="bar"><i class="blur"></i><i class="blur"></i><i class="blur"></i><i class="blur"></i><i class="veil"></i><button id="leave" class="round" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#left"/></svg></button><h2 id="meTitle">Profile</h2></div>
-  <div class="who"><img src="assets/moksha.svg" alt=""><h2>Moksha</h2><p>Monthly plan until <span id="planEnd"></span></p></div>
+  <div class="who"><img src="assets/moksha.svg?v=2" alt=""><h2>Moksha</h2><p>Monthly plan until <span id="planEnd"></span></p></div>
   <div id="plan"></div>
+ </section>
+ <section id="mealBalance" class="page" aria-labelledby="balanceTitle" inert>
+  <div class="bar"><i class="blur"></i><i class="blur"></i><i class="blur"></i><i class="blur"></i><i class="veil"></i><button id="balanceBack" class="round" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#left"/></svg></button><h2 id="balanceTitle">Meal balance</h2></div>
+  <div class="balanceSummary">
+   <img src="assets/meal-balance-v4.png" alt="" width="220" height="152">
+   <div id="balanceTotal" aria-live="polite"></div>
+  </div>
+  <div id="balanceDetails"></div>
  </section>
  <nav hidden aria-label="Main">
   <button id="toHome" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#home"/></svg>Home</button>
   <button id="account"><svg class="icon" aria-hidden="true"><use href="#profile"/></svg>Profile</button>
  </nav>
  <div id="toast" role="status"></div>
+ <section id="inbox" class="page" aria-labelledby="inboxTitle" inert>
+  <div class="bar"><i class="blur"></i><i class="blur"></i><i class="blur"></i><i class="blur"></i><i class="veil"></i><button id="inboxBack" class="round" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#left"/></svg></button><h2 id="inboxTitle">Notifications</h2></div>
+  <div id="inboxBody"></div>
+ </section>
  <dialog aria-labelledby="sheetTitle"></dialog>
 </div>
+<template id="splash-view">
+ <button class="splash" type="button" aria-label="Continue to DabbaDay">
+  <span class="splash-lockup">
+   <img class="splash-mark" src="assets/splash-tiffin-silver.svg" alt="">
+   <svg class="splash-arcs" viewBox="0 0 220 220" aria-hidden="true">
+    <defs>
+     <path id="splash-upper-arc" d="M17 74 Q110 8 203 74"/>
+     <path id="splash-lower-arc" d="M28 171 Q110 221 192 171"/>
+    </defs>
+    <text class="splash-dabba"><textPath href="#splash-upper-arc" startOffset="50.7%">DABBA</textPath></text>
+    <text class="splash-day"><textPath href="#splash-lower-arc" startOffset="51%">DAY</textPath></text>
+   </svg>
+  </span>
+ </button>
+</template>
 </body>
 </html>

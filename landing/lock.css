@@ -1,7 +1,7 @@
 /* The reminder that goes out an hour before skipping closes, for someone who hasn't opened the app. */
 :root{--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;overflow:hidden;background:#343a6b}
+html,body{height:100%;margin:0;overflow:hidden;background:#0d0f24}
 body{font-family:'Figtree',system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
 svg{display:block}
 .lock{position:relative;isolation:isolate;display:flex;flex-direction:column;height:100%;overflow:hidden}
@@ -12,15 +12,19 @@ header{display:flex;flex-direction:column;align-items:center;text-align:center}
 header p{margin:0;font-size:17px;font-weight:500}
 time{font-size:88px;line-height:1.05;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 
-.alert{position:relative;display:flex;align-items:center;gap:12px;margin:auto 12px 22px;padding:14px 16px 15px 14px;border-radius:24px;background:#f3f1f6d9;-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 8px 28px #1f224433;color:#2d2e2d;text-decoration:none;font-size:14px;line-height:1.38}
+/* The banner keeps its layout, on the alarm's glass: see-through, a light edge, white text. */
+.alert{position:relative;display:flex;align-items:center;gap:12px;margin:auto 12px 22px;padding:14px 16px 15px 14px;border-radius:24px;border:1px solid #ffffff26;background:#ffffff1f;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);box-shadow:0 10px 40px #0d0f2440;color:#fff;text-decoration:none;font-size:14px;line-height:1.38}
 .logo{flex:none;width:44px;height:44px;overflow:hidden;border-radius:11px;box-shadow:0 1px 4px #1f22442e}
-.logo img{display:block;width:100%;transform:scale(1.35)} /* the icon file leaves room for a phone to crop it */
+.logo{display:grid;place-items:center;background:#123d32} /* the app icon: the splash's silver dabba on its green */
+.logo img{display:block;width:64%;height:auto;translate:0 -2%;-webkit-mask:url(assets/splash-tier-cutouts.svg) center / 100% 100% no-repeat;mask:url(assets/splash-tier-cutouts.svg) center / 100% 100% no-repeat} /* the splash's mark, tiers cut through */
 .alert > span{flex:1;min-width:0}
 .alert span span{display:block}
-.alert .from{display:flex;justify-content:space-between;margin-bottom:2px;font-size:12.500px;color:#5f5e69}
+.alert .from{display:flex;justify-content:space-between;margin-bottom:2px;font-size:12.500px;color:#ffffffb3}
 .alert i{font-style:normal}
 .alert strong{display:block;font-size:15.500px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
-#alertNote{margin-top:-.500px;color:#46464c;text-wrap:pretty}
+#alertNote{margin-top:-.500px;color:#ffffffd1;text-wrap:pretty}
+/* The wallpaper darkens behind a reminder, as it does behind the alarm. */
+.wall{filter:brightness(.5) saturate(1.15)}
 .alert:active{transform:scale(.98)}
 .alert:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
@@ -32,10 +36,45 @@ footer b{position:absolute;left:50%;bottom:calc(9px + env(safe-area-inset-bottom
 /* The screen wakes, then the reminder lands. */
 .wake .wall{animation:wake .7s ease-out backwards}
 .wake .alert{animation:land .7s cubic-bezier(.2,1.1,.3,1) .65s backwards}
-@keyframes wake{from{filter:brightness(.35)}}
+@keyframes wake{from{opacity:.3}} /* the screen lights up (opacity, so it works whatever the wallpaper's filter) */
 @keyframes land{from{opacity:0;transform:translateY(44px) scale(.9)}}
 /* Tapping it: the card grows into the app, in the colour of the calendar it opens on. */
 .door{position:fixed;z-index:2;background:#f2f2f2}
+
+/* ?alarm: the system's alarm takes over the lock screen. The wallpaper blurs and darkens behind it, the clock stays,
+   and the alarm sits in one glass platter: who it's from, its title, and Snooze and Stop, with Stop in the app's tint. */
+.alarm .alert,.alarm footer i{display:none}
+.alarm footer{position:absolute;inset:auto 0 0}
+.alarm .wall{filter:blur(22px) brightness(.5) saturate(1.15);scale:1.12}
+.ringing,.snoozed{margin:auto 12px calc(34px + env(safe-area-inset-bottom));border:1px solid #ffffff26;background:#ffffff1f;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);box-shadow:0 10px 40px #0d0f2440}
+.ringing{position:relative;padding:22px 16px 16px;border-radius:38px;text-align:center}
+/* Ringing: a bell at the top centre swings, with soft rings spreading from it. The message sits centred beneath. */
+.bell{position:relative;display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:#2c8a69;color:#fff}
+.bell svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 12%;animation:swing 1.3s ease-in-out infinite}
+.bell::before,.bell::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #5fd0a6;animation:halo 1.3s ease-out infinite}
+.bell::after{animation-delay:.65s}
+.ringing[hidden],.snoozed[hidden]{display:none}
+.by{display:flex;align-items:center;justify-content:center;gap:7px;margin:0;font-size:14px;font-weight:600;color:#ffffffcc}
+.ringing h1{margin:8px 8px 22px;font-size:28px;line-height:1.18;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answers button{display:flex;align-items:center;justify-content:center;gap:7px;height:58px;border:0;border-radius:99px;font:600 17px 'Figtree',system-ui,sans-serif;color:#fff;cursor:pointer}
+.answers svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.snooze{background:#ffffff2e}
+.stop{background:#2c8a69} /* the app's tint */
+.answers button:active{transform:scale(.97)}
+.answers button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.snoozed{display:flex;align-items:center;gap:12px;padding:14px 18px 14px 14px;border-radius:26px}
+.snoozed .logo{width:40px;height:40px;border-radius:10px}
+.snoozed span{flex:1;min-width:0}
+.snoozed strong{display:block;font-size:15px;font-weight:600}
+.snoozed small{display:block;margin-top:2px;font-size:13px;color:#ffffffb3}
+.snoozed .left{font-size:30px;line-height:1;font-weight:600;letter-spacing:-.02em;color:#7fd6b4}
+.wake .ringing{animation:land .6s cubic-bezier(.2,1.1,.3,1) .35s backwards}
+.snoozed:not([hidden]){animation:land .6s cubic-bezier(.2,1.1,.3,1) backwards}
+.leave,.wake .ringing.leave{animation:gone .28s ease-in both}
+@keyframes gone{to{opacity:0;transform:translateY(20px) scale(.96)}}
+@keyframes halo{from{scale:1;opacity:.8}to{scale:1.7;opacity:0}}
+@keyframes swing{0%,50%,100%{rotate:0deg}5%,15%,25%,35%{rotate:-16deg}10%,20%,30%,40%{rotate:16deg}45%{rotate:0deg}}
 
 [data-phone] .status{height:max(12px,env(safe-area-inset-top));padding:0}
 [data-phone] .status svg,[data-phone] footer b{display:none}

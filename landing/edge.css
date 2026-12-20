@@ -25,6 +25,9 @@
 /* A meal's sheet follows the same choice: its colour melts into the white instead of ending at a rounded panel. */
 [data-edge=blur] .serving{background:linear-gradient(color-mix(in srgb,var(--tint) 100%,var(--card)) 34%, color-mix(in srgb,var(--tint) 92%,var(--card)) 44%, color-mix(in srgb,var(--tint) 70%,var(--card)) 57%, color-mix(in srgb,var(--tint) 40%,var(--card)) 71%, color-mix(in srgb,var(--tint) 14%,var(--card)) 84%, color-mix(in srgb,var(--tint) 0%,var(--card)) 95%)}
 [data-edge=blur] .picker{border-radius:0;background:none}
+/* The pause card's colour melts the same way. */
+[data-edge=blur] .centred .top{height:132px;background:linear-gradient(color-mix(in srgb,var(--tint) 100%,var(--card)) 30%, color-mix(in srgb,var(--tint) 70%,var(--card)) 55%, color-mix(in srgb,var(--tint) 30%,var(--card)) 78%, var(--card) 100%)}
+[data-edge=blur] .centred .panel{margin-top:-56px;padding-top:8px;border-radius:0 0 26px 26px;background:none}
 
 /* Without the row of dates, people swipe the day cards or pick a day from the month. */
 [data-dates=hidden] #strip{display:none}

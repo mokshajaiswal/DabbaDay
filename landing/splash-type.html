@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DabbaDay · Splash typography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@700&family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400;600;750&family=Fraunces:wght@700&display=swap">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f3f5f2;color:#203b33;font:400 16px/1.4 'Figtree',system-ui,sans-serif}
+  main{max-width:880px;margin:auto;padding:28px 20px 36px}
+  h1{margin:0 0 20px;font-size:26px;font-weight:750;letter-spacing:-.03em}
+  .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  figure{margin:0}
+  figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 7px;font-size:14px;font-weight:600}
+  figcaption small{font-size:12px;font-weight:400;color:#4f625b}
+  .sample{display:grid;min-height:258px;place-items:center;border-radius:20px;background:#123d32;color:#d6dcda}
+  .sample svg{display:block;width:min(220px,100%);height:auto;fill:currentColor;text-anchor:middle;font-size:27px;font-weight:var(--weight,700);letter-spacing:var(--tracking,3px)}
+  .sample-day{font-size:24px;letter-spacing:calc(var(--tracking,3px) + 1px)}
+  .sample.figtree{font-family:'Figtree',sans-serif;--weight:750}
+  .sample.anek{font-family:'Anek Latin',sans-serif;--tracking:3.8px}
+  .sample.bricolage{font-family:'Bricolage Grotesque',sans-serif;--tracking:3px}
+  .sample.fraunces{font-family:'Fraunces',serif;--tracking:2.2px}
+  @media(max-width:520px){
+    .options{gap:16px 10px}
+    .sample{min-height:0;aspect-ratio:3/4}
+    figcaption{display:block}
+    figcaption small{display:block}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <path id="upper-arc" d="M17 74 Q110 -2 203 74"/>
+  <path id="lower-arc" d="M28 158 Q110 222 192 158"/>
+  <symbol id="lockup" viewBox="0 0 220 220">
+   <image href="assets/splash-tiffin-silver.svg" x="59" y="51" width="102" height="110"/>
+   <text><textPath href="#upper-arc" startOffset="50.7%">DABBA</textPath></text>
+   <text class="sample-day"><textPath href="#lower-arc" startOffset="51%">DAY</textPath></text>
+  </symbol>
+ </defs>
+</svg>
+<main>
+ <h1>Splash typography</h1>
+ <div class="options">
+  <figure>
+   <figcaption>Figtree <small>Current app font</small></figcaption>
+   <div class="sample figtree"><svg viewBox="0 0 220 220" role="img" aria-label="Dabba Day in Figtree"><use href="#lockup"/></svg></div>
+  </figure>
+  <figure>
+   <figcaption>Bricolage Grotesque</figcaption>
+   <div class="sample bricolage"><svg viewBox="0 0 220 220" role="img" aria-label="Dabba Day in Bricolage Grotesque"><use href="#lockup"/></svg></div>
+  </figure>
+  <figure>
+   <figcaption>Fraunces</figcaption>
+   <div class="sample fraunces"><svg viewBox="0 0 220 220" role="img" aria-label="Dabba Day in Fraunces"><use href="#lockup"/></svg></div>
+  </figure>
+  <figure>
+   <figcaption>Anek Latin</figcaption>
+   <div class="sample anek"><svg viewBox="0 0 220 220" role="img" aria-label="Dabba Day in Anek Latin"><use href="#lockup"/></svg></div>
+  </figure>
+ </div>
+</main>
+</body>
+</html>
