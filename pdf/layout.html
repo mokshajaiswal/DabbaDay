@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>DabbaDay · Process book · Layout</title>
+<!--
+  Layout template for the process book PDF. Every page is a fixed A4 portrait sheet.
+  Placeholder text and grey boxes only: the board's content goes in once this layout is approved.
+  Print with pdf/build.sh (headless Chrome).
+
+  Motifs are original vectors drawn for this document, after the moodboard: vine-and-flower strips,
+  a cusped arch, lotus and a lotus pond. The damask is the app's splash art.
+  Everything decorative is inline SVG shapes, never a CSS background image or an SVG pattern:
+  Chrome turns both into low-resolution pictures when it prints, so they'd come out pixelated.
+-->
+<style>
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{
+  --font:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;
+  --paper:#faf9f5; --ink:#262f29; --muted:#6b7068; --rule:#dcdad0;
+  --green:#234a3e; --green-2:#305d48; --mint:#e9efe7; --lilac:#ebeaf6; --lilac-ink:#383653;
+  --kumkum:#a3203d; --marigold:#f2b233; --cream:#f6ecd2;
+  --margin-x:18mm; --margin-top:15mm; --margin-bottom:13mm;
+}
+html,body{margin:0;background:#8a8a84}
+body{font:10.5pt/1.45 var(--font);color:var(--ink);font-feature-settings:"kern","liga"}
+h1,h2,h3,h4,p,figure,ol{margin:0}
+
+/* ---------- Page frame ---------- */
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--paper);
+  padding:calc(var(--margin-top) + 9mm) var(--margin-x) calc(var(--margin-bottom) + 9mm);
+  break-after:page;display:flex;flex-direction:column}
+.page:last-child{break-after:auto}
+@media screen{.page{margin:10mm auto;box-shadow:0 2px 14px #0003}}
+/* ?frames: every page as a frame, three to a row, for the brainstorming board (index.html). */
+html.frames,html.frames body{background:transparent;overflow:hidden}
+html.frames body{display:grid;grid-template-columns:repeat(3,210mm);gap:60px;width:max-content}
+html.frames .page{margin:0;box-shadow:none}
+.strip{position:absolute;left:0;width:100%;height:7mm;display:block}
+.strip.top{top:0}.strip.bottom{bottom:0}
+.run{position:absolute;left:var(--margin-x);right:var(--margin-x);display:flex;justify-content:space-between;
+  font-size:7.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.run.top{top:var(--margin-top);padding-bottom:2.2mm;border-bottom:.3mm solid var(--rule)}
+.run.bottom{bottom:var(--margin-bottom)}
+.run .num{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+
+/* ---------- Type styles ---------- */
+.kicker{display:flex;align-items:center;gap:1.6mm;font-size:8pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green-2);margin-bottom:3mm}
+.kicker svg{width:4.4mm;height:2.7mm;fill:var(--kumkum);flex:none}
+.h1{font-size:30pt;line-height:1.05;letter-spacing:-.025em;font-weight:600}
+.h2{font-size:19pt;line-height:1.15;letter-spacing:-.015em;font-weight:600;margin-bottom:4mm}
+.h3{font-size:12.5pt;line-height:1.25;font-weight:600;margin-bottom:1.8mm}
+.lede{font-size:13pt;line-height:1.4;color:#3c443e;max-width:150mm}
+.body p+p{margin-top:2.6mm}
+.small{font-size:8.5pt;line-height:1.4;color:var(--muted)}
+.caption{font-size:8pt;line-height:1.35;color:var(--muted);margin-top:2.2mm}
+.caption b{color:var(--ink);font-weight:600;margin-right:1.5mm}
+
+/* ---------- Grid ---------- */
+.grid{display:flex;flex-direction:column;gap:7mm;flex:1;min-height:0}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}
+
+/* ---------- Blocks ---------- */
+.stat{background:var(--mint);border-radius:2.5mm;padding:4mm 5mm 4.5mm}
+.stat strong{display:block;font-size:20pt;letter-spacing:-.02em;color:var(--green-2);line-height:1.1;margin-bottom:1mm}
+.question{background:var(--lilac);color:var(--lilac-ink);border-radius:2.5mm;padding:4.5mm 5mm;display:flex;gap:3.5mm}
+.question::before{content:"?";flex:none;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--lilac-ink);color:var(--lilac);
+  font-weight:700;font-size:10pt;display:grid;place-items:center}
+.note{background:#fffefa;border:.3mm solid #e2e0d6;border-radius:1mm;padding:5mm;box-shadow:0 .6mm 1.6mm #382d1512}
+.quote{font-size:15pt;line-height:1.3;letter-spacing:-.01em;border-left:1mm solid var(--green-2);padding-left:5mm;color:var(--green)}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
+.proscons h4{font-size:7.5pt;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5mm}
+.proscons ul{margin:0;padding-left:4mm}
+.proscons li+li{margin-top:1mm}
+
+/* Placeholder image: swapped for screenshots of the board later */
+.ph{background:repeating-linear-gradient(135deg,#e6e4dc 0 2mm,#eceae3 2mm 4mm);border:.3mm solid #d6d3c8;border-radius:1.5mm;
+  display:grid;place-items:center;color:#8d8f86;font-size:8pt;letter-spacing:.08em;text-transform:uppercase;width:100%}
+.ph.phone{aspect-ratio:9/19.5;border-radius:5mm}
+.fill{flex:1;min-height:0;display:flex;flex-direction:column}
+.fill .ph{flex:1}
+
+/* ---------- Cover ---------- */
+.cover{background:#215c30 url(../landing/assets/splash-damask.webp) repeat center/62mm auto;padding:0}
+.cover>svg{position:absolute;inset:0;width:100%;height:100%}
+.cover .panel{position:absolute;left:34mm;width:142mm;top:80mm;bottom:42mm;padding-bottom:50mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--green)}
+.cover .title{font-size:42pt;line-height:.98;letter-spacing:-.035em;font-weight:600;margin-top:2.5mm;color:var(--green)}
+.cover .sub{font-size:12pt;line-height:1.35;color:#4d5a50;margin-top:6mm;max-width:104mm;text-wrap:balance}
+.cover .meta{position:absolute;left:12mm;right:12mm;bottom:0;display:flex;justify-content:center;gap:12mm;
+  border-top:.3mm solid #b9a77f;padding-top:4mm;font-size:8.5pt;color:var(--ink)}
+.cover .meta span{display:block;font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:var(--kumkum);margin-bottom:1mm}
+
+/* ---------- Calm pages: two text sizes, one accent colour, lots of room ---------- */
+.calm :is(p,li,h3,span,th,td){font-size:11pt;line-height:1.6;letter-spacing:0}
+.calm .run span{text-transform:none}
+.calm .intro{margin-top:10mm}
+.calm .after{margin-top:6mm}
+.calm .before{margin-bottom:3mm}
+.calm .intro p{text-wrap:pretty}
+.calm .intro p+p{margin-top:3mm}
+.calm .figures{display:grid;grid-template-columns:repeat(3,1fr);gap:10mm;margin-top:12mm;padding:7mm 0;border-top:.3mm solid var(--rule);border-bottom:.3mm solid var(--rule)}
+.calm .figures strong{display:block;font-size:30pt;line-height:1.1;letter-spacing:-.025em;font-weight:600;color:var(--green-2);margin-bottom:2mm}
+.calm .figures span{display:block}
+.calm h3{font-weight:600;margin:11mm 0 2.5mm}
+.calm .aside{margin-top:12mm;color:var(--muted)}
+.calm table{width:100%;border-collapse:collapse;text-align:left;margin-bottom:3mm}
+.calm :is(th,td){padding:2mm 0;border-bottom:.3mm solid var(--rule);width:25%}
+.calm th{font-weight:400;color:var(--muted)}
+.calm ul{margin:0;padding-left:4.5mm}
+.calm li+li{margin-top:.8mm}
+.calm :is(p,li){text-wrap:pretty}
+
+.calm .formula{margin:5mm 0 2.5mm;padding:3mm 4mm;background:var(--mint);border-radius:2mm;font-weight:600}
+.calm .working{margin:2.5mm 0 0;color:var(--muted)}
+.calm table{margin-top:6mm}
+
+.calm.dense h3{margin:6mm 0 2mm}
+.calm.dense .intro{margin-top:7mm}
+
+.shot{margin-left:auto;margin-right:auto}
+.calm .shot.notes{margin-top:2mm}
+.shot img{display:block;width:100%;border-radius:2mm;border:.3mm solid var(--rule)}
+
+.calm .figures+ul{margin-top:6mm}
+
+.calm p+ul{margin-top:2mm}
+
+.who{display:flex;align-items:center;gap:5mm;margin-top:7mm;padding:4mm 5mm;border-radius:3mm;background:#e0eee6}
+.who.two{background:#f7e6ce}
+.who svg{flex:none;width:22mm;height:22mm}
+.calm .who h3{margin:0 0 1mm}
+.calm .who+ul{margin-top:3.5mm}
+
+.calm .ask{margin-top:8mm;padding:4mm 5mm;border-radius:3mm;background:var(--lilac);color:var(--lilac-ink)}
+.calm .ask h3{margin:0 0 1.5mm}
+
+.calm .tried{margin-top:1mm;color:var(--muted)}
+
+.calm .problems{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:58mm;gap:6mm;margin-top:11mm}
+.calm .problems>div{border-radius:3mm;padding:7mm}
+.calm .problems strong{display:block;font-size:30pt;line-height:1;font-weight:600;color:var(--green)}
+.calm .problems h3{margin:6mm 0 2mm}
+
+.calm .left-out{margin-top:8mm;padding-top:1mm;border-top:.3mm solid var(--rule)}
+
+.journey{display:block;width:100%;margin:7mm 0 2mm;font-size:3.6px;fill:var(--ink)}
+.calm .opps{margin:0;padding-left:5mm}
+.calm .opps li+li{margin-top:1.5mm}
+
+.calm .cols{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:.3mm solid var(--rule);padding-bottom:3mm}
+.calm .cols p{padding:0 2mm;text-align:center}
+.calm .cols.stage p{font-weight:600}
+
+/* ---------- Contents ---------- */
+.lotus-head{display:flex;align-items:center;gap:3mm}
+.lotus-head svg{width:11mm;height:6.6mm;flex:none;fill:var(--kumkum)}
+.toc{list-style:none;padding:0;margin-top:6mm}
+.toc li{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:5mm 0;border-bottom:.3mm solid var(--rule);break-inside:avoid}
+.toc .t{font-size:12pt;font-weight:500}
+.toc .p{font-size:9pt;color:var(--muted);font-variant-numeric:tabular-nums}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Lotus: centre petal, two inner petals, two outer petals, sepal -->
+    <symbol id="lotus" viewBox="0 0 40 24">
+      <path d="M20 1.5C23.4 7 23.4 14 20 20.5 16.6 14 16.6 7 20 1.5Z"/>
+      <path d="M20 20.5C14 17.5 10.8 11.5 11.6 4.6 16 8.6 19 14 20 20.5ZM20 20.5C26 17.5 29.2 11.5 28.4 4.6 24 8.6 21 14 20 20.5Z"/>
+      <path d="M20 20.5C12 20.8 5 17 1.5 11 9 10.6 16 14.5 20 20.5ZM20 20.5C28 20.8 35 17 38.5 11 31 10.6 24 14.5 20 20.5Z"/>
+      <path d="M12.5 21.6Q20 25 27.5 21.6 20 23 12.5 21.6Z"/>
+    </symbol>
+    <!-- Vine strip tile: two crossing stems make eye-shaped loops, each holding a flower; leaf pairs sit at the crossings. -->
+    <symbol id="vine" viewBox="0 0 16 8" overflow="visible"><g id="vine-tile"></g></symbol>
+  </defs>
+</svg>
+<script>
+if(new URLSearchParams(location.search).has('frames')) document.documentElement.classList.add('frames')
+</script>
+<script>
+const petals=(cx,cy,r,fill,core)=>[0,72,144,216,288].map(a=>`<ellipse cx="${cx}" cy="${cy-r*.62}" rx="${r*.36}" ry="${r*.62}" transform="rotate(${a} ${cx} ${cy})" fill="${fill}"/>`).join('')+`<circle cx="${cx}" cy="${cy}" r="${r*.26}" fill="${core}"/>`
+document.querySelector('#vine-tile').innerHTML=`<rect width="16" height="8" fill="#234a3e"/>
+  <g fill="none" stroke="#f6ecd2" stroke-width=".38"><path d="M0 4C4 .7 4 .7 8 4S12 7.3 16 4"/><path d="M0 4C4 7.3 4 7.3 8 4S12 .7 16 4"/></g>
+  <g fill="#f6ecd2"><path d="M8 4Q9.05 2.7 8 1.6 6.95 2.7 8 4ZM8 4Q9.05 5.3 8 6.4 6.95 5.3 8 4Z"/><path d="M0 4Q1.05 2.7 0 1.6-1.05 2.7 0 4ZM0 4Q1.05 5.3 0 6.4-1.05 5.3 0 4Z"/></g>
+  ${petals(4,4,1.5,'#f6ecd2','#f2b233')}${petals(12,4,1.5,'#f6ecd2','#f2b233')}`
+
+addEventListener('DOMContentLoaded',()=>{
+  // Vine strips along the top and bottom edge of every inside page: 7 mm tall, so 8 units = 7 mm. A marigold hairline faces the page.
+  const W=210/7*8
+  const strip=pos=>`<svg class="strip ${pos}" viewBox="0 0 ${W} 8" aria-hidden="true"><rect width="${W}" height="8" fill="#234a3e"/>${Array.from({length:Math.ceil(W/16)},(_,i)=>`<use href="#vine" x="${i*16-((Math.ceil(W/16)*16-W)/2)}" width="16" height="8"/>`).join('')}<rect width="${W}" height=".35" y="${pos==='top'?7.65:0}" fill="#f2b233"/></svg>`
+  document.querySelectorAll('.page:not(.cover)').forEach(p=>p.insertAdjacentHTML('afterbegin',strip('top')+strip('bottom')))
+  document.querySelectorAll('.kicker').forEach(k=>k.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 40 24" aria-hidden="true"><use href="#lotus"/></svg>'))
+
+  // Cusped arch: straight sides up to the shoulder, then an ogee rising to a point.
+  document.querySelectorAll('[data-arch]').forEach(p=>{
+    const [x,y,w,h,a]=p.dataset.arch.split(' ').map(Number),m=x+w/2
+    p.setAttribute('d',`M${x} ${y+h}V${y+a}C${x} ${y+a*.42} ${x+w*.27} ${y+a*.36} ${x+w*.38} ${y+a*.24}C${x+w*.45} ${y+a*.16} ${x+w*.48} ${y+a*.08} ${m} ${y}C${x+w*.52} ${y+a*.08} ${x+w*.55} ${y+a*.16} ${x+w*.62} ${y+a*.24}C${x+w*.73} ${y+a*.36} ${x+w} ${y+a*.42} ${x+w} ${y+a}V${y+h}Z`)
+  })
+  // Lotus pond at the foot of the cover arch. Pads are seen in perspective: a flattened disc with a notch and radiating veins.
+  const pad=(cx,cy,r,rot)=>{const ry=r*.42,v=[200,235,270,305,340,20].map(d=>`M${cx} ${cy}L${cx+r*.92*Math.cos(d*Math.PI/180)} ${cy+ry*.92*Math.sin(d*Math.PI/180)}`).join('')
+    return `<g transform="rotate(${rot} ${cx} ${cy})"><path d="M${cx} ${cy}L${cx+r*Math.cos(1.25)} ${cy+ry*Math.sin(1.25)}A${r} ${ry} 0 1 0 ${cx+r*Math.cos(1.6)} ${cy+ry*Math.sin(1.6)}Z" fill="#46a874"/><ellipse cx="${cx}" cy="${cy}" rx="${r*.96}" ry="${ry*.92}" fill="none" stroke="#6cc193" stroke-width=".35" stroke-dasharray="${r*1.4} ${r*.5}"/><path d="${v}" stroke="#2c7a55" stroke-width=".3"/></g>`}
+  const flower=(x,y,s,c,h)=>`<path d="M${x+s*.5} ${y+s*.58}C${x+s*.56} ${y+s*.58+h*.5} ${x+s*.44} ${y+s*.58+h*.7} ${x+s*.5} ${y+s*.58+h}" stroke="#2c7a55" stroke-width=".7" fill="none"/><use href="#lotus" x="${x}" y="${y}" width="${s}" height="${s*.6}" fill="${c}"/>`
+  const bud=(x,y,h)=>`<path d="M${x} ${y}q.6 ${h*.5} 0 ${h}" stroke="#2c7a55" stroke-width=".6" fill="none"/><path d="M${x} ${y-5}c2.4 2 2.4 4.2 0 5.4-2.4-1.2-2.4-3.4 0-5.4z" fill="#e0607a"/>`
+  const pond=(x,flip)=>`<g transform="translate(${x} 87) scale(${flip} 1)">${flower(-12,163,24,'#ec8a8e',30)}${bud(19,178,20)}${flower(6,176,15,'#f3a9a6',18)}${pad(-6,190,15,-6)}${pad(19,195,11,8)}${pad(-18,198,10,-14)}${pad(6,201,14,3)}</g>`
+  document.querySelectorAll('[data-pond]').forEach(g=>g.innerHTML=pond(24.5,1)+pond(185.5,-1))
+})
+</script>
+
+<!-- 1 · Cover -->
+<section class="page cover">
+  <svg viewBox="0 0 210 297" aria-hidden="true">
+    <rect x="6" y="6" width="198" height="285" fill="none" stroke="#f2b233" stroke-width="3.4"/>
+    <rect x="6" y="6" width="198" height="285" fill="none" stroke="#a3203d" stroke-width=".9" stroke-dasharray="0 2.6" stroke-linecap="round"/>
+    <rect x="9.6" y="9.6" width="190.8" height="277.8" fill="none" stroke="#f6ecd2" stroke-width=".35"/>
+    <path data-arch="24 42 162 237 52" fill="#a3203d"/>
+    <path data-arch="26 44.6 158 234.4 51" fill="#f6ecd2"/>
+    <path data-arch="29 49 152 226 49" fill="none" stroke="#a3203d" stroke-width=".35" stroke-dasharray=".1 1.6" stroke-linecap="round"/>
+    <use href="#lotus" x="91" y="20" width="28" height="17.5" fill="#f2b233"/>
+    <clipPath id="inframe"><rect x="9.8" y="9.8" width="190.4" height="277.4"/></clipPath>
+    <g data-pond clip-path="url(#inframe)"></g>
+  </svg>
+  <div class="panel">
+    <h1 class="title">“I forgot to<br>skip my meal”</h1>
+    <p class="sub">Helping DabbaDay subscribers change their plans before the 9&nbsp;pm cutoff, so fewer meals go uneaten.</p>
+    <div class="meta">
+      <div><span>Designed by</span>Moksha Jaiswal</div>
+      <div><span>Duration</span>3 days</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Contents -->
+<section class="page">
+  <h2 class="h1 lotus-head"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#lotus"/></svg>Contents</h2>
+  <ol class="toc">
+    <li><span class="t">Looking at the problem</span><span class="p">3</span></li>
+    <li><span class="t">What the brief says</span><span class="p">4</span></li>
+    <li><span class="t">Questions about the plan</span><span class="p">5</span></li>
+    <li><span class="t">Doing the maths</span><span class="p">6</span></li>
+    <li><span class="t">What I assumed</span><span class="p">7</span></li>
+    <li><span class="t">Personas</span><span class="p">8</span></li>
+    <li><span class="t">How might we</span><span class="p">9</span></li>
+    <li><span class="t">Exploring the problems</span><span class="p">10</span></li>
+    <li><span class="t">User journey map</span><span class="p">11</span></li>
+  </ol>
+  <div class="run bottom"><span></span><span class="num">2</span></div>
+</section>
+
+<!-- 3 · Looking at the problem -->
+<section class="page calm dense">
+  <h2 class="h1 lotus-head"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#lotus"/></svg>Looking at the problem</h2>
+  <div class="intro">
+    <p>Before looking at any numbers, I wanted to understand the problem itself. I read through the brief, tried to picture how DabbaDay works from start to finish, and then went straight to my notepad to jot down everything that came to mind, in rough, before writing it out neatly.</p>
+  </div>
+  <h3>Why 9 pm the night before?</h3>
+  <p>I took the cutoff as a real constraint, because DabbaDay needs that time to plan the next day’s meals. I did wonder whether people could be given a more generous window to skip, but I kept that out of scope. What matters first is that the kitchen and the system behind it work as promised.</p>
+  <h3>Who is ordering?</h3>
+  <p>I imagined two kinds of people. There are those who can cook but don’t always find the time, so they cook only now and then. And there are those who don’t know how to cook, for whom the dabba is a permanent part of the day. Both have plans that change, and that is when they need to skip.</p>
+  <h3>What is going wrong?</h3>
+  <p>The support tickets show that people know they want to skip, but they forget to do it in time. There is a second problem too: some people do skip and the meal still arrives, sometimes when they aren’t even home. That one looks like a bug in the backend.</p>
+  <h3>Can we do something about unwanted meals?</h3>
+  <p>This is where I wanted to bring in some empathy. Every unwanted meal means food going to waste, and a person losing a meal they could have had credited back to them. I felt there could be more than one way to help.</p>
+  <h3>My first thoughts, from the notepad</h3>
+  <figure class="shot notes" style="width:100%"><img src="assets/notes-thoughts.png" alt="Notepad: seven first thoughts"></figure>
+  <div class="run bottom"><span>Looking at the problem</span><span class="num">3</span></div>
+</section>
+
+<!-- 4 · What the brief says -->
+<section class="page calm dense">
+  <h2 class="h1 lotus-head"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#lotus"/></svg>What the brief says</h2>
+  <div class="intro">
+    <p>The problem I was given was “I forgot to skip my meal”. Along with it, the brief shared a few facts about how the service works and where it is going wrong.</p>
+  </div>
+  <div class="figures">
+    <div><strong>41%</strong><span>of support tickets mention forgetting to skip, or getting a meal even after trying to skip it.</span></div>
+    <div><strong>1 in 9</strong><span>delivered meals goes uneaten, so about 11% of food and delivery effort goes to waste.</span></div>
+    <div><strong>2.4×</strong><span>the risk of not renewing for people who receive 3 or more unwanted meals in a month.</span></div>
+  </div>
+  <ul>
+    <li><b>Prepaid monthly.</b> Customers pay upfront for a whole month of home-style tiffin deliveries.</li>
+    <li><b>9 pm cutoff.</b> A meal can only be skipped until 9 pm on the night before it is delivered.</li>
+    <li><b>Meal credits.</b> “Skipped meals are credited to the end of the plan.”</li>
+  </ul>
+  <h3>My key points, from the notepad</h3>
+  <figure class="shot notes" style="width:100%"><img src="assets/notes-keypoints.png" alt="Notepad: eight key points"></figure>
+  <div class="run bottom"><span>What the brief says</span><span class="num">4</span></div>
+</section>
+
+<!-- 5 · Questions about the plan -->
+<section class="page calm dense">
+  <h2 class="h1 lotus-head"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#lotus"/></svg>Questions about the plan</h2>
+  <div class="intro">
+    <p>Since this is a prepaid plan, people have already paid for the whole month. That left me with a few more questions about what happens when their plans change.</p>
+  </div>
+  <h3>What if someone goes on a long holiday?</h3>
+  <p>Skipping one meal at a time for a week or two would be tiring, and easy to get wrong. So I felt they should be able to pause their meals for a set of dates in one go.</p>
+  <h3>What happens to meals they don’t use?</h3>
+  <p>The brief says skipped meals are credited to the end of the plan, but I wasn’t sure what that meant. It could be money credited back, meals moved to the next month, or meals of the same worth next month. I assumed the value goes into a meal balance, which can be withdrawn at the end of the current plan or adjusted in the price of the next one.</p>
+  <p class="after">In the app, messages count this balance in meals, and the profile also shows what those meals are worth in rupees. I would still want to confirm the rule and the amount with DabbaDay.</p>
+  <h3>What if they need an extra meal?</h3>
+  <p>Someone might have guests, or simply want one more meal in the same month. I wasn’t sure DabbaDay offers one-off orders outside the plan, so I kept this out of scope for now.</p>
+  <h3>How do we know a meal went uneaten?</h3>
+  <p>I couldn’t tell whether the 1 in 9 figure came from a survey or somewhere else. I assumed that meals are checked when the used dabbas are collected. Even then, an untouched meal doesn’t tell us why: the person may have been away, or simply not hungry.</p>
+  <div class="run bottom"><span>Questions about the plan</span><span class="num">5</span></div>
+</section>
+
+<!-- 6 · Doing the maths -->
+<section class="page calm dense">
+  <h2 class="h1 lotus-head"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#lotus"/></svg>Doing the maths</h2>
+  <div class="intro">
+    <p>I wasn’t sure how the meal plans work, so I worked out what would happen on a plan with one, two or three meals a day.</p>
+  </div>
+  <h3>How quickly could three meals add up?</h3>
+  <p class="formula">30 days × meals per day ÷ 9 = uneaten meals in a month</p>
+  <p>This takes every meal delivered in a month and counts one in nine of them as uneaten. On one, two and three meals a day, that comes to about 3.3, 6.7 and 10 uneaten meals.</p>
+  <p class="formula">27 ÷ meals per day = days to reach three uneaten meals</p>
+  <p>If one meal in nine goes uneaten, it takes about 27 deliveries to reach three of them. Dividing by the meals in a day shows that this happens in 27, 13.5 or just 9 days.</p>
+  <h3>My table, from the notepad</h3>
+  <figure class="shot notes" style="width:150mm"><img src="assets/notes-table.png" alt="Notepad: plan table with days to reach three, delivered and unwanted meals"></figure>
+  <h3>What it told me</h3>
+  <p>Three unwanted meals in a month is the point where the risk of not renewing goes up. Even someone on one meal a day could cross it within a month, and on three meals a day it could happen in just nine days. I would guess most uneaten meals are unwanted, but the two aren’t the same, and averages can’t tell us who actually stops renewing.</p>
+  <div class="run bottom"><span>Doing the maths</span><span class="num">6</span></div>
+</section>
+
+<!-- 7 · What I assumed -->
+<section class="page calm dense">
+  <h2 class="h1 lotus-head"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#lotus"/></svg>What I assumed</h2>
+  <div class="intro">
+    <p>The brief didn’t tell me everything, so I filled in a few gaps with assumptions to keep moving. Here they are, in one place.</p>
+  </div>
+  <h3>The plan</h3>
+  <ul>
+    <li>A plan can have one, two or three meals a day, and I designed for three.</li>
+    <li>A month is 30 days, with deliveries every day.</li>
+    <li>Every meal is worth the same amount, since I am not designing the plans themselves.</li>
+    <li>The value of a skipped meal goes into a balance the person can use later.</li>
+  </ul>
+  <h3>Skipping</h3>
+  <ul>
+    <li>Breakfast, lunch and dinner can each be skipped, but all three close at 9 pm the night before.</li>
+    <li>The kitchen needs the time after the cutoff to plan and cook the next day’s meals.</li>
+    <li>A skipped meal that still arrives is a system fault to fix, so my design takes it that a skip works.</li>
+  </ul>
+  <h3>Uneaten meals</h3>
+  <ul>
+    <li>A meal is checked for being uneaten when the dabba is collected.</li>
+    <li>The 1 in 9 rate is the same on every plan, spread evenly.</li>
+  </ul>
+  <h3>People</h3>
+  <ul>
+    <li>People who cook now and then skip more often, because they can make a meal at home.</li>
+    <li>Forgetting to skip is the biggest reason unwanted meals get delivered.</li>
+  </ul>
+  <h3>Kept out of scope</h3>
+  <ul>
+    <li>A longer window for skipping a meal.</li>
+    <li>Ordering a one-off meal outside the monthly plan.</li>
+  </ul>
+  <h3>What I would still want to know</h3>
+  <p>The 41% counts forgotten skips and failed skips together. I would like to see them separately, and also know how often people’s plans change after 9 pm.</p>
+  <div class="run bottom"><span>What I assumed</span><span class="num">7</span></div>
+</section>
+
+<!-- 8 · Personas -->
+<section class="page calm dense">
+  <h2 class="h1 lotus-head"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#lotus"/></svg>Personas</h2>
+  <div class="intro">
+    <p>With the problem and the numbers in place, I wanted to think about who is actually ordering. I saw two kinds of people, and what sets them apart is how much they depend on DabbaDay.</p>
+  </div>
+  <div class="who one"><svg aria-hidden="true" viewBox="0 0 110 110">
+<circle cx="55" cy="55" r="55" fill="#bfdccc"/>
+<path fill="#293c33" d="M19 76Q12 9 54 12Q92 8 92 76Z"/>
+<path fill="#427561" d="M12 89Q55 44 98 89Q56 131 12 89"/>
+<path fill="#dc9b73" d="M44 58h22v17q-11 18-22 0Z"/>
+<ellipse cx="55" cy="45" rx="24" ry="28" fill="#efb88e"/>
+<path fill="#293c33" d="M29 43Q27 13 55 14Q84 14 81 45Q64 36 60 25Q51 40 29 43"/>
+<g fill="#293c33"><circle cx="46" cy="46" r="2"/><circle cx="64" cy="46" r="2"/></g>
+<path d="M49 57q6 6 12 0" fill="none" stroke="#793f32" stroke-width="2" stroke-linecap="round"/>
+</svg><div><h3>Convenience seeker</h3><p>Semi-dependent. Can cook and manage, but counts on DabbaDay on busy days.</p></div></div>
+  <ul>
+    <li>A 9-to-5 worker takes Friday off and plans to cook lunch at home.</li>
+    <li>A hybrid employee is heading to the office tomorrow, where lunch is provided.</li>
+  </ul>
+  <div class="who two"><svg aria-hidden="true" viewBox="0 0 110 110">
+<circle cx="55" cy="55" r="55" fill="#efcca1"/>
+<path fill="#ad573a" d="M12 89Q55 44 98 89Q56 131 12 89"/>
+<path fill="#a46043" d="M44 58h22v17q-11 18-22 0Z"/>
+<ellipse cx="55" cy="45" rx="25" ry="29" fill="#c88760"/>
+<path fill="#392d2a" d="M30 47Q13 31 30 22Q32 9 46 12Q59 1 69 13Q89 9 83 31L80 46L72 29Q51 38 36 31Z"/>
+<g fill="none" stroke="#392d2a" stroke-width="2"><circle cx="44" cy="46" r="9"/><circle cx="66" cy="46" r="9"/><path d="M53 45h4M49 60q6 5 12 0"/></g>
+<circle cx="44" cy="46" r="2"/><circle cx="66" cy="46" r="2"/>
+</svg><div><h3>Independent subscriber</h3><p>Completely dependent. Lives away from home and relies on DabbaDay for most meals.</p></div></div>
+  <ul>
+    <li>A student without a kitchen goes home for a long weekend.</li>
+    <li>A shift worker gets a last-minute invitation to dinner, after the cutoff.</li>
+  </ul>
+  <h3>Does reliance affect how often people skip?</h3>
+  <p>I assumed it does. People who can cook are likely to skip more often, because they can make a meal at home whenever time allows. Those who depend on the dabba skip less often, but their plans can still change suddenly.</p>
+  <h3>From my notepad</h3>
+  <figure class="shot notes" style="width:150mm"><img src="assets/notes-personas-hmw.png" alt="Notepad: the two personas and eight How might we questions"></figure>
+  <div class="run bottom"><span>Personas</span><span class="num">8</span></div>
+</section>
+
+<!-- 9 · How might we -->
+<section class="page calm dense">
+  <h2 class="h1 lotus-head"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#lotus"/></svg>How might we</h2>
+  <div class="intro">
+    <p>I turned what I had learnt into questions I could design for. I wrote some in my notepad and some on my board, and grouped them all into four areas.</p>
+  </div>
+  <h3>Managing meals</h3>
+  <ul>
+    <li>How might we make it easy to find the right meal and skip it?</li>
+    <li>How might we make it clear which meals are skipped and which are still coming?</li>
+    <li>How might we give people more flexibility with their deliveries?</li>
+    <li>How might we make it feel good to see what people have saved by skipping?</li>
+    <li>How might we add delight to the actions that lead to skipping a meal?</li>
+  </ul>
+  <h3>Reaching subscribers</h3>
+  <ul>
+    <li>How might we let people skip without having to open the app?</li>
+    <li>How might we reach people before 9 pm through channels they already check?</li>
+  </ul>
+  <h3>Avoiding waste</h3>
+  <ul>
+    <li>How might we make getting an unwanted meal less negative and annoying?</li>
+    <li>How might we help people put a delivered meal they don’t want to good use?</li>
+  </ul>
+  <h3>Recognising patterns</h3>
+  <ul>
+    <li>How might we use past skips to remind people, and suggest the next one at the right time?</li>
+    <li>How might we let people adjust deliveries around their recurring plans?</li>
+  </ul>
+  <div class="ask"><h3>What causes the most unwanted deliveries?</h3><p>For now, I have assumed forgotten skips are the leading cause. The 41% counts forgotten skips and failed skips together, so I would still want separate numbers for each, and for plans that change after 9 pm.</p></div>
+  <div class="run bottom"><span>How might we</span><span class="num">9</span></div>
+</section>
+
+<!-- 10 · Problem statements and explorations -->
+<section class="page calm dense">
+  <h2 class="h1 lotus-head"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#lotus"/></svg>Exploring the problems</h2>
+  <div class="intro">
+    <p>Here I worked by diverging first and then converging. The How might we questions opened up many directions, and I then narrowed them down into four clear problem statements.</p>
+  </div>
+  <div class="problems">
+    <div style="background:#e3efd9"><strong>1</strong><h3>Skipping takes effort</h3><p>It takes more navigation than it should to skip a meal, and people can’t easily see which meals they have already skipped.</p></div>
+    <div style="background:#fbefc0"><strong>2</strong><h3>Nudges don’t reach people</h3><p>People forget to skip, and nothing reaches them in the places they already check to nudge them before the cutoff.</p></div>
+    <div style="background:#f8e0d0"><strong>3</strong><h3>Unwanted meals get wasted</h3><p>A meal that wasn’t skipped before the cutoff is still cooked and delivered, even though nobody wants it.</p></div>
+    <div style="background:#e0e9f8"><strong>4</strong><h3>Habits go unnoticed</h3><p>People often skip in repeating patterns, but nothing learns from their past behaviour to warn them ahead of time.</p></div>
+  </div>
+  <h3>From my notepad</h3>
+  <figure class="shot notes"><img src="assets/notes-problems.png" alt="Notepad: deriving the four problem statements"></figure>
+  <div class="run bottom"><span>Exploring the problems</span><span class="num">10</span></div>
+</section>
+
+<!-- 11 · User journey map -->
+<section class="page calm dense">
+  <h2 class="h1 lotus-head"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#lotus"/></svg>User journey map</h2>
+  <div class="who one"><svg aria-hidden="true" viewBox="0 0 110 110">
+<circle cx="55" cy="55" r="55" fill="#bfdccc"/>
+<path fill="#293c33" d="M19 76Q12 9 54 12Q92 8 92 76Z"/>
+<path fill="#427561" d="M12 89Q55 44 98 89Q56 131 12 89"/>
+<path fill="#dc9b73" d="M44 58h22v17q-11 18-22 0Z"/>
+<ellipse cx="55" cy="45" rx="24" ry="28" fill="#efb88e"/>
+<path fill="#293c33" d="M29 43Q27 13 55 14Q84 14 81 45Q64 36 60 25Q51 40 29 43"/>
+<g fill="#293c33"><circle cx="46" cy="46" r="2"/><circle cx="64" cy="46" r="2"/></g>
+<path d="M49 57q6 6 12 0" fill="none" stroke="#793f32" stroke-width="2" stroke-linecap="round"/>
+</svg><div><h3>Convenience seeker</h3><p>A hybrid employee finds out lunch is provided at the office tomorrow, but forgets to skip.</p></div></div>
+  <svg class="journey" viewBox="0 0 174 54" role="img" aria-label="Mood falls from calm to helpless as the deadline passes and the meal still comes"><line x1="0" x2="174" y1="10" y2="10" stroke="#dcdad0" stroke-width=".3"/><line x1="0" x2="174" y1="27.0" y2="27.0" stroke="#dcdad0" stroke-width=".3"/><line x1="0" x2="174" y1="44" y2="44" stroke="#dcdad0" stroke-width=".3"/><path d="M17.4 12.7 C33.4 12.7 36.2 17.5 52.2 17.5 C68.2 17.5 71.0 33.1 87.0 33.1 C103.0 33.1 105.8 42.3 121.8 42.3 C137.8 42.3 140.6 37.9 156.6 37.9" fill="none" stroke="#305d48" stroke-width=".9" stroke-linecap="round"/><circle cx="17.4" cy="12.7" r="1.8" fill="#305d48"/><text x="17.4" y="20.2" text-anchor="middle" font-weight="600">Calm</text><circle cx="52.2" cy="17.5" r="1.8" fill="#305d48"/><text x="52.2" y="25.0" text-anchor="middle" font-weight="600">Relaxed</text><circle cx="87.0" cy="33.1" r="1.8" fill="#305d48"/><text x="87.0" y="28.6" text-anchor="middle" font-weight="600">Frustrated</text><circle cx="121.8" cy="42.3" r="1.8" fill="#305d48"/><text x="121.8" y="37.8" text-anchor="middle" font-weight="600">Helpless</text><circle cx="156.6" cy="37.9" r="1.8" fill="#305d48"/><text x="156.6" y="33.4" text-anchor="middle" font-weight="600">Guilty</text></svg>
+  <div class="cols stage"><p>Plans change</p><p>Puts it off</p><p>9 pm passes</p><p>Still coming</p><p>It arrives</p></div>
+  <h3>Doing</h3>
+  <div class="cols"><p>Hears that lunch is provided at the office tomorrow.</p><p>Gets busy with the evening.</p><p>Opens the app late. Skipping has closed.</p><p>Sees lunch on its way the next day.</p><p>Leaves the dabba uneaten.</p></div>
+  <h3>Thinking</h3>
+  <div class="cols"><p>“I should skip lunch.”</p><p>“I’ll do it in a bit.”</p><p>“Oh no, I forgot.”</p><p>“I can’t stop it now.”</p><p>“What a waste. I paid for that.”</p></div>
+  <h3>Opportunity</h3>
+  <div class="cols"><p>The news doesn’t turn into a skip.</p><p>The deadline is easy to lose.</p><p>There is nowhere to turn.</p><p>They can only watch it come.</p><p>Food and money are lost.</p></div>
+  <p class="after tried">This journey comes from my personas and assumptions, not from interviews.</p>
+  <div class="run bottom"><span>User journey map</span><span class="num">11</span></div>
+</section>
+
+<!-- 4 · Full-width image -->
+<section class="page">
+  <p class="kicker">Kicker label</p>
+  <h2 class="h2">Full-width figure</h2>
+  <figure class="fill">
+    <div class="ph">Board screenshot</div>
+    <figcaption class="caption"><b>Fig. 1</b>Caption describing what the image shows and why it matters.</figcaption>
+  </figure>
+  <div class="run bottom"><span>Section title</span><span class="num">12</span></div>
+</section>
+
+<!-- 5 · Image + text -->
+<section class="page">
+  <div class="grid">
+    <div class="c4 body" style="flex:none">
+      <p class="kicker">Kicker label</p>
+      <h2 class="h2">Image with a side column</h2>
+      <p>Explains the figure: what was tried, what we noticed and what changed as a result.</p>
+      <div class="proscons" style="grid-template-columns:1fr;margin-top:5mm">
+        <div><h4>Cons</h4><ul><li>Placeholder point</li><li>Placeholder point</li><li>Placeholder point</li></ul></div>
+      </div>
+    </div>
+    <figure class="c8 fill">
+      <div class="ph">Image</div>
+      <figcaption class="caption"><b>Fig. 2</b>Caption sits under the image, aligned to its left edge.</figcaption>
+    </figure>
+  </div>
+  <div class="run bottom"><span>Section title</span><span class="num">13</span></div>
+</section>
+
+<!-- 6 · Phone screens row -->
+<section class="page">
+  <p class="kicker">Kicker label</p>
+  <h2 class="h2">Screens side by side</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,50mm);gap:5mm 18mm;justify-content:center;align-content:start">
+    <figure><div class="ph phone">Screen</div><figcaption class="caption"><b>01</b>Screen caption</figcaption></figure>
+    <figure><div class="ph phone">Screen</div><figcaption class="caption"><b>02</b>Screen caption</figcaption></figure>
+    <figure><div class="ph phone">Screen</div><figcaption class="caption"><b>03</b>Screen caption</figcaption></figure>
+    <figure><div class="ph phone">Screen</div><figcaption class="caption"><b>04</b>Screen caption</figcaption></figure>
+  </div>
+  <div class="run bottom"><span>Section title</span><span class="num">14</span></div>
+</section>
+</html>
