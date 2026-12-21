@@ -1,6 +1,39 @@
 // The design notes beside each screen on Canvas 2.0's Screens page: the thinking behind it, in my own voice.
 // Keyed by the screen's id in states.js. Edit them on the canvas (served by states/serve.py) or here; keep it valid JSON.
 const NOTES = {
+  "lock-standard": [
+    "I put the 9 pm cutoff in the notification headline so the user can check the deadline without opening the app. The second line explains when delivery times can still change.",
+    "I also considered having the delivery person ask about tomorrow’s meals. I’m unsure how often they’d reach the user in person before 9 pm."
+  ],
+  "lock-pattern": [
+    "The layout stays familiar, but the message changes when there’s a pattern. Mentioning that the user usually skips every second Sunday explains why the reminder is relevant tonight.",
+    "“Skipping meals tomorrow?” leaves the decision with the user. A past routine can change."
+  ],
+  "lock-alarm": [
+    "For someone who tends to miss notifications, I tried a more noticeable cue. The alarm rings at 8:30 pm, leaving half an hour to skip tomorrow’s meals.",
+    "The visual hierarchy puts the deadline first, with familiar Snooze and Stop controls below. Both act on the alarm, so dismissing it leaves the meals scheduled."
+  ],
+  "lock-snoozed": [
+    "After Snooze, the alarm shrinks to a compact countdown. Showing the next ring time beside the 9 pm cutoff reduces cognitive load when the user is busy."
+  ],
+  "profile": [
+    "I kept Profile focused on a quick plan check, showing how many meals were delivered, how many were skipped and how many are left."
+  ],
+  "profile-reminder": [
+    "I set the default reminder for 8:30 pm, half an hour before skipping closes. That gives the user time to review tomorrow’s meals without setting up a separate phone reminder.",
+    "Two familiar previews show how a notification and an alarm will look. This supports recognition over recall and keeps setup to a single choice."
+  ],
+  "profile-alarm": [
+    "An alarm gives the user a more noticeable cue if notifications are easy to miss. The tick moves to Alarm and the text confirms it’ll ring daily at 8:30 pm."
+  ],
+  "profile-time": [
+    "Home handles one-off changes. In Profile, the user can set a usual time for each meal, so a change in routine only needs one edit.",
+    "I reused the same time picker and added “Lunch every day” to make it clear which deliveries the change affects."
+  ],
+  "balance": [
+    "The brief says skipped meals are credited at the end of the plan. For this prototype, I assumed the user could withdraw that value or apply it to the next plan.",
+    "Showing ₹720 alongside six meals makes the credit tangible. The dated list lets the user check each ₹120 entry against a meal they skipped."
+  ],
   "manage-next": [
     "The empty state shows when the current plan ends so the user knows why December has no scheduled meals."
   ],

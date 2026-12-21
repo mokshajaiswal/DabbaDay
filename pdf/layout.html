@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<title>DabbaDay · Process book · Layout</title>
+<title>DabbaDay · Design journey · Layout</title>
 <!--
-  Layout template for the process book PDF. Every page is a fixed A4 portrait sheet.
+  Layout template for the design journey PDF. Every page is a fixed A4 portrait sheet.
   Placeholder text and grey boxes only: the board's content goes in once this layout is approved.
   Print with pdf/build.sh (headless Chrome).
 
@@ -32,9 +32,9 @@ h1,h2,h3,h4,p,figure,ol{margin:0}
   break-after:page;display:flex;flex-direction:column}
 .page:last-child{break-after:auto}
 @media screen{.page{margin:10mm auto;box-shadow:0 2px 14px #0003}}
-/* ?frames: every page as a frame, three to a row, for the brainstorming board (index.html). */
+/* ?frames: every page as a frame, five to a row, for the brainstorming board (index.html). */
 html.frames,html.frames body{background:transparent;overflow:hidden}
-html.frames body{display:grid;grid-template-columns:repeat(3,210mm);gap:60px;width:max-content}
+html.frames body{display:grid;grid-template-columns:repeat(5,210mm);gap:60px;width:max-content}
 html.frames .page{margin:0;box-shadow:none}
 .strip{position:absolute;left:0;width:100%;height:7mm;display:block}
 .strip.top{top:0}.strip.bottom{bottom:0}
@@ -151,6 +151,60 @@ html.frames .page{margin:0;box-shadow:none}
 .calm .cols p{padding:0 2mm;text-align:center}
 .calm .cols.stage p{font-weight:600}
 
+.calm .chance{margin-top:5mm}
+
+.calm.journeyed>*{flex:none}
+.calm.journeyed .journey{margin:4mm 0 0}
+.calm.journeyed .who{margin-top:5mm;padding:2.5mm 5mm}
+.calm.journeyed .who svg{width:18mm;height:18mm}
+.calm.journeyed h3{margin:3mm 0 1mm}
+.calm.journeyed .who h3{margin:0}
+.calm.journeyed .cols{padding-bottom:1.5mm}
+.calm.journeyed p{line-height:1.4}
+.calm.journeyed .tried{margin-top:2.5mm}
+.calm.journeyed .ask{margin-top:3.5mm;padding:3mm 5mm}
+.calm.journeyed .ask h3{margin:0 0 1mm}
+
+
+.calm .pairs{display:grid;grid-template-columns:1fr 1fr;gap:4mm 10mm;margin-top:5mm}
+.calm .pairs img{display:block;width:44mm;margin:0 0 4mm}
+.calm .pairs h3{margin:0 0 1.5mm}
+.calm .pairs p b{display:block;margin-top:2mm}
+.calm .pairs p,.calm .pairs li{line-height:1.4}
+.calm.wf>*{flex:none}
+.calm.wf>.sub:first-child,.calm.wf>.pairs:first-child{margin-top:0}
+.calm.wf>.run.bottom{position:absolute}
+.calm .sub{margin:6mm 0 0;padding-bottom:2mm;border-bottom:.3mm solid var(--rule)}
+.calm .crit{margin-top:4mm}
+.calm .hmw{margin-top:4mm}
+.calm .case{margin-top:4mm;padding:3mm 4mm;border-radius:2.5mm;border:.3mm solid var(--rule)}
+.calm .door svg{display:block;width:100%;height:auto}
+.calm .door blockquote{margin:5mm 0 0;padding-left:4mm;border-left:.6mm solid var(--rule)}
+.calm .door blockquote p{margin-bottom:3mm}
+.calm .caption{margin-top:5mm;color:var(--muted)}
+.calm .caption a,.calm .intro a{color:inherit}
+
+.calm.vis>*{flex:none}
+.calm.vis>.run.bottom{position:absolute}
+.calm.vis>.sub:first-child,.calm.vis>h3:first-child{margin-top:0}
+.calm.vis>h3:not(.sub){margin-top:9mm}
+.calm.vis .shots{margin-top:4mm;gap:6mm}
+.calm .shots{display:flex;gap:5mm;margin-top:2mm;align-items:flex-start}
+.calm .shots img{display:block;width:auto;max-width:100%;border-radius:1.5mm}
+.calm .shots figure{margin:0}
+.calm .shots figcaption{margin-top:1.5mm;color:var(--muted);max-width:52mm;line-height:1.35}
+.calm .minis{display:grid;grid-template-columns:repeat(3,auto);gap:3mm 4mm;justify-content:start}
+.calm .minis figcaption{max-width:30mm}
+
+.calm.ai>*{flex:none}
+.calm.ai>.run.bottom{position:absolute}
+.calm.ai>.sub:first-child{margin-top:0}
+.calm .grid4{display:grid;grid-template-columns:repeat(4,37mm);gap:5mm;margin-top:7mm;align-items:start}
+.calm .grid4 img{width:100%;display:block}
+.calm .asks{display:flex;flex-direction:column;align-items:flex-start;gap:5mm;margin-top:6mm}
+.calm .asks img{display:block;width:106mm;border-radius:2.5mm}
+.calm.ai>.asks:first-child{margin-top:0}
+
 /* ---------- Contents ---------- */
 .lotus-head{display:flex;align-items:center;gap:3mm}
 .lotus-head svg{width:11mm;height:6.6mm;flex:none;fill:var(--kumkum)}
@@ -241,6 +295,10 @@ addEventListener('DOMContentLoaded',()=>{
     <li><span class="t">How might we</span><span class="p">9</span></li>
     <li><span class="t">Exploring the problems</span><span class="p">10</span></li>
     <li><span class="t">User journey map</span><span class="p">11</span></li>
+    <li><span class="t">Solutions I was thinking of</span><span class="p">12</span></li>
+    <li><span class="t">Wireframing</span><span class="p">13</span></li>
+    <li><span class="t">Visual direction</span><span class="p">20</span></li>
+    <li><span class="t">Using AI</span><span class="p">23</span></li>
   </ol>
   <div class="run bottom"><span></span><span class="num">2</span></div>
 </section>
@@ -451,7 +509,7 @@ addEventListener('DOMContentLoaded',()=>{
 </section>
 
 <!-- 11 · User journey map -->
-<section class="page calm dense">
+<section class="page calm dense journeyed">
   <h2 class="h1 lotus-head"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#lotus"/></svg>User journey map</h2>
   <div class="who one"><svg aria-hidden="true" viewBox="0 0 110 110">
 <circle cx="55" cy="55" r="55" fill="#bfdccc"/>
@@ -463,7 +521,7 @@ addEventListener('DOMContentLoaded',()=>{
 <g fill="#293c33"><circle cx="46" cy="46" r="2"/><circle cx="64" cy="46" r="2"/></g>
 <path d="M49 57q6 6 12 0" fill="none" stroke="#793f32" stroke-width="2" stroke-linecap="round"/>
 </svg><div><h3>Convenience seeker</h3><p>A hybrid employee finds out lunch is provided at the office tomorrow, but forgets to skip.</p></div></div>
-  <svg class="journey" viewBox="0 0 174 54" role="img" aria-label="Mood falls from calm to helpless as the deadline passes and the meal still comes"><line x1="0" x2="174" y1="10" y2="10" stroke="#dcdad0" stroke-width=".3"/><line x1="0" x2="174" y1="27.0" y2="27.0" stroke="#dcdad0" stroke-width=".3"/><line x1="0" x2="174" y1="44" y2="44" stroke="#dcdad0" stroke-width=".3"/><path d="M17.4 12.7 C33.4 12.7 36.2 17.5 52.2 17.5 C68.2 17.5 71.0 33.1 87.0 33.1 C103.0 33.1 105.8 42.3 121.8 42.3 C137.8 42.3 140.6 37.9 156.6 37.9" fill="none" stroke="#305d48" stroke-width=".9" stroke-linecap="round"/><circle cx="17.4" cy="12.7" r="1.8" fill="#305d48"/><text x="17.4" y="20.2" text-anchor="middle" font-weight="600">Calm</text><circle cx="52.2" cy="17.5" r="1.8" fill="#305d48"/><text x="52.2" y="25.0" text-anchor="middle" font-weight="600">Relaxed</text><circle cx="87.0" cy="33.1" r="1.8" fill="#305d48"/><text x="87.0" y="28.6" text-anchor="middle" font-weight="600">Frustrated</text><circle cx="121.8" cy="42.3" r="1.8" fill="#305d48"/><text x="121.8" y="37.8" text-anchor="middle" font-weight="600">Helpless</text><circle cx="156.6" cy="37.9" r="1.8" fill="#305d48"/><text x="156.6" y="33.4" text-anchor="middle" font-weight="600">Guilty</text></svg>
+  <svg class="journey" viewBox="0 0 174 54" role="img" aria-label="Mood falls from calm to helpless as the deadline passes and the meal still comes"><line x1="0" x2="174" y1="10" y2="10" stroke="#dcdad0" stroke-width=".3"/><line x1="0" x2="174" y1="27.0" y2="27.0" stroke="#dcdad0" stroke-width=".3"/><line x1="0" x2="174" y1="44" y2="44" stroke="#dcdad0" stroke-width=".3"/><path d="M17.4 12.7 C33.4 12.7 36.2 17.5 52.2 17.5 C68.2 17.5 71.0 33.1 87.0 33.1 C103.0 33.1 105.8 42.3 121.8 42.3 C137.8 42.3 140.6 37.9 156.6 37.9" fill="none" stroke="#305d48" stroke-width=".9" stroke-linecap="round"/><circle cx="17.4" cy="12.7" r="1.8" fill="#305d48"/><text x="17.4" y="20.2" text-anchor="middle" font-weight="600">Calm</text><circle cx="52.2" cy="17.5" r="1.8" fill="#305d48"/><text x="52.2" y="25.0" text-anchor="middle" font-weight="600">Relaxed</text><circle cx="87.0" cy="33.1" r="1.8" fill="#305d48"/><text x="87.0" y="28.6" text-anchor="middle" font-weight="600">Frustrated</text><circle cx="121.8" cy="42.3" r="4" fill="none" stroke="#a3203d" stroke-width=".6"/><circle cx="121.8" cy="42.3" r="1.8" fill="#a3203d"/><text x="121.8" y="37.8" text-anchor="middle" font-weight="600">Helpless</text><circle cx="156.6" cy="37.9" r="4" fill="none" stroke="#a3203d" stroke-width=".6"/><circle cx="156.6" cy="37.9" r="1.8" fill="#a3203d"/><text x="156.6" y="33.4" text-anchor="middle" font-weight="600">Guilty</text></svg>
   <div class="cols stage"><p>Plans change</p><p>Puts it off</p><p>9 pm passes</p><p>Still coming</p><p>It arrives</p></div>
   <h3>Doing</h3>
   <div class="cols"><p>Hears that lunch is provided at the office tomorrow.</p><p>Gets busy with the evening.</p><p>Opens the app late. Skipping has closed.</p><p>Sees lunch on its way the next day.</p><p>Leaves the dabba uneaten.</p></div>
@@ -471,50 +529,214 @@ addEventListener('DOMContentLoaded',()=>{
   <div class="cols"><p>“I should skip lunch.”</p><p>“I’ll do it in a bit.”</p><p>“Oh no, I forgot.”</p><p>“I can’t stop it now.”</p><p>“What a waste. I paid for that.”</p></div>
   <h3>Opportunity</h3>
   <div class="cols"><p>The news doesn’t turn into a skip.</p><p>The deadline is easy to lose.</p><p>There is nowhere to turn.</p><p>They can only watch it come.</p><p>Food and money are lost.</p></div>
-  <p class="after tried">This journey comes from my personas and assumptions, not from interviews.</p>
+  <p class="after tried">This is just one of the situations I was thinking about, based on my personas and assumptions.</p>
+  <div class="ask chance"><h3>Where I saw an opportunity</h3><p>The low points are when they feel helpless and guilty, so that is where a solution could help. What if DabbaDay partnered with donation places, so an unwanted meal can be donated to someone who needs it?</p></div>
   <div class="run bottom"><span>User journey map</span><span class="num">11</span></div>
 </section>
 
-<!-- 4 · Full-width image -->
-<section class="page">
-  <p class="kicker">Kicker label</p>
-  <h2 class="h2">Full-width figure</h2>
-  <figure class="fill">
-    <div class="ph">Board screenshot</div>
-    <figcaption class="caption"><b>Fig. 1</b>Caption describing what the image shows and why it matters.</figcaption>
-  </figure>
-  <div class="run bottom"><span>Section title</span><span class="num">12</span></div>
+<!-- 12 · Solutions -->
+<section class="page calm dense">
+  <h2 class="h1 lotus-head"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#lotus"/></svg>Solutions I was thinking of</h2>
+  <div class="intro">
+    <p>Looking at the journey map, these are the ideas that came to mind, some to stop the meal from being forgotten and some for when it already has been.</p>
+  </div>
+  <h3>Before the cutoff</h3>
+  <ul>
+    <li>Show upcoming meals on the home screen, each with its own Skip.</li>
+    <li>Remind people before 9 pm, with a notification or an alarm.</li>
+    <li>Let the delivery person mention it at the doorstep.</li>
+    <li>Use past skips to point out a meal they are likely to skip.</li>
+    <li>Let people pause meals for a set of dates, for holidays.</li>
+  </ul>
+  <h3>When they feel helpless</h3>
+  <ul>
+    <li>Offer a later time, since a late meeting might only mean a later lunch.</li>
+    <li>Let them donate the meal instead, so there is still something they can do.</li>
+  </ul>
+  <h3>When they feel guilty</h3>
+  <ul>
+    <li>DabbaDay partners with donation places, so the meal reaches someone who needs it.</li>
+    <li>Thank them, so a bad moment ends as a good one.</li>
+  </ul>
+  <h3>Building awareness</h3>
+  <ul>
+    <li>Small cards or banners that remind people skipping is an option, in a positive way and never as blame.</li>
+    <li>A food fact can help, such as Indian homes wasting about 55 kg of food per person a year (UNEP, 2024).</li>
+  </ul>
+  <h3>What I would need to check</h3>
+  <ul>
+    <li>A partner who can accept the meal before it is sent out.</li>
+    <li>How late a meal can still be redirected or rescheduled.</li>
+    <li>What happens to the person’s meal credit when they donate.</li>
+  </ul>
+  <div class="run bottom"><span>Solutions I was thinking of</span><span class="num">12</span></div>
 </section>
 
-<!-- 5 · Image + text -->
-<section class="page">
-  <div class="grid">
-    <div class="c4 body" style="flex:none">
-      <p class="kicker">Kicker label</p>
-      <h2 class="h2">Image with a side column</h2>
-      <p>Explains the figure: what was tried, what we noticed and what changed as a result.</p>
-      <div class="proscons" style="grid-template-columns:1fr;margin-top:5mm">
-        <div><h4>Cons</h4><ul><li>Placeholder point</li><li>Placeholder point</li><li>Placeholder point</li></ul></div>
-      </div>
-    </div>
-    <figure class="c8 fill">
-      <div class="ph">Image</div>
-      <figcaption class="caption"><b>Fig. 2</b>Caption sits under the image, aligned to its left edge.</figcaption>
-    </figure>
+<!-- 13 · Wireframing 1 -->
+<section class="page calm dense wf">
+  <h2 class="h1 lotus-head"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#lotus"/></svg>Wireframing</h2>
+  <div class="intro">
+    <p>This is where it started. I used tldraw to sketch low-fidelity wireframes and brainstorm possible solutions and layouts. <a href="https://www.tldraw.com/f/7NTkg2ckRDYuu8x1pnz0K?d=v-1648.-620.5208.3586.page" target="_blank" rel="noopener">Original sketches ↗</a></p>
   </div>
-  <div class="run bottom"><span>Section title</span><span class="num">13</span></div>
+  <h3 class="sub">01 · Managing meals</h3>
+  <div class="pairs crit">
+    <article><h3>Visibility and clarity</h3><p>Can I look back at delivered and skipped meals, then see what’s coming and what I’ve already scheduled to skip?</p></article>
+    <article><h3>Ease of interaction</h3><p>Can I skip a specific meal directly from home and immediately see what changed?</p></article>
+  </div>
+  <div class="pairs">
+    <article><img src="assets/layout-1.png" alt=""><h3>Horizontal calendar</h3><p><b>Pro</b>Swipe through daily meal cards or tap a date in the seven-day strip.</p><p><b>Cons</b></p><ul><li>Upgrades, savings and kitchen updates take up space that could show tomorrow’s meals.</li><li>Only one day’s meals are visible at a time.</li><li>The date strip gives no clue which days already have skips.</li></ul></article>
+    <article><img src="assets/layout-2.png" alt=""><h3>Date-wise cards</h3><p><b>Pro</b>Tomorrow’s meals are visible straight away, with Skip beside each eligible meal.</p><p><b>Cons</b></p><ul><li>Reaching a distant date takes repeated scrolling.</li><li>Today’s deliveries take up space before the first available Skip action.</li><li>Repeating “Skip” beside every eligible meal makes skipping look like the main purpose of the app.</li><li>Closely spaced links make it easy to tap the wrong row.</li></ul></article>
+  </div>
+  <div class="run bottom"><span>Wireframing</span><span class="num">13</span></div>
 </section>
 
-<!-- 6 · Phone screens row -->
-<section class="page">
-  <p class="kicker">Kicker label</p>
-  <h2 class="h2">Screens side by side</h2>
-  <div style="display:grid;grid-template-columns:repeat(2,50mm);gap:5mm 18mm;justify-content:center;align-content:start">
-    <figure><div class="ph phone">Screen</div><figcaption class="caption"><b>01</b>Screen caption</figcaption></figure>
-    <figure><div class="ph phone">Screen</div><figcaption class="caption"><b>02</b>Screen caption</figcaption></figure>
-    <figure><div class="ph phone">Screen</div><figcaption class="caption"><b>03</b>Screen caption</figcaption></figure>
-    <figure><div class="ph phone">Screen</div><figcaption class="caption"><b>04</b>Screen caption</figcaption></figure>
+<!-- 14 · Wireframing 2 -->
+<section class="page calm dense wf">
+  <div class="pairs">
+    <article><img src="assets/layout-3.png" alt=""><h3>Individual meal tiles</h3><p><b>Pro</b>Change one meal’s delivery time directly on its tile. The other meals stay as planned.</p><p><b>Cons</b></p><ul><li>Skip could mean one meal or the whole day.</li><li>Choosing a specific meal may take an extra step.</li><li>Longer status labels can crowd the narrow tiles.</li></ul></article>
+    <article><img src="assets/layout-4.png" alt=""><h3>Monthly calendar</h3><p><b>Pro</b>Scan the whole month at once. Each date shows breakfast, lunch and dinner from left to right.</p><p><b>Cons</b></p><ul><li>Today opens first, so Skip is hidden after the cutoff.</li><li>Seeing the whole month at once comes at a cost. You have to decode the colours and remember which bar represents each meal.</li><li>Comparing meal details still takes swiping back and forth.</li></ul></article>
   </div>
-  <div class="run bottom"><span>Section title</span><span class="num">14</span></div>
+  <div class="run bottom"><span>Wireframing</span><span class="num">14</span></div>
+</section>
+
+<!-- 15 · Wireframing 3 -->
+<section class="page calm dense wf">
+  <h3 class="sub">02 · Reaching subscribers</h3>
+  <div class="pairs crit">
+    <article><h3>Timely reminders</h3><p>Can I see what’s planned for tomorrow and how much time I have to make a change?</p></article>
+    <article><h3>Control over reminders</h3><p>Can I choose which meals I hear about, how often and when?</p></article>
+  </div>
+  <div class="pairs">
+    <article><img src="assets/layout-5.png" alt=""><h3>Cutoff notification</h3><p><b>Pro</b>Shows the meal and deadline without opening the app.</p><p><b>Cons</b></p><ul><li>Daily alerts can become easy to ignore.</li><li>A fixed send time may miss someone’s planning window.</li></ul></article>
+    <article><img src="assets/layout-6.png" alt=""><h3>Custom reminders</h3><p><b>Pro</b>Subscribers can match alerts to their routine and snooze when busy.</p><p><b>Cons</b></p><ul><li>Setup takes effort before the first reminder helps.</li><li>A late snooze could push the alert past 9 pm.</li></ul></article>
+  </div>
+  <div class="run bottom"><span>Wireframing</span><span class="num">15</span></div>
+</section>
+
+<!-- 16 · Wireframing 4 -->
+<section class="page calm dense wf">
+  <div class="pairs door">
+    <article><h3>At the doorstep</h3><p>Ask once a day. For a single delivery, that delivery person asks. For multiple deliveries, only the person bringing the last meal asks.</p><svg viewBox="0 0 580 295" width="100%" role="img" aria-label="A delivery worker offers a stacked tiffin to a subscriber at their open door and asks about tomorrow’s meals.">
+<g stroke="#39483e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path stroke="#969d90" d="M44 269Q243 265 527 269M289 263L288 24L469 21L473 268M298 263L296 32L461 29L464 265"/>
+<path fill="#f4e4cd" d="M461 30L511 9L516 280L464 266Z"/>
+<path d="M470 41L502 28L504 128L471 132ZM473 160L505 160L508 263L474 256Z"/>
+<circle cx="499" cy="144" r="4" fill="#39483e"/>
+<path fill="#fffefa" d="M151 126L150 103Q138 85 155 74L187 78L188 91L195 99L188 101Q188 116 173 112L174 128Z"/>
+<path fill="#7fa18b" d="M139 85Q139 56 171 60Q187 62 190 78L211 81L201 86Z"/>
+<path d="M146 86L151 100Q142 88 155 90M180 91h1M179 105l7 1"/>
+<path fill="#c7ddcb" d="M148 118Q121 126 122 153L126 201L185 200L180 133L174 121Q160 132 148 118Z"/>
+<path fill="#8ba993" d="M125 132L99 135Q89 139 91 185L124 184ZM94 151L122 150"/>
+<path d="M126 201L121 257L140 257L154 215L168 256L187 256L185 200M121 257L119 266L150 266Q151 261 140 257M168 257L167 265L198 265Q197 258 187 256"/>
+<path fill="#fffefa" d="M359 126L360 108Q341 110 344 96L338 93L345 85Q345 62 368 64Q400 69 381 105L384 129Z"/>
+<path fill="#51594e" d="M344 82Q342 54 376 60Q400 65 390 91Q410 100 395 119L382 115L376 89Q360 89 354 76Z"/>
+<path d="M351 87h1M345 99l7-1"/>
+<path fill="#f1c9a4" d="M359 117Q372 131 383 116Q403 119 402 155L406 200L339 199L344 137Q347 122 359 117Z"/>
+<path d="M345 200L348 257L361 257L372 209L386 257L399 257L401 201M348 257Q334 258 334 265L362 265L361 257M386 257Q374 259 374 265L401 266L399 257"/>
+<path fill="#fffefa" d="M147 147Q148 178 172 181L232 181Q247 188 262 176L257 170L181 165L171 142M351 141L332 163L280 167L271 177L343 179L368 153"/>
+<path fill="#e2e9e4" d="M231 133Q256 129 281 133L279 173Q253 177 233 172Z"/>
+<path d="M243 130Q246 105 267 130M232 145Q255 148 280 145M233 159Q255 162 279 158M240 133L242 172M273 134L271 173M218 126l-9-6M223 117l-4-10M287 120l8-8"/>
+<path fill="#fffefa" d="M40 10Q129 3 255 10Q278 12 271 43Q268 53 215 51L197 66L201 51Q38 56 29 44Q18 19 40 10Z"/>
+</g>
+<text x="150" y="36" text-anchor="middle" font-size="17" fill="#39483e">Any changes for tomorrow?</text>
+</svg><blockquote><p>“You can skip a meal in the app until 9 tonight.”</p><p>“Oh, I’m out for lunch tomorrow. I’ll skip it now.”</p></blockquote></article>
+    <article><p><b>Pro</b>The delivery itself becomes a reminder, even if the subscriber has notifications turned off.</p><p><b>Cons</b></p><ul><li>Contactless deliveries and handoffs to someone else miss the subscriber.</li><li>If the last meal arrives close to or after 9 pm, the reminder may come too late.</li></ul></article>
+  </div>
+  <div class="run bottom"><span>Wireframing</span><span class="num">16</span></div>
+</section>
+
+<!-- 17 · Wireframing 5 -->
+<section class="page calm dense wf">
+  <h3 class="sub">03 · Avoiding waste</h3>
+  <p class="hmw">How might we prevent food waste when a subscriber’s plans change, especially after the 9 pm cutoff?</p>
+  <div class="pairs">
+    <article><img src="assets/layout-7.png" alt=""><h3>Homepage spotlight</h3><p><b>Pro</b>A glance at the banner explains how early skips help the kitchen. No tap needed.</p><p><b>Cons</b></p><ul><li>The banner takes space away from upcoming meals.</li><li>Unrelated updates can bury the planning reminder.</li></ul><div class="case"><h3>Before the cutoff</h3><p>Someone knows they’ll be away tomorrow. An early skip lets the kitchen prepare one fewer portion.</p></div></article>
+    <article><img src="assets/layout-10.png" alt=""><h3>Donate instead</h3><p><b>Pro</b>Gives an unwanted meal another destination while the kitchen can still redirect it.</p><p><b>Cons</b></p><ul><li>We need a partner with capacity to accept the meal before dispatch.</li><li>Subscribers need to know what happens to their credit before confirming.</li></ul><div class="case"><h3>When another time won’t help</h3><p>If the subscriber is away for the whole day, offer donation while the meal can still be redirected.</p></div></article>
+  </div>
+  <div class="run bottom"><span>Wireframing</span><span class="num">17</span></div>
+</section>
+
+<!-- 18 · Wireframing 6 -->
+<section class="page calm dense wf">
+  <h3 class="sub">04 · Reschedule a meal</h3>
+  <p class="hmw">A late meeting might mean a later lunch. Offering another slot could prevent a skip or an uneaten meal.</p>
+  <div class="pairs">
+    <article><img src="assets/layout-8.png" alt=""><h3>Chevron on the meal</h3><p>Tap anywhere on an eligible tile to pick a new time.</p><p><b>Pro</b>Leaves more room for the time.</p><p><b>Con</b></p><ul><li>The arrow could also mean “View meal details”.</li></ul></article>
+    <article><img src="assets/layout-9.png" alt=""><h3>Edit beside the time</h3><p>Tap Edit to open the same time picker without leaving home.</p><p><b>Pro</b>Makes it clearer what can change.</p><p><b>Con</b></p><ul><li>Repeated labels make a full day harder to scan.</li></ul></article>
+  </div>
+  <div class="run bottom"><span>Wireframing</span><span class="num">18</span></div>
+</section>
+
+<!-- 19 · Wireframing 7 -->
+<section class="page calm dense wf">
+  <h3 class="sub">05 · Personalisation across meals and reminders</h3>
+  <p class="hmw">Our three priorities are managing meals, reaching subscribers and avoiding waste. We folded the fourth idea into the first two to highlight relevant meals and time reminders around familiar routines.</p>
+  <div class="pairs crit">
+    <article><h3>What could AI pick up?</h3><p>Compare past skips by weekday and meal. For example, a subscriber skipped lunch on three of the last four Sundays but kept breakfast and dinner.</p></article>
+    <article><h3>What changes for the subscriber?</h3><p>Highlight Sunday lunch before the cutoff. Keep it scheduled unless the subscriber confirms a skip.</p></article>
+  </div>
+  <div class="pairs">
+    <article><img src="assets/layout-11.png" alt=""><h3>01 · Managing meals</h3><p><b>Pro</b>The label points to the specific meal and explains why it stands out.</p><p><b>Cons</b></p><ul><li>A familiar routine can change.</li><li>A highlight could look like a confirmed skip. Keep the meal time visible.</li></ul></article>
+    <article><img src="assets/layout-12.png" alt=""><h3>02 · Reaching subscribers</h3><p><b>Pro</b>The same suggestion reaches subscribers who haven’t opened the app.</p><p><b>Cons</b></p><ul><li>Repeated guesses can feel intrusive.</li><li>A second alert can be annoying. Replace the generic reminder for that meal.</li></ul></article>
+  </div>
+  <div class="run bottom"><span>Wireframing</span><span class="num">19</span></div>
+</section>
+
+<!-- 20 · Visual direction -->
+<section class="page calm dense vis">
+  <h2 class="h1 lotus-head"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#lotus"/></svg>Visual direction</h2>
+  <div class="intro">
+    <img src="assets/vis-note.png" alt="My note on what a dabba means" style="display:block;width:100%;margin-bottom:3mm;border:.3mm solid var(--rule);border-radius:2mm">
+    <p style="color:var(--muted);margin:-1.5mm 0 3mm">My note, written in Figma.</p>
+    <p>I wanted an Indian vibe, with motifs that reflect safe and good food, like the lotus for purity and cleanliness. I kept it colourful, because food is colourful, and Indian food especially.</p>
+  </div>
+  <h3>References I collected</h3>
+  <div class="shots"><img src="assets/vis-mood.jpg" alt="" style="width:100%"></div>
+  <div class="run bottom"><span>Visual direction</span><span class="num">20</span></div>
+</section>
+
+<!-- 21 · Visual direction -->
+<section class="page calm dense vis">
+  <h3>Splash explorations</h3>
+  <div class="shots"><img src="assets/vis-splash-early.jpg" alt="" style="height:64mm"><img src="assets/vis-splash.jpg" alt="" style="height:64mm"></div>
+  <h3>Visual design explorations</h3>
+  <div class="shots"><figure><img src="../visuals/board-1.jpg" alt="" style="height:60mm"><figcaption>Photorealistic tiffins, the preferred direction. Breakfast in marigold, lunch in teal and dinner in indigo.</figcaption></figure><div class="minis"><figure><img src="../visuals/board-2.jpg" alt="" style="height:24mm"><figcaption>Illustration system</figcaption></figure><figure><img src="../visuals/board-3.jpg" alt="" style="height:24mm"><figcaption>Shape and material</figcaption></figure><figure><img src="../visuals/board-4.jpg" alt="" style="height:24mm"><figcaption>Three tapered forms</figcaption></figure><figure><img src="../visuals/board-5.jpg" alt="" style="height:24mm"><figcaption>Open enamel tiffins</figcaption></figure><figure><img src="../visuals/board-6.jpg" alt="" style="height:24mm"><figcaption>First palette study</figcaption></figure></div></div>
+  <h3>App references</h3>
+  <div class="shots"><figure><img src="../visuals/pin-845.jpg" alt="" style="height:30mm"><figcaption>Food app screens</figcaption></figure><figure><img src="../visuals/pin-844.jpg" alt="" style="height:30mm"><figcaption>Food delivery UI kit</figcaption></figure><figure><img src="../visuals/pin-843.jpg" alt="" style="height:30mm"><figcaption>Recipe app</figcaption></figure><figure><img src="../visuals/pin-842.jpg" alt="" style="height:30mm"><figcaption>Ingredient converter</figcaption></figure></div>
+  <div class="run bottom"><span>Visual direction</span><span class="num">21</span></div>
+</section>
+
+<!-- 22 · Visual direction -->
+<section class="page calm dense vis">
+  <h3 class="sub">The dabba</h3>
+  <p class="hmw">I tried various logo explorations, but the dabba tiffin ones represent healthy, home cooked food best. I started by sketching, thinking of a dabba where the last compartment is the biggest, because that is where you put rice, which you need more of than dal. Dabbas can be cylindrical too, so I explored different directions.</p>
+  <p class="hmw">Then I used AI, GPT 6.2, to generate the logo and realistic illustrations from my idea, and went through a lot of iterations. This is the one I went forward with.</p>
+  <div class="shots"><img src="assets/vis-dabbas12.jpg" alt="" style="height:54mm"><img src="assets/vis-dabbas8.jpg" alt="" style="height:45mm"></div>
+  <div class="shots"><figure><img src="assets/vis-chat.jpg" alt="My prompt and the result" style="height:66mm"><figcaption style="max-width:none">My prompt, and the shape it gave me.</figcaption></figure><figure><img src="assets/vis-logo.jpg" alt="" style="height:56mm"><figcaption>Logo iteration</figcaption></figure></div>
+  <div class="run bottom"><span>Visual direction</span><span class="num">22</span></div>
+</section>
+
+<!-- 23 · Using AI -->
+<section class="page calm dense ai">
+  <h2 class="h1 lotus-head"><svg viewBox="0 0 40 24" aria-hidden="true"><use href="#lotus"/></svg>Using AI</h2>
+  <div class="intro">
+    <p>I used AI at the high fidelity design stage, and to construct some of the images and assets. I also experimented a lot with different high fidelity layouts, which are in the Screens section of my canvas.</p>
+  </div>
+  <div class="grid4"><img src="assets/hifi-4.png" alt=""><img src="assets/hifi-5.png" alt=""><img src="assets/hifi-6.png" alt=""><img src="assets/hifi-7.png" alt=""><img src="assets/hifi-8.png" alt=""><img src="assets/hifi-9.png" alt=""><img src="assets/hifi-10.png" alt=""><img src="assets/hifi-11.png" alt=""></div>
+  <div class="run bottom"><span>Using AI</span><span class="num">23</span></div>
+</section>
+
+<!-- 24 · Using AI -->
+<section class="page calm dense ai">
+  <h3 class="sub">Some of my prompts</h3>
+  <div class="intro"><p>I used a lot of prompts, reiterated a lot and tried many experiments, so I can’t add all of them. Here are some of the prompts I used to design and develop the whole experience.</p></div>
+  <div class="asks"><img src="assets/prompt-1.jpg" alt="One of my prompts"><img src="assets/prompt-2.jpg" alt="One of my prompts"><img src="assets/prompt-3.jpg" alt="One of my prompts"><img src="assets/prompt-4.jpg" alt="One of my prompts"></div>
+  <div class="run bottom"><span>Using AI</span><span class="num">24</span></div>
+</section>
+
+<!-- 25 · Using AI -->
+<section class="page calm dense ai">
+  <div class="asks"><img src="assets/prompt-5.jpg" alt="One of my prompts"><img src="assets/prompt-6.jpg" alt="One of my prompts"><img src="assets/prompt-7.jpg" alt="One of my prompts"><img src="assets/prompt-8.jpg" alt="One of my prompts"><img src="assets/prompt-9.jpg" alt="One of my prompts"></div>
+  <div class="run bottom"><span>Using AI</span><span class="num">25</span></div>
 </section>
 </html>

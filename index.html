@@ -297,8 +297,8 @@ function sections(page){
   const onBoard = (name, el) => [name, () => el, () => goTo(el)]
   if(page === 'proto') return [['Final prototypes', () => $('#final'), () => jump('final', true)], ['Flows', () => $('#flows'), () => jump('flows', true)]]
   if(page === 'screens') return [...[...document.querySelectorAll('.flow')].map((el, f) => onBoard(FLOWS[f][0], el)), ['Rough screens', () => $('#rough'), () => jump('rough', true)]]
-  return [['Brief', '#facts', 0], ['Maths', '#math', 1], ['Personas', '#people', 2], ['Ideas', '#title', 3], ['Landing', '#wire', 4], ['Reminders', '#reach', 5], ['Avoiding waste', '#waste', 7], ['Reschedule', '#reschedule', 9], ['Patterns', '#patterns', 6], ['Visuals', '#visuals', 10], ['Process book', '#book', null]]
-    .map(([name, sel, i]) => [name, () => brainWin().document.querySelector(sel), () => i === null ? brainWin().toBook() : brainWin().jump(i)])
+  // The research board is archived in brainstorming.html; only the process book is on the canvas.
+  return [['Design journey', () => brainWin().document.querySelector('#book'), () => brainWin().toBook()]]
 }
 // Brings one flow's heading to the top left, at a size you can read.
 function goTo(el){
