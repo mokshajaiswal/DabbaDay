@@ -57,9 +57,14 @@ figure{margin:0}
 .preview iframe{width:414px;height:872px;display:block;border:10px solid #2f332f;border-radius:51px;background:#f2f2f2;box-shadow:0 14px 40px #26292122}
 .preview>img{display:block;width:414px;height:auto;border:10px solid #2f332f;border-radius:51px;box-shadow:0 14px 40px #26292122;-webkit-user-drag:none}
 .preview::after{content:'';position:absolute;inset:9px;border:2px solid #2f332f;border-radius:42px;pointer-events:none}
-.preview::before{content:'';position:absolute;z-index:-1;inset:-6000px;background:#1b1c1b;opacity:0;pointer-events:none;transition:opacity .35s}
 .front{z-index:5}.front .preview.on{z-index:5;isolation:isolate;cursor:default}
-.showing .preview.on::before{opacity:1;pointer-events:auto;cursor:zoom-out}
+/* Full screen: darken the window itself and fade out the rest of the board. A huge backdrop on the zoomed board
+   had to be painted the first time, and the light page flashed through meanwhile. */
+#view{transition:background-color .35s}
+.showing #view{background-color:#1b1c1b;background-image:none;cursor:zoom-out}
+.fades{transition:opacity .35s}
+.faded{opacity:0!important;pointer-events:none}
+.clear{background:none!important;border-color:transparent!important;box-shadow:none!important}
 .open,.open:hover{position:absolute;z-index:3;inset:0;width:100%;padding:0;border-radius:51px;background:none;cursor:zoom-in}
 .on .open{display:none}
 :is(.open,.tune,#bar button):focus-visible{outline:3px solid #6f9c84;outline-offset:3px}
@@ -77,7 +82,7 @@ figure{margin:0}
 #options label span{position:absolute;left:12px;top:0;line-height:44px;color:#666;pointer-events:none}
 #options select{width:100%;height:44px;padding:0 12px;border:0;border-radius:12px;background:none;color:inherit;font:600 15px var(--font);text-align-last:right;cursor:pointer}
 #options select:hover{background:#f2f2f2}
-@media(prefers-reduced-motion:reduce){.glide,.preview::before{transition:none}}
+@media(prefers-reduced-motion:reduce){.glide,.fades,#view{transition:none}}
 
 /* Page 1: Screens */
 #screens{left:22px;top:30px;width:max-content}
@@ -121,6 +126,7 @@ figure{margin:0}
 .film svg{width:34px;height:34px;fill:currentColor}
 .film.playing button{background:none}
 .film.playing button b{opacity:0}
+#final .tune{display:none}
 </style>
 
 <div id="view"><main>
@@ -158,7 +164,7 @@ figure{margin:0}
 </main></div>
 <!-- The Brainstorming board loads on demand. -->
 <iframe id="brain" title="Brainstorming: the research board" hidden></iframe>
-<div id="pages" role="group" aria-label="Canvas pages"><button aria-pressed="true" onclick="jump('brainstorming')">Brainstorming</button><button aria-pressed="false" onclick="jump('screens',true)">Screens</button><button aria-pressed="false" onclick="jump('final',true)">Prototype</button></div>
+<div id="pages" role="group" aria-label="Canvas pages"><button aria-pressed="true" onclick="jump('brainstorming')">Brainstorming</button><button aria-pressed="false" onclick="jump('final',true)">Prototype</button><button aria-pressed="false" onclick="jump('screens',true)">All screens</button></div>
 <div id="hint">Drag to pan · Scroll to explore · Pinch to zoom</div>
 <aside aria-label="Zoom"><button aria-label="Zoom out" onclick="zoom(.8)">−</button><output id="scale"></output><button aria-label="Zoom in" onclick="zoom(1.25)">+</button></aside>
 <!-- Sections of the page you're on, as on Medium: small dashes at the side that open into a list on hover. -->
@@ -181,7 +187,7 @@ FLOWS.forEach(([, list]) => list.forEach(([id, title, when, page, steps = []]) =
 const screens = $('#screens'), drafts = JSON.parse(localStorage.getItem('stateNotes') || '{}')
 const noteLines = id => NOTES[id] || (drafts[id] || '').split('\n').filter(l => l.trim())
 FLOWS.forEach(([name, list], f) => screens.insertAdjacentHTML('beforeend', '<div class="flow"><h3>' + (f + 1) + ' · ' + esc(name) + '<span>' + list.length + ' ' + (list.length === 1 ? 'state' : 'states') + '</span></h3><div>'
-  + list.map(([id, title, when], k) => '<article class="state"><div class="still"><img src="states/shots/' + id + '.png?v=2" width="788" height="1704" alt="' + esc(title) + ': ' + esc(when) + '">'
+  + list.map(([id, title, when], k) => '<article class="state"><div class="still"><img src="states/shots/' + id + '.png?v=3" width="788" height="1704" alt="' + esc(title) + ': ' + esc(when) + '">'
     + '</div>'
     + '<div class="about"><h4>' + esc(title) + '</h4><div class="written"><span>Notes</span><ul data-note="' + id + '">' + noteLines(id).map(n => '<li>' + esc(n) + '</li>').join('') + '</ul></div>' + '</div></article>').join('') + '</div></div>'))
 // Notes can be typed into when the canvas is served by states/serve.py, which saves them into states/notes.js.
@@ -262,7 +268,7 @@ function showPage(two){
   board.classList.toggle('proto', two)
   document.querySelectorAll('.p1').forEach(e => e.inert = two)
   document.querySelectorAll('.p2').forEach(e => e.inert = !two)
-  document.querySelectorAll('#pages button').forEach((b, k) => b.setAttribute('aria-pressed', k === +two + 1))
+  document.querySelectorAll('#pages button').forEach((b, k) => b.setAttribute('aria-pressed', k === (two ? 1 : 2)))
 }
 let current = 'brainstorming'
 function jump(name, smooth, researchHash = ''){
@@ -342,7 +348,7 @@ view.onwheel = e => { e.preventDefault(); hideOptions(); if(shown) return; if(e.
 const pts = new Map()
 let pressed, from
 view.onpointerdown = e => {
-  if(shown){ if(e.target === shown) closePreview(); return }
+  if(shown){ if(e.target === shown || !shown.contains(e.target)) closePreview(); return }
   // A phone can be dragged like the rest of the board; only a still press opens it.
   pressed = e.button || pts.size ? null : e.target.closest('.open')
   if(!pressed && e.target.closest('button:not(.open),a,input,label,select,textarea,[contenteditable]')) return
@@ -381,9 +387,15 @@ function openPreview(p){
   const frame = p.querySelector(':scope>iframe')
   if(players.has(p)){ players.get(p).hold(); frame.inert = false; frame.focus() }
   else if(frame){ frame.inert = false; frame.contentWindow.postMessage('open', '*') }
-  for(let e = p; e !== board; e = e.parentElement) for(const other of e.parentElement.children) if(other !== e && !other.inert){ other.inert = true; asleep.push(other) }
+  for(let e = p; e !== board; e = e.parentElement){
+    if(e !== p) e.classList.add('clear')
+    for(const other of e.parentElement.children) if(other !== e){
+      other.classList.add('fades', 'faded')
+      if(!other.inert){ other.inert = true; asleep.push(other) }
+    }
+  }
   document.body.classList.add('showing')
-  $('#barTune').hidden = !p.dataset.name
+  $('#barTune').hidden = !p.dataset.name || !!p.closest('#final') // the final prototypes show no design options
   glide(); fit(p); $('#barClose').focus({preventScroll:true})
 }
 // The lock screen leads into the app, so closing it puts the lock screen back.
@@ -399,6 +411,7 @@ function closePreview(){
   asleep.forEach(e => e.inert = false); asleep = []
   showPage(board.classList.contains('proto')) // puts back the other page's inert
   document.body.classList.remove('showing')
+  board.querySelectorAll('.faded, .clear').forEach(e => e.classList.remove('faded', 'clear'))
   ;[x, y, z] = before; glide(() => { settle(); if(!players.has(p)) rewind(frame) }); draw()
   const open = p.querySelector('.open'); open.style.display = 'block'; open.focus({preventScroll:true}); open.style.display = ''
 }
@@ -448,6 +461,8 @@ addEventListener('message', e => { if(e.source === $('#brain').contentWindow && 
 addEventListener('keydown', e => {
   if(e.key === 'Escape'){ if(menuFor){ const b = menuFor; hideOptions(); b.focus({preventScroll:true}) } else closePreview() }
 })
+// A link like #app makes the browser scroll the board to that section, which throws the canvas off. It moves only by its transform.
+view.addEventListener('scroll', () => view.scrollTo(0, 0))
 function openSection(){
   const hash = location.hash.slice(1)
   const section = {app:'final', states:'screens', messages:'messaging'}[hash] || hash
