@@ -12,11 +12,12 @@
   Everything decorative is inline SVG shapes, never a CSS background image or an SVG pattern:
   Chrome turns both into low-resolution pictures when it prints, so they'd come out pixelated.
 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&display=block">
 <style>
 @page{size:210mm 297mm;margin:0}
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 :root{
-  --font:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;
+  --font:"Nunito Sans",system-ui,sans-serif;
   --paper:#faf9f5; --ink:#262f29; --muted:#6b7068; --rule:#dcdad0;
   --green:#234a3e; --green-2:#305d48; --mint:#e9efe7; --lilac:#ebeaf6; --lilac-ink:#383653;
   --kumkum:#a3203d; --marigold:#f2b233; --cream:#f6ecd2;

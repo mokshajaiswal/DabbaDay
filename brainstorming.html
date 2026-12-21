@@ -7,10 +7,11 @@
 <meta name="apple-mobile-web-app-title" content="DabbaDay">
 <title>DabbaDay · Research board</title>
 <script>if(parent!==window)document.documentElement.classList.add('framed') // inside Canvas 2.0, whose side nav lists the sections</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&display=block">
 <style>
 html.framed aside button:is([onclick^="jump"],[onclick^="toBook"]){display:none}
 *{box-sizing:border-box}
-:root{--font:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+:root{--font:"Nunito Sans",system-ui,sans-serif}
 body{margin:0;background:#faf9f5;color:#262f29;font:18px/1.37 var(--font)}
 #view{position:fixed;inset:0;touch-action:none;cursor:grab;background-image:radial-gradient(circle,rgba(90,89,55,var(--dot-alpha)) var(--dot-radius),transparent calc(var(--dot-radius) + .3px));overflow:hidden}
 #view:active{cursor:grabbing}
@@ -412,7 +413,7 @@ aside button:is([onclick^="jump"],[onclick^="toBook"]){display:none}
 <!-- The process book's pages, live from pdf/layout.html; a click opens the built PDF (sh pdf/build.sh after changing it). -->
 <section id="book" aria-labelledby="bookTitle"><h2 id="bookTitle">Design journey</h2>
 <p class="viewhint">Click any page to view it as a PDF</p>
-<div class="sheets"><iframe title="Design journey pages" src="pdf/layout.html?frames" tabindex="-1"></iframe><div class="pages"></div></div></section>
+<div class="sheets"><iframe title="Design journey pages" src="pdf/layout.html?frames&v=2" tabindex="-1"></iframe><div class="pages"></div></div></section>
 </main></div>
 <div id="reader" role="dialog" aria-label="Design journey" hidden><iframe title="Design journey PDF"></iframe><button class="close" aria-label="Close the design journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <nav hidden aria-label="Board sections"><button onclick="jump(0)">Brief</button><button onclick="jump(1)">Maths</button><button onclick="jump(2)">Personas</button><button onclick="jump(3)">Ideas</button><button onclick="jump(4)">Landing</button><button onclick="jump(5)">Reminders</button><button onclick="jump(7)">Avoiding waste</button><button onclick="jump(9)">Reschedule</button><button onclick="jump(6)">Patterns</button><button onclick="jump(8)">Fit all</button></nav>
@@ -647,7 +648,7 @@ book.querySelector('iframe').addEventListener('load',e=>{
  toBook() // the board grew with the pages, so go back to page 1
 })
 function openBook(page){
- reader.querySelector('iframe').src='pdf/DabbaDay-design-journey.pdf#page='+page+'&view=FitH'
+ reader.querySelector('iframe').src='pdf/DabbaDay-design-journey.pdf?v=2#page='+page+'&view=FitH'
  reader.hidden=false;reader.querySelector('.close').focus()
  if(parent!==window)parent.postMessage('book-open','*') // Canvas 2.0 hides its page buttons meanwhile
 }
