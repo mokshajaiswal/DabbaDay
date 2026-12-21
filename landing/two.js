@@ -1507,9 +1507,9 @@ const ticking = now >= CUTOFF - 60 && now < CUTOFF && setInterval(() => {
   if(!left) clearInterval(ticking)
 }, 1000)
 
-// The exploration shows its splash on the board and plays it when the preview opens.
-if(visualExploration){
-  $('.dish').classList.add('has-motif')
+// The exploration shows its splash on the board and plays it when the preview opens. Any frame can ask for a splash layout too (?splash=stacked).
+if(visualExploration || new URLSearchParams(location.search).has('splash')){
+  if(visualExploration) $('.dish').classList.add('has-motif')
   const splash = $('#splash-view').content.firstElementChild.cloneNode(true)
   const holdSplash = new URLSearchParams(location.search).get('splash') === 'arched'
   let splashTimer
