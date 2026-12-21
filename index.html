@@ -187,7 +187,7 @@ FLOWS.forEach(([, list]) => list.forEach(([id, title, when, page, steps = []]) =
 const screens = $('#screens'), drafts = JSON.parse(localStorage.getItem('stateNotes') || '{}')
 const noteLines = id => NOTES[id] || (drafts[id] || '').split('\n').filter(l => l.trim())
 FLOWS.forEach(([name, list], f) => screens.insertAdjacentHTML('beforeend', '<div class="flow"><h3>' + (f + 1) + ' · ' + esc(name) + '<span>' + list.length + ' ' + (list.length === 1 ? 'state' : 'states') + '</span></h3><div>'
-  + list.map(([id, title, when], k) => '<article class="state"><div class="still"><img src="states/shots/' + id + '.png?v=3" width="788" height="1704" alt="' + esc(title) + ': ' + esc(when) + '">'
+  + list.map(([id, title, when], k) => '<article class="state"><div class="still"><img src="states/shots/' + id + '.png?v=4" width="788" height="1704" alt="' + esc(title) + ': ' + esc(when) + '">'
     + '</div>'
     + '<div class="about"><h4>' + esc(title) + '</h4><div class="written"><span>Notes</span><ul data-note="' + id + '">' + noteLines(id).map(n => '<li>' + esc(n) + '</li>').join('') + '</ul></div>' + '</div></article>').join('') + '</div></div>'))
 // Notes can be typed into when the canvas is served by states/serve.py, which saves them into states/notes.js.
