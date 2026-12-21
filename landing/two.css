@@ -836,6 +836,8 @@ p.plusOne::after{content:none}
 .mini .pills i+i{background:#fff;color:#163a2e}
 @media (prefers-reduced-motion:no-preference){.remMode[aria-checked=true] .ring{animation:ringing 1.6s ease-in-out infinite}}
 @keyframes ringing{0%,60%,100%{rotate:0deg}10%,30%,50%{rotate:-14deg}20%,40%{rotate:14deg}}
+@media (prefers-reduced-motion:no-preference){.remMode[aria-checked=true] .banner{animation:arrive .9s cubic-bezier(.22,1,.36,1) .1s backwards}}
+@keyframes arrive{from{opacity:0;transform:translateY(-14px)}}
 /* Plain balance page: where each part of the balance came from. */
 .creditRows li{min-height:60px;padding:14px 0;gap:16px} /* a little air above and below each meal */
 #balanceDetails .creditCard{padding:26px 24px 16px} /* the last row's own height pads the bottom, so it needs less */

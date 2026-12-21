@@ -580,7 +580,8 @@ function skip(meal, m, {offset, index}){
     $('.second', dialog).onclick = () => {
       dismiss()
       meal.kept = true
-      setStatus([meal], '', `${meal.name} is back on for ${short(date)}`)
+      meal.status = ''
+      render()
     }
     settle(height)
   })
@@ -612,9 +613,9 @@ function restore(meal, m, {offset, index}, returnFocus){
   if(returnFocus) dialog.addEventListener('close', returnFocus, {once:true})
   else backToCard(m)
 }
-// Drag the knob across to confirm. A tap only shows which way to go; a second one confirms, for anyone who can't drag.
+// Drag the knob across to confirm. A tap only shows which way to go.
 function slideToConfirm(track, confirm){
-  const knob = $('i', track), label = $('span', track)
+  const knob = $('i', track)
   const room = () => track.clientWidth - knob.offsetWidth - 2 * knob.offsetLeft
   let grip = null, by = 0, tapped = 0, done = false
   const move = value => {
@@ -663,10 +664,7 @@ function slideToConfirm(track, confirm){
   track.onclick = event => {
     if(done) return
     if(tapped === -1) return tapped = 0
-    if(!event.detail || tapped && event.timeStamp - tapped > 500) return finish() // keyboard, or a second, separate tap
-    if(tapped) return
-    tapped = event.timeStamp
-    label.textContent = 'Slide, or tap again'
+    if(!event.detail) return finish() // keyboard or screen reader
     if(!calm.matches) knob.animate([{translate:'0'}, {translate:'34px', offset:.45}, {translate:'0'}], {duration:620, easing:'cubic-bezier(.2,.8,.2,1)'})
   }
 }
@@ -1425,6 +1423,29 @@ $('#toHome').onclick = () => {
   render({scroll:true})
   main.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'})
 }
+// Pulling down at the top of home, like a refresh, brings tomorrow's card back. Nothing on screen says so, on purpose.
+function refresh(){
+  if(picked.offset || picked.index !== TODAY + 1) $('#toHome').onclick()
+}
+let tug = null
+const tugFrom = ({clientX:x, clientY:y}) => tug = main.scrollTop <= 0 ? {x, y} : null
+const tugTo = ({clientX:x, clientY:y}) => {
+  if(tug && y - tug.y > 70 && y - tug.y > 2 * Math.abs(x - tug.x)) refresh()
+  tug = null
+}
+main.addEventListener('touchstart', event => tugFrom(event.touches[0]), {passive:true})
+main.addEventListener('touchend', event => tugTo(event.changedTouches[0]), {passive:true})
+main.addEventListener('pointerdown', event => { if(event.pointerType === 'mouse' && !event.button) tugFrom(event) })
+addEventListener('pointerup', event => { if(event.pointerType === 'mouse') tugTo(event) })
+// A trackpad or wheel: only a scroll that started at the top counts, so scrolling back up the page doesn't.
+let wheeled = 0, wheelAt = 0
+main.addEventListener('wheel', event => {
+  if(event.timeStamp - wheelAt > 250) wheeled = main.scrollTop <= 0 ? 0 : NaN
+  wheelAt = event.timeStamp
+  if(Math.abs(event.deltaY) < Math.abs(event.deltaX)) return
+  wheeled -= event.deltaY
+  if(wheeled > 150){ wheeled = NaN; refresh() }
+}, {passive:true})
 // Sheets go away with a tap on the pill, a tap outside, or a pull down from the top.
 let leaving = null
 function dismiss(from = 0){
@@ -1561,8 +1582,10 @@ if(visualExploration || new URLSearchParams(location.search).has('splash')){
   // placed and turned where the font set it on the curve. Done once the font is in, so the places are right.
   const SVG = 'http://www.w3.org/2000/svg'
   let letterAt = .15
-  const lettered = document.fonts.ready.then(() => {
-    for(const word of splash.querySelectorAll('.splash-arcs text')){
+  function letterWords(){
+    const words = [...splash.querySelectorAll('.splash-arcs text:not(.splash-letter)')]
+    if(words.some(word => !word.getNumberOfChars())) return // a frame that isn't drawn has no places to read; try next time
+    for(const word of words){
       const group = document.createElementNS(SVG, 'g')
       group.setAttribute('class', word.getAttribute('class') || '')
       ;[...word.textContent].forEach((char, i) => {
@@ -1580,11 +1603,12 @@ if(visualExploration || new URLSearchParams(location.search).has('splash')){
       letterAt += .03 // a breath between the words
       word.replaceWith(group)
     }
-  })
+  }
 
   async function playSplash(){
     showSplash()
-    await lettered
+    await document.fonts.ready
+    letterWords()
     splash.classList.remove('playing')
     void splash.offsetWidth
     splash.classList.add('playing')
