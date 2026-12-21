@@ -958,12 +958,12 @@ function renderProfile(){
   const meals = monthDays(0).flat(), count = (...states) => meals.filter(meal => states.includes(meal.status)).length
   const used = count('Delivered', 'Donated', 'Pending', 'Sharing'), back = meals.filter(inBalance).length
   $('#planEnd').textContent = planEnd
-  // The month at a glance: meals left leads, delivered and skipped under it, and one bar of the whole month
+  // The month at a glance: meals left out of the month's total leads, delivered and skipped under it, and one bar of the whole month
   // (delivered, then skipped, on a light track still to come), so the split reads without any numbers.
   const left = meals.length - used - back, paused = count('Paused')
   const missed = paused === back && back ? 'paused' : paused ? 'skipped or paused' : 'skipped'
   const part = n => `${n / meals.length * 100}%`
-  $('#plan').innerHTML = `<div class="face planCard"><h2>${left} ${left === 1 ? 'meal' : 'meals'} left</h2><p><span><i class="ringDone"></i>${used} delivered</span><span><i class="ringMissed"></i>${back} ${missed}</span></p>
+  $('#plan').innerHTML = `<div class="face planCard"><h2>${left} of ${meals.length} meals left</h2><p><span><i class="ringDone"></i>${used} delivered</span><span><i class="ringMissed"></i>${back} ${missed}</span></p>
       <div class="split" role="img" aria-label="${used} delivered, ${back} ${missed}, ${left} to come, out of ${meals.length}"><i class="ringDone" style="width:${part(used)}"></i><i class="ringMissed" style="width:${part(back)}"></i></div></div>
     <button data-do="balance" class="face given purse"><span><strong>${back ? `${back} meal${back === 1 ? '' : 's'}` : 'No meals'} in your balance${icon('right')}</strong><small>${back ? `Worth ${credit(back)}` : 'Meals you skip in time land here'}</small></span>${icon('wallet')}</button>
     <div class="face"><h2>Meal delivery preferences</h2>
@@ -1377,7 +1377,7 @@ function remPreview(mode, time){
 }
 function remindersCard(){
   const r = reminders[0], now = remMode(r), time = clock(r.time)
-  return `<div class="face prefs reminders${r.on ? '' : ' stopped'}"><div class="remHead"><div><h2 id="remHeading">Meal skip reminder</h2>
+  return `<div class="face prefs reminders${r.on ? '' : ' stopped'}"><div class="remHead"><div><h2 id="remHeading">‘Meal skip’ reminder</h2>
       <p class="remNote" id="remNote">${r.on ? remModes.find(m => m.mode === now).note.replace('at TIME every day', `<span class="keep">at ${time} every day</span>`) : 'You won’t get a reminder before skipping closes.'}</p></div>
       <button class="switch" role="switch" aria-checked="${r.on}" data-rem="toggle" aria-labelledby="remHeading" aria-describedby="remNote"></button></div>
     <div class="remModes" role="radiogroup" aria-label="How to remind you"${r.on ? '' : ' aria-disabled="true"'}>${remModes.map(({mode, label}) => `

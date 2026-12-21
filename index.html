@@ -2,218 +2,68 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Added to a phone's home screen, the board and every design in it open without the browser's bars. -->
+<script>if(new URLSearchParams(location.search).has("embed"))location.replace("brainstorming.html"+location.hash)</script>
 <link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" href="landing/assets/icon-180.png?v=2">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="DabbaDay">
-<title>DabbaDay · Research board</title>
+<title>DabbaDay · Canvas 2.0</title>
+<!-- Brainstorming holds the research. Screens and Prototype hold the visual work. -->
 <style>
 *{box-sizing:border-box}
 :root{--font:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
 body{margin:0;background:#faf9f5;color:#262f29;font:18px/1.37 var(--font)}
 #view{position:fixed;inset:0;touch-action:none;cursor:grab;background-image:radial-gradient(circle,rgba(90,89,55,var(--dot-alpha)) var(--dot-radius),transparent calc(var(--dot-radius) + .3px));overflow:hidden}
 #view:active{cursor:grabbing}
-main{position:absolute;transform-origin:0 0;width:1280px;height:6570px;user-select:none}
+main{position:absolute;transform-origin:0 0;width:1280px;height:1000px;user-select:none}
 main>*{position:absolute}
-h1,h2,h3,p{margin:0}
-h1{font-size:53px;letter-spacing:-2.5px;font-weight:600}
-h2{font-size:30px;letter-spacing:-1px;font-weight:600}
-h3{font-size:22px;letter-spacing:-.5px;margin-bottom:9px}
-header{top:20px;left:22px}
-#facts{top:165px;left:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 24px;width:1236px}
-#facts p{background:#e9efe7;border-radius:10px;padding:17px 22px 20px}
-b{display:block;font-size:33px;color:#305d48;letter-spacing:-1px}
-.paper,.problem{background:#fffefa;box-shadow:0 2px 6px #382d1512;border:1px solid #e2e0d6;padding:24px;border-radius:4px}
-.paper p+p{margin-top:10px}
-#math{left:15px;top:536px;width:603px;transform:rotate(-.65deg)}
-table{width:100%;border-collapse:collapse;margin:14px 0;text-align:center;font-variant-numeric:tabular-nums}
-th,td{padding:7px;border-bottom:1px solid #deded5}
-th{font-size:15px}
-.caption{font-size:16px;color:#596056}
-#scope{font-size:16px;top:542px;left:659px;width:605px;transform:rotate(1deg)}
-#people{top:1240px;left:22px;width:1236px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
-#people h2{grid-column:1/-1}
-.persona{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:26px;padding:30px;border-radius:14px;background:#e0eee6;color:#204937}
-.persona+.persona{background:#f7e6ce;color:#593b22}
-.persona svg{flex:none;width:110px;height:110px}
-.persona h3{font-size:26px}
- .instances{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:16px}
-.instances p{position:relative;background:#fffefa;border-radius:9px;padding:14px 16px;font-size:17px}
-.instances p::before{content:"";position:absolute;top:-8px;left:26px;width:17px;height:17px;transform:rotate(45deg);background:inherit}
-#people .question{grid-column:1/-1;justify-self:center;width:850px}
-@media(max-width:510px){nav button{font-size:12px;padding:10px 6px}}
-.question{display:flex;align-items:flex-start;gap:14px;width:605px;padding:18px 22px;border-radius:10px;background:#ebeaf6;color:#383653;font:500 18px/1.4 var(--font)}
-.question::before{content:"?";flex:none;width:26px;text-align:center;border-radius:50%;background:#d9d6ee;font:600 18px/26px var(--font)}
-.question h3{font-size:19px;margin-bottom:8px}
-.question p{font-size:17px;font-weight:400}
-#ask{left:659px;top:852px}
-#credit{left:15px;top:980px}
-#title{top:1920px;left:20px}
-#target{top:1920px;left:885px;font-size:26px}
-.linked{background:#dceaf6;color:#24465c;font-size:16px}
-.problem .linked{margin-top:12px}
-#patterns>p{margin-top:10px}
-.note{width:221px;min-height:178px;padding:20px 19px;font-size:18px;line-height:1.32;letter-spacing:-.25px;box-shadow:1px 4px 5px #453a1d18,0 12px 12px -12px #453a1d42;border-radius:1px 1px 7px 1px}
-.note em{font-style:normal;font-weight:600}
-.problem{width:376px;padding:25px 27px;border:1px solid #bbbeb2;border-radius:8px;box-shadow:none}
-.problem p{font-size:19px}
-svg{top:0;left:0;overflow:visible;pointer-events:none}
-footer.question{top:3240px;left:22px;width:850px}
-nav,aside{position:fixed;display:flex;align-items:center;background:#fffefa;border:1px solid #dfdfd6;border-radius:30px;box-shadow:0 3px 14px #25241310;padding:5px;left:50%;transform:translateX(-50%);white-space:nowrap}
-nav{top:14px}nav[hidden]{display:none}aside{bottom:14px}
+/* Two pages on one board */
+main:not(.proto)>.p2,main.proto>.p1{visibility:hidden}
+h1,h2,h3,h4,p{margin:0}
+section>h2{font-size:38px;margin-bottom:8px}
+section>h2+.row{margin-top:40px}
+section>p{font-size:18px;color:#596056;margin-bottom:56px;max-width:760px}
+aside [hidden]{display:none}
+aside{position:fixed;display:flex;align-items:center;background:#fffefa;border:1px solid #dfdfd6;border-radius:30px;box-shadow:0 3px 14px #25241310;padding:5px;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap}
 button,output{font:500 14px/1.2 var(--font);color:inherit;padding:10px 15px;border:0;background:none;border-radius:22px;cursor:pointer}
 button:hover{background:#edf0e9}
-button.selected{background:#294f3e;color:white}
 output{padding:0 5px;cursor:default}
 #hint{position:fixed;bottom:27px;left:22px;color:#686e65;font-size:13px;pointer-events:none}
 @media(max-width:820px){#hint{display:none}button{padding:10px 9px;font-size:13px}}
-#wire,#reach,#patterns,#waste{left:1870px;width:1210px}
-#wire{top:30px}
-#reach{top:1610px}
-#handoff{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;margin-bottom:36px}
-#handoff blockquote{margin:0;padding:26px;background:#f7e6ce;border-radius:14px;font-size:21px}
-#handoff blockquote p{margin-top:14px;font-size:17px}
-#patterns{top:5550px}
-#waste{top:3250px}
-#waste h2{font-size:38px}
-#waste a{color:#315949}
-#waste .phone{position:relative;gap:9px}
-#waste .spot{background:#e4efdf;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.35}
-#waste .spot strong{font-size:15px;display:block}
-#waste .phone:not(#reschedule .phone) button{padding:4px 8px;font-size:13px}
-#waste .donate,#waste .confirm{background:#305949;color:white}
-#waste .deadline{display:block;margin-top:5px;font-size:11px;color:#575e56}
-#waste #donation .sheet,#waste #planDays .sheet{position:absolute;inset:auto 0 0;background:#fffefa;padding:18px;border-radius:22px;box-shadow:0 -8px 0 500px #24312745;clip-path:inset(-270px 0 0 round 22px)}
-#waste .phone{overflow:hidden}
-#waste .sheet p{margin:8px 0}
-#waste .sheet label{display:block;padding:6px 0}
-#waste .sheet button{padding:8px 12px;margin-top:10px}
-#waste .sheet .confirm:disabled{opacity:.45}
-#waste .layouts{margin-bottom:28px}
-#patterns .hint,#patterns .tiles .suggested{background:#d9e9fa;color:#234760}
-#patterns .hint{margin-top:7px;padding:7px;border-radius:6px;font-size:13px}
-#patterns .time{text-align:center;font-size:42px;margin:45px 0 30px}
-#patterns .alert{background:#edf3fa;padding:14px}
-#patterns .alert p{margin-top:12px}
-#patterns .alert strong{font-size:15px}
-#patterns h2,#reach h2{font-size:38px}
-#reach .day{padding:13px}
-#reach .day p{margin-top:8px}
-#reach .day strong{font-size:15px}
-#reach .alert{background:#edf2ea}
-#reach .time{text-align:center;font-size:42px;margin:45px 0 30px}
-#reach .row{padding:14px 0;border-bottom:1px solid #deded7}
-#reach .save{text-align:center;background:#355949;color:white;border-radius:9px;padding:10px;margin-top:auto}
-nav{max-width:96vw;overflow:auto}
-#wire h2{font-size:38px}
-#wire a{color:#396451;font-size:17px;float:right;margin-top:14px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin:28px 0 45px}
-.criteria article{background:#e9efe7;border-radius:12px;padding:22px}
-.layouts article{display:grid;grid-template-columns:268px 1fr;gap:24px;align-items:center}
-.layouts p+p{margin-top:15px}
-.phone{background:#fffefa;border:2px solid #50574f;border-radius:27px;height:500px;padding:24px 13px 15px;display:flex;flex-direction:column;gap:12px;font-size:14px;color:#343a34}
-.phone strong{font-size:18px}
-.phone span{display:flex;justify-content:space-between}
-.phone .tabs{margin-top:auto;padding:10px 10px 0;border-top:1px solid #ddd}
-.week,.month,.tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.phone i{font-style:normal;border-radius:5px;padding:6px 0;background:#f1f1ec}
-.phone .today{background:#355949;color:white}
-.phone .off{background:#dce9dd;color:#315747}
-.phone:has(.week){gap:6px}
-.week i{cursor:pointer}
-.week+.carousel{margin:0;flex-shrink:0}
-.extras{display:grid;gap:8px;font-size:13px}
-.extras p{padding:7px 12px;background:#f1f1ec;border-radius:8px}
-.phone .extras strong{font-size:14px;display:block}
-.phone .extras p+p{margin:0}
-.day{padding:8px;border:1px solid #dadbd5;border-radius:10px}
-.tileDate{display:grid;grid-template-columns:51px 1fr auto;align-items:center;font-weight:600}
-.tileDate small{color:#606b61;font-weight:400;font-size:12px}
-.day span{margin-top:5px}
-.tiles{grid-template-columns:repeat(3,1fr);margin-top:6px;font-size:12px}
-.phone .month i{padding:3px 2px 5px}
-.phone .month .today{background:#fffefa;color:#254635;box-shadow:inset 0 0 0 1.5px #355949}
-.bars{gap:2px;margin-top:3px}
-.bars em,.key em{height:5px;border-radius:2px;background:var(--meal)}
-.bars em{flex:1}
-.key{font-size:11px}
-.key em{display:inline-block;width:8px;margin:0 3px 2px 0}
-.phone:has(.month){gap:8px}
+#brain{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1;background:#faf9f5}
+.brain :is(#view,aside,#hint){visibility:hidden}
+#toc{position:fixed;z-index:4;top:50%;right:0;transform:translateY(-50%);padding:10px 14px 10px 18px}
+#toc[hidden]{display:none}
+#toc .dashes{display:grid;justify-items:end;gap:11px}
+#toc .dashes i{width:16px;height:3px;border-radius:2px;background:#c9cbc0;transition:width .2s,background .2s}
+#toc .dashes i.on{width:30px;background:#262f29}
+#toc .list{position:absolute;top:50%;right:10px;width:max-content;max-width:min(320px,80vw);max-height:80vh;overflow:auto;padding:10px;background:#fffefa;border:1px solid #dfdfd6;border-radius:14px;box-shadow:0 8px 30px #25241320;opacity:0;visibility:hidden;transform:translate(8px,-50%);transition:opacity .18s,transform .18s,visibility .18s}
+#toc:is(:hover,:focus-within) .list{opacity:1;visibility:visible;transform:translate(0,-50%)}
+#toc:is(:hover,:focus-within) .dashes{visibility:hidden}
+#toc .list button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;border-radius:9px;text-align:left;color:#6b7068}
+#toc .list button::before{content:"";flex:none;width:5px;height:5px;border-radius:50%}
+#toc .list button.on{color:#305d48;font-weight:600}
+#toc .list button.on::before{background:#305d48}
+#pages[hidden]{display:none}
+#pages{position:fixed;z-index:4;top:14px;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;gap:4px;padding:5px;background:#fffefa;border:1px solid #dfdfd6;border-radius:30px;box-shadow:0 3px 14px #25241310}
+#pages button{font:500 14px var(--font);color:#4a554d;padding:8px 14px;border-radius:20px}
+#pages button[aria-pressed=true]{background:#305d48;color:#fff}
+.showing :is(aside,#hint,#pages,#toc){visibility:hidden}
+.row{display:flex;gap:120px}
+figure{margin:0}
+.row figure{width:414px}
+.row figcaption{display:flex;justify-content:space-between;align-items:center;margin:6px 0 20px;min-height:24px}
 
-.layouts p strong{display:block;color:#396451}
-.layouts h4{margin:17px 0 5px;color:#935637}
-.layouts ul{margin:0;padding-left:19px;font-size:17px}
-.layouts li+li{margin-top:9px}
-.layouts li::marker{color:#935637}
-.phone .skip{font-weight:600;color:#305e48;text-decoration:underline}
-.carousel{margin-top:auto;display:flex;gap:8px;overflow:hidden;cursor:ew-resize}
-.carousel .day{flex:0 0 90%;background:#f5f6f1}
-.carousel:after{content:"";flex:0 0 10%}
-.phone .pager{justify-content:center;align-items:center;gap:8px}
-.pager button{padding:2px 10px;font-size:20px}
-.pager button:disabled{opacity:.28}
-.pager i{padding:0;width:6px;height:6px;background:#d5d6cd}
-.pager .active{background:#355949}
-.phone .pager+.tabs{margin-top:0}
-@media(max-width:510px){nav button{font-size:11px;padding:10px 4px}}
-#flex select{display:block;width:100%;font:600 11px var(--font);color:#255844;border:0;background:transparent;text-align:center;cursor:pointer;padding:3px 0}
-#flex .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
-#flex output{font-size:12px;color:#315747;line-height:1.35}
-#reschedule{margin:75px 0}
-#waste .case{align-self:center;background:#e9efe7;padding:28px;border-radius:12px;max-width:425px}
-#reschedule h2{font-size:30px}
-#reschedule .phone{position:relative;overflow:hidden;gap:15px}
-#reschedule .day{padding:8px 5px}
-#reschedule .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
-#reschedule .meal{background:#eef3ee;border-radius:6px;padding:7px 0;font:12px/1.5 var(--font)}
-#reschedule .meal:hover{background:#d7e8dc}
-#reschedule .meal span{justify-content:center;align-items:center;gap:3px}
-#reschedule .meal em{font:600 11px var(--font);color:#245b41;text-decoration:underline}
-#reschedule .meal .chev{font:600 18px/16px var(--font);text-decoration:none}
-#reschedule output{font-size:12px;line-height:1.4;color:#305949}
-#reschedule .sheet{position:absolute;inset:auto 0 0;background:#fffefa;box-shadow:0 0 0 500px #18332248;border-radius:20px;padding:20px}
-#reschedule .sheet label{display:block;padding:10px 0;cursor:pointer}
-#reschedule .sheet button{padding:10px}
-#reschedule .sheet button[type=submit]{background:#305949;color:white}
-#visuals{left:3420px;top:30px;width:1210px}
-#visuals h2{font-size:38px;margin-bottom:26px}
-#visuals figure{margin:0}
-#visuals img{display:block;width:100%;border-radius:10px;-webkit-user-drag:none}
-#visuals figcaption{font-size:16px;margin-top:10px;color:#48544d}
-#visuals a{color:inherit;text-underline-offset:4px}
-#visuals .studies{display:grid;grid-template-columns:730px 1fr;gap:40px}
-#visuals .lead{background:#e4eee5;border-radius:18px;padding:22px}
-#visuals .lead h3{display:flex;justify-content:space-between;align-items:center}
-#visuals .lead span{font-size:15px;color:#305949;background:#fffefa;padding:6px 12px;border-radius:18px;letter-spacing:0}
-#visuals .minis{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-#visuals .minis img{object-fit:contain;background:#fffefa;height:222px}
-#visuals .pins{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-#visuals .refs{margin:60px 0 18px;font-size:28px}
-#visuals a:hover img{outline:3px solid #789582}
-.preview iframe{width:414px;height:872px;display:block;border:10px solid #2f332f;border-radius:51px;background:#f2f2f2;box-shadow:0 14px 40px #26292122}
-/* Rows of phones that grow to the right: the main design, the notifications under it, and the discarded versions beside it. */
-#prototype,#messaging,#roughwork{width:max-content;min-width:458px}
-#prototype{left:4910px;top:30px}
-#messaging{left:4910px;top:1150px}
-#roughwork{left:7026px;top:30px}
-:is(#prototype,#messaging,#roughwork) h2{font-size:38px}
-:is(#prototype,#messaging,#roughwork) .row{display:flex;align-items:flex-start;gap:60px}
-:is(#prototype,#messaging,#roughwork) figure{width:414px;margin:0}
-:is(#prototype,#messaging,#roughwork) figcaption{display:flex;justify-content:space-between;align-items:center;margin:6px 0 20px}
-#roughwork img{display:block;width:414px;height:auto;border:10px solid #2f332f;border-radius:51px;box-shadow:0 14px 40px #26292122;-webkit-user-drag:none}
-/* Phones: click one to fill the window with it and black out the board. */
+/* Click a phone to open it full screen. */
 .preview{position:relative;width:414px;margin:auto}
-.preview::after{content:'';position:absolute;inset:9px;border:2px solid #2f332f;border-radius:42px;pointer-events:none} /* covers the hairline of page that shows at the screen's edge behind a dimmed sheet */
+.preview iframe{width:414px;height:872px;display:block;border:10px solid #2f332f;border-radius:51px;background:#f2f2f2;box-shadow:0 14px 40px #26292122}
+.preview>img{display:block;width:414px;height:auto;border:10px solid #2f332f;border-radius:51px;box-shadow:0 14px 40px #26292122;-webkit-user-drag:none}
+.preview::after{content:'';position:absolute;inset:9px;border:2px solid #2f332f;border-radius:42px;pointer-events:none}
 .preview::before{content:'';position:absolute;z-index:-1;inset:-6000px;background:#1b1c1b;opacity:0;pointer-events:none;transition:opacity .35s}
 .front{z-index:5}.front .preview.on{z-index:5;isolation:isolate;cursor:default}
 .showing .preview.on::before{opacity:1;pointer-events:auto;cursor:zoom-out}
-.open,.open:hover{position:absolute;inset:0;width:100%;padding:0;border-radius:51px;background:none;cursor:zoom-in}
+.open,.open:hover{position:absolute;z-index:3;inset:0;width:100%;padding:0;border-radius:51px;background:none;cursor:zoom-in}
 .on .open{display:none}
-#options select:focus-visible{outline:2px solid #6f9c84;outline-offset:-2px}
 :is(.open,.tune,#bar button):focus-visible{outline:3px solid #6f9c84;outline-offset:3px}
 .glide{transition:transform .45s cubic-bezier(.22,.8,.3,1)}
-.showing :is(aside,#hint){visibility:hidden}
 .tune{display:grid;place-items:center;width:44px;height:44px;margin:-10px -8px -10px 0;padding:0;border-radius:50%}
 .tune[aria-expanded=true]{background:#e4e9e0}
 .tune svg,#bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -222,580 +72,389 @@ nav{max-width:96vw;overflow:auto}
 #bar button{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:#363836;color:#f4f4f2}
 #bar button:hover,#bar [aria-expanded=true]{background:#4a4c4a}
 #bar [hidden],#options[hidden]{display:none}
-#options{position:fixed;width:min(320px,calc(100vw - 24px));padding:6px;border-radius:18px;background:#fff;color:#1f2421;box-shadow:0 10px 34px #14181633,0 0 0 1px #1418160f}
-/* One row per setting. The whole row is the dropdown; its name sits on top, on the left. */
+#options{position:fixed;z-index:9;width:min(320px,calc(100vw - 24px));padding:6px;border-radius:18px;background:#fff;color:#1f2421;box-shadow:0 10px 34px #14181633,0 0 0 1px #1418160f}
 #options label{position:relative;display:block;font-size:15px}
 #options label span{position:absolute;left:12px;top:0;line-height:44px;color:#666;pointer-events:none}
 #options select{width:100%;height:44px;padding:0 12px;border:0;border-radius:12px;background:none;color:inherit;font:600 15px var(--font);text-align-last:right;cursor:pointer}
-#options select:is(:hover,:open){background:#f2f2f2}
-@supports(appearance:base-select){
-#options select,#options ::picker(select){appearance:base-select}
-#options select{display:flex;align-items:center;justify-content:flex-end;gap:7px}
-#options select::picker-icon{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23666' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.500 4.500 3.500 3.500 3.500-3.500'/%3E%3C/svg%3E");height:12px;margin:0;line-height:0;transition:rotate .2s}
-#options select:open::picker-icon{rotate:180deg}
-#options ::picker(select){position-area:block-end span-inline-start;min-inline-size:190px;margin:4px 0;padding:6px;border:0;border-radius:16px;background:#fff;color:#1f2421;box-shadow:0 12px 36px #14181640,0 0 0 1px #1418161a}
-#options option{display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:0 10px 0 12px;border-radius:10px;font-weight:500}
-#options option:is(:hover,:focus-visible){background:#f2f2f2;outline:0}
-#options option:checked{font-weight:600}
-#options option::checkmark{order:1;margin:0;content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231f2421' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.500 4.500 4.500L19 7.500'/%3E%3C/svg%3E");height:18px;line-height:0}
-}
+#options select:hover{background:#f2f2f2}
 @media(prefers-reduced-motion:reduce){.glide,.preview::before{transition:none}}
-@media(max-width:420px){aside button{padding-inline:5px;font-size:13px}aside output{font-size:13px}}
-@media(max-width:374px){aside output{display:none}}
-</style>
-<div id="view">
-<main id="board">
-<header>
-<h1>“I forgot to skip my meal”</h1>
-<h2>What the brief tells us</h2></header>
-<section id="facts" aria-label="Plan rules and figures from the brief">
-<p><b>41%</b>of support tickets mention forgetting to skip or getting a meal after trying to skip.</p>
-<p><b>1 in 9</b>delivered meals goes uneaten. That’s about 11% of deliveries.</p>
-<p><b>2.4×</b>the risk of non-renewal for customers receiving 3+ unwanted meals in a month.</p>
-<p><b>Prepaid monthly</b>Customers pay upfront for a month of home-style tiffin deliveries.</p>
-<p><b>9 pm cutoff</b>Customers can skip a meal until 9 pm the night before delivery.</p>
-<p><b>Meal credits</b>“Skipped meals are credited to the end of the plan.”</p>
-</section>
-<section class="paper" id="math">
-<h3>How quickly could three meals add up?</h3>
-<p>30 days × meals per day ÷ 9 = expected uneaten meals</p>
-<table><thead><tr><th>Meals/day</th><th>Delivered</th><th>Uneaten</th><th>Days to 3 uneaten</th></tr></thead>
-<tbody><tr><td>1</td><td>30</td><td>3.3</td><td>27</td></tr><tr><td>2</td><td>60</td><td>6.7</td><td>13.5</td></tr><tr><td>3</td><td>90</td><td>10.0</td><td>9</td></tr></tbody></table>
-<p class="caption">Assumes daily deliveries and a steady 1-in-9 rate across plans. Days to three = 27 ÷ meals per day.</p>
-<p class="caption">Uneaten ≠ unwanted. These averages can’t tell us who reaches the renewal risk threshold.</p></section>
-<section id="scope" class="paper"><h3>Assumptions</h3>
-<p>Subscribers can choose 1, 2 or 3 meals per day.</p>
-<p>Breakfast, lunch and dinner can be skipped individually, but all three share one deadline, 9 pm the night before.</p>
-<p>For the calculations, we use a 30-day month with deliveries every day.</p>
-<p>The kitchen needs time after the cutoff to plan and prepare the next day’s meals.</p></section>
-<section class="question" id="ask"><div><h3>How do we know a meal went uneaten?</h3>
-<p><strong>For now, we assume</strong> DabbaDay collects used dabbas and counts meals returned with the food untouched. That tells us little about why someone didn’t eat. They may have been away or simply not hungry.</p></div></section>
-<section class="question" id="credit"><div><h3>What does a skipped meal earn the subscriber?</h3>
-<p><strong>For now, we assume</strong> the meal goes into a balance, and its value comes off the next month’s plan. Messages count meals, and Profile adds what they’re worth in rupees. The brief credits skipped meals to the end of the plan, so we’ll confirm the rule and the amount.</p></div></section>
-<section id="people">
-<h2>Personas to explore</h2>
-<article class="persona">
-<svg aria-hidden="true" viewBox="0 0 110 110">
-<circle cx="55" cy="55" r="55" fill="#bfdccc"/>
-<path fill="#293c33" d="M19 76Q12 9 54 12Q92 8 92 76Z"/>
-<path fill="#427561" d="M12 89Q55 44 98 89Q56 131 12 89"/>
-<path fill="#dc9b73" d="M44 58h22v17q-11 18-22 0Z"/>
-<ellipse cx="55" cy="45" rx="24" ry="28" fill="#efb88e"/>
-<path fill="#293c33" d="M29 43Q27 13 55 14Q84 14 81 45Q64 36 60 25Q51 40 29 43"/>
-<g fill="#293c33"><circle cx="46" cy="46" r="2"/><circle cx="64" cy="46" r="2"/></g>
-<path d="M49 57q6 6 12 0" fill="none" stroke="#793f32" stroke-width="2" stroke-linecap="round"/>
-</svg>
-<div><h3>Convenience seeker</h3><p>Can cook, but counts on DabbaDay on busy days.</p></div>
-<div class="instances">
-<p>A 9-to-5 worker takes Friday off and plans to cook lunch at home.</p>
-<p>A hybrid employee heads to the office tomorrow, where lunch is provided.</p>
-</div>
-</article>
-<article class="persona">
-<svg aria-hidden="true" viewBox="0 0 110 110">
-<circle cx="55" cy="55" r="55" fill="#efcca1"/>
-<path fill="#ad573a" d="M12 89Q55 44 98 89Q56 131 12 89"/>
-<path fill="#a46043" d="M44 58h22v17q-11 18-22 0Z"/>
-<ellipse cx="55" cy="45" rx="25" ry="29" fill="#c88760"/>
-<path fill="#392d2a" d="M30 47Q13 31 30 22Q32 9 46 12Q59 1 69 13Q89 9 83 31L80 46L72 29Q51 38 36 31Z"/>
-<g fill="none" stroke="#392d2a" stroke-width="2"><circle cx="44" cy="46" r="9"/><circle cx="66" cy="46" r="9"/><path d="M53 45h4M49 60q6 5 12 0"/></g>
-<circle cx="44" cy="46" r="2"/><circle cx="66" cy="46" r="2"/>
-</svg>
-<div><h3>Independent subscriber</h3><p>Lives away from home and relies on DabbaDay for most meals.</p></div>
-<div class="instances">
-<p>A student without a kitchen goes home for a long weekend.</p>
-<p>A shift worker gets a last-minute invitation to dinner after the cutoff.</p>
-</div>
-</article>
-<section class="question"><div><h3>Does reliance affect how often people skip?</h3>
-<p><strong>For now, we assume</strong> people who cook occasionally skip more often because they can make a meal at home when time allows.</p></div></section>
-</section>
-<h2 id="title">How might we…</h2><h2 id="target">Original problem statements</h2>
-<svg id="lines" width="1280" height="6570" aria-hidden="true"></svg>
-<footer class="question"><div><h3>What causes the most unwanted deliveries?</h3>
-<p><strong>For now, we assume</strong> forgotten skips are the leading cause. The 41% figure groups forgotten skips with reported skip failures. We still need separate counts for both and for plans that change after 9 pm.</p></div></footer>
-<section id="wire">
-<a href="https://www.tldraw.com/f/7NTkg2ckRDYuu8x1pnz0K?d=v-1648.-620.5208.3586.page" target="_blank" rel="noopener">Original sketches ↗</a>
-<h2>01 · Managing meals</h2>
-<div class="pair criteria">
-<article><h3>Visibility and clarity</h3>Can I look back at delivered and skipped meals, then see what’s coming and what I’ve already scheduled to skip?</article>
-<article><h3>Ease of interaction</h3>Can I skip a specific meal directly from home and immediately see what changed?</article>
-</div>
-<div class="pair layouts">
-<article><div class="phone"></div><div><h3>Horizontal calendar</h3><p><strong>Pro</strong> Swipe through daily meal cards or tap a date in the seven-day strip.</p><h4>Cons</h4><ul><li>Upgrades, savings and kitchen updates take up space that could show tomorrow’s meals.</li><li>Only one day’s meals are visible at a time.</li><li>The date strip gives no clue which days already have skips.</li></ul></div></article>
-<article><div class="phone"></div><div><h3>Date-wise cards</h3><p><strong>Pro</strong> Tomorrow’s meals are visible straight away, with Skip beside each eligible meal.</p><h4>Cons</h4><ul><li>Reaching a distant date takes repeated scrolling.</li><li>Today’s deliveries take up space before the first available Skip action.</li><li>Repeating “Skip” beside every eligible meal makes skipping look like the main purpose of the app.</li><li>Closely spaced links make it easy to tap the wrong row.</li></ul></div></article>
-<article><div class="phone" id="flex"></div><div><h3>Individual meal tiles</h3><p><strong>Pro</strong> Change one meal’s delivery time directly on its tile. The other meals stay as planned.</p><h4>Cons</h4><ul><li>Skip could mean one meal or the whole day.</li><li>Choosing a specific meal may take an extra step.</li><li>Longer status labels can crowd the narrow tiles.</li></ul></div></article>
-<article><div class="phone"></div><div><h3>Monthly calendar</h3><p><strong>Pro</strong> Scan the whole month at once. Each date shows breakfast, lunch and dinner from left to right.</p><h4>Cons</h4><ul><li>Today opens first, so Skip is hidden after the cutoff.</li><li>Seeing the whole month at once comes at a cost. You have to decode the colours and remember which bar represents each meal.</li><li>Comparing meal details still takes swiping back and forth.</li></ul></div></article>
-</div>
-<button class="linked" onclick="jump(6)">See personalised meal tiles →</button>
-</section>
-<section id="reach">
-<h2>02 · Reaching subscribers</h2>
-<div class="pair criteria">
-<article><h3>Timely reminders</h3>Can I see what’s planned for tomorrow and how much time I have to make a change?</article>
-<article><h3>Control over reminders</h3>Can I choose which meals I hear about, how often and when?</article>
-</div>
-<div class="pair layouts">
-<article><div class="phone">
-<div class="time">8:00 pm</div>
-<div class="day alert"><span><strong>DabbaDay</strong>Now</span><p>Tomorrow’s lunch is scheduled. You have until 9 pm tonight to make changes.</p><p class="skip">Review lunch</p></div>
-</div><div><h3>Cutoff notification</h3><p><strong>Pro</strong>Shows the meal and deadline without opening the app.</p>
-<h4>Cons</h4><ul><li>Daily alerts can become easy to ignore.</li><li>A fixed send time may miss someone’s planning window.</li></ul></div></article>
-<article><div class="phone"><strong>Meal reminder</strong>
-<span class="row">Start date <u>3 Nov</u></span>
-<span class="row">Meal <u>Next day’s lunch</u></span>
-<span class="row">Remind me at <u>8:00 pm</u></span>
-<span class="row">Repeat <u>Weekdays</u></span>
-<span class="row">Alert <u>Sound + vibration</u></span>
-<span class="row">Snooze <u>10 minutes</u></span>
-<div class="save">Save reminder</div></div>
-<div><h3>Custom reminders</h3><p><strong>Pro</strong>Subscribers can match alerts to their routine and snooze when busy.</p>
-<h4>Cons</h4><ul><li>Setup takes effort before the first reminder helps.</li><li>A late snooze could push the alert past 9 pm.</li></ul></div></article>
-</div>
-<section id="handoff" class="layouts">
-<div><h3>At the doorstep</h3>
-<p style="margin-bottom:16px">Ask once a day. For a single delivery, that delivery person asks. For multiple deliveries, only the person bringing the last meal asks.</p>
-<svg viewBox="0 0 580 295" width="100%" role="img" aria-label="A delivery worker offers a stacked tiffin to a subscriber at their open door and asks about tomorrow’s meals.">
-<g stroke="#39483e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path stroke="#969d90" d="M44 269Q243 265 527 269M289 263L288 24L469 21L473 268M298 263L296 32L461 29L464 265"/>
-<path fill="#f4e4cd" d="M461 30L511 9L516 280L464 266Z"/>
-<path d="M470 41L502 28L504 128L471 132ZM473 160L505 160L508 263L474 256Z"/>
-<circle cx="499" cy="144" r="4" fill="#39483e"/>
-<path fill="#fffefa" d="M151 126L150 103Q138 85 155 74L187 78L188 91L195 99L188 101Q188 116 173 112L174 128Z"/>
-<path fill="#7fa18b" d="M139 85Q139 56 171 60Q187 62 190 78L211 81L201 86Z"/>
-<path d="M146 86L151 100Q142 88 155 90M180 91h1M179 105l7 1"/>
-<path fill="#c7ddcb" d="M148 118Q121 126 122 153L126 201L185 200L180 133L174 121Q160 132 148 118Z"/>
-<path fill="#8ba993" d="M125 132L99 135Q89 139 91 185L124 184ZM94 151L122 150"/>
-<path d="M126 201L121 257L140 257L154 215L168 256L187 256L185 200M121 257L119 266L150 266Q151 261 140 257M168 257L167 265L198 265Q197 258 187 256"/>
-<path fill="#fffefa" d="M359 126L360 108Q341 110 344 96L338 93L345 85Q345 62 368 64Q400 69 381 105L384 129Z"/>
-<path fill="#51594e" d="M344 82Q342 54 376 60Q400 65 390 91Q410 100 395 119L382 115L376 89Q360 89 354 76Z"/>
-<path d="M351 87h1M345 99l7-1"/>
-<path fill="#f1c9a4" d="M359 117Q372 131 383 116Q403 119 402 155L406 200L339 199L344 137Q347 122 359 117Z"/>
-<path d="M345 200L348 257L361 257L372 209L386 257L399 257L401 201M348 257Q334 258 334 265L362 265L361 257M386 257Q374 259 374 265L401 266L399 257"/>
-<path fill="#fffefa" d="M147 147Q148 178 172 181L232 181Q247 188 262 176L257 170L181 165L171 142M351 141L332 163L280 167L271 177L343 179L368 153"/>
-<path fill="#e2e9e4" d="M231 133Q256 129 281 133L279 173Q253 177 233 172Z"/>
-<path d="M243 130Q246 105 267 130M232 145Q255 148 280 145M233 159Q255 162 279 158M240 133L242 172M273 134L271 173M218 126l-9-6M223 117l-4-10M287 120l8-8"/>
-<path fill="#fffefa" d="M40 10Q129 3 255 10Q278 12 271 43Q268 53 215 51L197 66L201 51Q38 56 29 44Q18 19 40 10Z"/>
-</g>
-<text x="150" y="36" text-anchor="middle" font-size="17" fill="#39483e">Any changes for tomorrow?</text>
-</svg>
-<blockquote>“You can skip a meal in the app until 9 tonight.”
-<p>“Oh, I’m out for lunch tomorrow. I’ll skip it now.”</p></blockquote></div>
-<div><p><strong>Pro</strong>The delivery itself becomes a reminder, even if the subscriber has notifications turned off.</p>
-<h4>Cons</h4><ul><li>Contactless deliveries and handoffs to someone else miss the subscriber.</li><li>If the last meal arrives close to or after 9 pm, the reminder may come too late.</li></ul></div>
-</section>
-<button class="linked" onclick="jump(6)">See personalised reminders →</button>
-</section>
-<section id="waste">
-<h2>03 · Avoiding waste</h2>
-<p>How might we prevent food waste when a subscriber’s plans change, especially after the 9 pm cutoff?</p>
-<div class="pair layouts">
-<article><div class="phone" id="planDays"></div>
-<div><h3>Homepage spotlight</h3><p><strong>Pro</strong>A glance at the banner explains how early skips help the kitchen. No tap needed.</p>
-<h4>Cons</h4><ul><li>The banner takes space away from upcoming meals.</li><li>Unrelated updates can bury the planning reminder.</li></ul></div></article>
-<div class="case"><h3>Before the cutoff</h3>Someone knows they’ll be away tomorrow. An early skip lets the kitchen prepare one fewer portion.</div>
-</div>
-<section id="reschedule">
-<h2>Reschedule a meal</h2>
-<p>A late meeting might mean a later lunch. Offering another slot could prevent a skip or an uneaten meal.</p>
-<div class="pair layouts">
-<article><div class="phone"></div><div><h3>Chevron on the meal</h3><p>Tap anywhere on an eligible tile to pick a new time.</p><p><strong>Pro</strong>Leaves more room for the time.</p><h4>Con</h4><ul><li>The arrow could also mean “View meal details”.</li></ul></div></article>
-<article><div class="phone"></div><div><h3>Edit beside the time</h3><p>Tap Edit to open the same time picker without leaving home.</p><p><strong>Pro</strong>Makes it clearer what can change.</p><h4>Con</h4><ul><li>Repeated labels make a full day harder to scan.</li></ul></div></article>
-</div><p class="caption">Example slots only. The kitchen and delivery team would need to confirm which changes are possible after 9 pm.</p></section>
 
-<div class="pair layouts">
-<article><div class="phone" id="donation"></div>
-<div><h3>Donate instead</h3><p><strong>Pro</strong>Gives an unwanted meal another destination while the kitchen can still redirect it.</p>
-<h4>Cons</h4><ul><li>We need a partner with capacity to accept the meal before dispatch.</li><li>Subscribers need to know what happens to their credit before confirming.</li></ul></div></article>
-<div class="case"><h3>When another time won’t help</h3>If the subscriber is away for the whole day, offer donation while the meal can still be redirected.</div>
-</div>
-<p class="caption">Other banner ideas: reusable steel dabbas or India’s estimated 55 kg of household food waste per person each year (<a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/185/AU1685_cA8Ywa.pdf" target="_blank" rel="noopener">source</a>).<br>Example content only. Confirm the NGO, donation window, credit policy and tiffin material. Count confirmed meal handovers unless the partner can verify individual recipients.</p>
+/* Page 1: Screens */
+#screens{left:22px;top:30px;width:max-content}
+.flow{margin-bottom:240px}
+.flow>h3{font-size:26px;margin-bottom:40px;display:flex;align-items:baseline;gap:12px}
+.flow>h3 span{font-size:16px;font-weight:500;color:#7b8178}
+.flow>div{display:flex;gap:160px}
+.state{display:grid;grid-template-columns:270px 250px;gap:22px;align-items:start}
+.state small{grid-column:1/-1;font-size:13px;color:#7b8178;margin-bottom:-14px}
+.still img{display:block;width:270px;height:auto;border:7px solid #2f332f;border-radius:36px;box-shadow:0 10px 28px #26292118;background:#f2f2f2;-webkit-user-drag:none}
+.state .about{display:flex;flex-direction:column;gap:8px;height:100%}
+.state h4{font-size:19px;letter-spacing:-.3px}
+.state .about>p{font-size:15px;color:#596056;line-height:1.35}
+.state label{display:flex;flex-direction:column;flex:1;gap:6px;margin-top:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7b8178}
+.state textarea{flex:1;resize:none;font:16px/1.45 var(--font);color:#262f29;background:#fffbe9;border:1px solid #ece3bd;border-radius:6px;padding:12px 14px;box-shadow:0 2px 6px #382d1510;outline:none}
+.state textarea:focus{border-color:#c9b660}
+/* Written notes, from states/notes.js: the same yellow card, read-only */
+.state .written{flex:1;display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.state .written>span{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7b8178}
+.state .written ul{flex:1;margin:0;padding:14px 16px 14px 30px;display:grid;align-content:start;gap:12px;font-size:15px;line-height:1.4;color:#262f29;background:#fffbe9;border:1px solid #ece3bd;border-radius:6px;box-shadow:0 2px 6px #382d1510}
+.state .written li::marker{color:#b59a3c}
+.state .written ul[contenteditable]{cursor:text;user-select:text;outline:none}
+.state .written ul[contenteditable]:hover{border-color:#ddd09a}
+.state .written ul[contenteditable]:focus{border-color:#c9b660}
+.state textarea::placeholder{color:#a8a07c}
+#rough{left:22px;width:max-content}
+#rough>h2{padding-top:60px;border-top:1.5px dashed #cfcdc2}
+
+/* Page 2: Prototype */
+#final{left:22px;top:30px;display:flex;flex-wrap:wrap;gap:36px 90px;padding:44px 64px 60px;background:#e6efe7;border:1.5px solid #c9dacb;border-radius:44px;box-shadow:0 20px 60px #2c4a3a1c}
+#final figure{width:414px}
+#final>h2{width:100%;margin:6px 0 0;font-size:44px;letter-spacing:-1.2px;color:#1f3a2e}
+#final figcaption{display:flex;justify-content:space-between;align-items:center;margin:0 0 20px;font-size:18px;font-weight:600;color:#2b4a3b;min-height:24px}
+/* A video per flow: plays only when clicked */
+.film{position:relative;width:414px;height:872px;border:10px solid #2f332f;border-radius:51px;overflow:hidden;background:#f2f2f2;box-shadow:0 14px 40px #26292122}
+.film video{display:block;width:394px;height:852px;object-fit:cover}
+.film button{position:absolute;inset:0;width:100%;padding:0;border-radius:0;display:grid;place-items:center;background:#1c201d30;transition:background .25s}
+.film button:hover{background:#1c201d42}
+.film button b{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#fffefaee;color:#264c3b;box-shadow:0 8px 30px #0003;transition:transform .2s,opacity .25s}
+.film button:hover b{transform:scale(1.06)}
+.film svg{width:34px;height:34px;fill:currentColor}
+.film.playing button{background:none}
+.film.playing button b{opacity:0}
+</style>
+
+<div id="view"><main>
+<!-- Page 1 -->
+<section id="screens" class="p1" aria-labelledby="screensTitle"><h2 id="screensTitle">Screens</h2>
 </section>
-<section id="patterns">
-<h2>Personalisation across meals and reminders</h2>
-<p>Our three priorities are managing meals, reaching subscribers and avoiding waste. We folded the fourth idea into the first two to highlight relevant meals and time reminders around familiar routines.</p>
-<div class="pair criteria">
-<article><h3>What could AI pick up?</h3>Compare past skips by weekday and meal. For example, a subscriber skipped lunch on three of the last four Sundays but kept breakfast and dinner.</article>
-<article><h3>What changes for the subscriber?</h3>Highlight Sunday lunch before the cutoff. Keep it scheduled unless the subscriber confirms a skip.</article>
-</div>
-<div class="pair layouts">
-<article><div class="phone" id="suggestions"></div>
-<div><h3>01 · Managing meals</h3><p><strong>Pro</strong>The label points to the specific meal and explains why it stands out.</p><h4>Cons</h4><ul><li>A familiar routine can change.</li><li>A highlight could look like a confirmed skip. Keep the meal time visible.</li></ul></div></article>
-<article><div class="phone"><div class="time">8:00 pm</div>
-<div class="day alert"><span><strong>DabbaDay</strong>Now</span><p>You usually skip Sunday lunch. Tomorrow’s lunch is still scheduled for 1 pm. Any changes before 9 tonight?</p><p class="skip">Review Sunday lunch</p></div></div>
-<div><h3>02 · Reaching subscribers</h3><p><strong>Pro</strong>The same suggestion reaches subscribers who haven’t opened the app.</p><h4>Cons</h4><ul><li>Repeated guesses can feel intrusive.</li><li>A second alert can be annoying. Replace the generic reminder for that meal.</li></ul></div></article>
-</div>
-</section>
-<section id="visuals">
-<h2>Visual design explorations</h2>
-<div class="studies"><figure class="lead"><h3>Photorealistic tiffins <span>Preferred direction</span></h3>
-<a href="visuals/board-1.jpg" target="_blank"><img width="1199" height="1312" style="height:auto" src="visuals/board-1.jpg" alt="Breakfast, lunch and dinner tiffins in front, angled and open views"></a>
-<figcaption>Breakfast in marigold, lunch in teal and dinner in indigo.</figcaption></figure>
-<div><h3>Other directions</h3><div class="minis"><figure><a href="visuals/board-2.jpg" target="_blank"><img src="visuals/board-2.jpg" alt="Illustration system"></a><figcaption>Illustration system</figcaption></figure><figure><a href="visuals/board-3.jpg" target="_blank"><img src="visuals/board-3.jpg" alt="Shape and material"></a><figcaption>Shape and material</figcaption></figure><figure><a href="visuals/board-4.jpg" target="_blank"><img src="visuals/board-4.jpg" alt="Three tapered forms"></a><figcaption>Three tapered forms</figcaption></figure><figure><a href="visuals/board-5.jpg" target="_blank"><img src="visuals/board-5.jpg" alt="Open enamel tiffins"></a><figcaption>Open enamel tiffins</figcaption></figure><figure><a href="visuals/board-6.jpg" target="_blank"><img src="visuals/board-6.jpg" alt="First palette study"></a><figcaption>First palette study</figcaption></figure></div></div></div>
-<h3 class="refs">App references</h3><div class="pins"><figure><a href="https://www.pinterest.com/pin/891220213795783853/" target="_blank" rel="noopener"><img src="visuals/pin-845.jpg" alt="Food app screens"><figcaption>Food app screens ↗</figcaption></a></figure><figure><a href="https://www.pinterest.com/pin/891220213795783863/" target="_blank" rel="noopener"><img src="visuals/pin-844.jpg" alt="Food delivery UI kit"><figcaption>Food delivery UI kit ↗</figcaption></a></figure><figure><a href="https://www.pinterest.com/pin/891220213795783914/" target="_blank" rel="noopener"><img src="visuals/pin-843.jpg" alt="Recipe app"><figcaption>Recipe app ↗</figcaption></a></figure><figure><a href="https://www.pinterest.com/pin/891220213795783928/" target="_blank" rel="noopener"><img src="visuals/pin-842.jpg" alt="Ingredient converter"><figcaption>Ingredient converter ↗</figcaption></a></figure></div>
-</section>
-<section id="prototype">
-<h2>High-fidelity prototype</h2>
-<!-- Previews 01, its stacked-splash copy and 02 share design options. The visual exploration has its own settings. -->
-<div class="row"><figure><figcaption>01 · Landing page <button class="tune" aria-label="Design options for 01" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.700"/><circle cx="9" cy="16" r="2.700"/></svg></button></figcaption>
-<div class="preview" data-name="02" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="DabbaDay interactive landing page" src="landing/two.html?card-art=glossy"></iframe><button class="open" aria-label="Open landing page 01 full screen"></button></div></figure>
-<figure><figcaption>01 · Landing page, stacked splash</figcaption>
-<div class="preview" data-name="02" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="DabbaDay interactive landing page with the words stacked under the logo on the splash" src="landing/two.html?card-art=glossy&amp;splash=stacked"></iframe><button class="open" aria-label="Open landing page 01 with the stacked splash full screen"></button></div></figure>
-<figure><figcaption>02 · Landing page, today’s meals delivered</figcaption>
-<div class="preview" data-name="02" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="DabbaDay landing page at 9:15 pm, showing tomorrow" src="landing/two.html?at=21:15&amp;meal=lunch&amp;card-art=glossy"></iframe><button class="open" aria-label="Open landing page 02 full screen"></button></div></figure>
-<figure><figcaption>04 · Visual exploration <button class="tune" aria-label="Design options for 04" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.700"/><circle cx="9" cy="16" r="2.700"/></svg></button></figcaption>
-<div class="preview" data-name="04" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="DabbaDay visual exploration, iteration 04" src="landing/two.html?card-art=glossy&amp;iteration=04"></iframe><button class="open" aria-label="Open visual exploration 04 full screen"></button></div></figure></div>
-</section>
-<!-- Ways to reach people who haven't opened the app. A third is coming: add it as another <figure>. -->
-<section id="messaging">
-<h2>Communicating with the user</h2>
-<div class="row"><figure><figcaption>01 · Standard reminder</figcaption><div class="preview"><iframe title="DabbaDay standard reminder on a lock screen" src="landing/lock.html?v=13"></iframe><button class="open" aria-label="Open the standard reminder full screen"></button></div></figure>
-<figure><figcaption>02 · Pattern-based reminder</figcaption><div class="preview"><iframe title="DabbaDay pattern-based reminder on a lock screen" src="landing/lock.html?pattern&v=13"></iframe><button class="open" aria-label="Open the pattern-based reminder full screen"></button></div></figure>
-<figure><figcaption>03 · Alarm reminder</figcaption><div class="preview"><iframe title="DabbaDay skip reminder ringing as an alarm on a lock screen" src="landing/lock.html?alarm&v=17"></iframe><button class="open" aria-label="Open the alarm reminder full screen"></button></div></figure></div>
-</section>
-<!-- Discarded iterations. Add each one as another <figure>; the section and its button grow to fit. -->
-<section id="roughwork">
-<h2>Rough work</h2>
-<div class="row"><figure><figcaption>Splash, words stacked under the logo</figcaption>
-<div class="preview" data-name="04" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="DabbaDay splash with both words under the logo" src="landing/two.html?card-art=glossy&amp;iteration=04&amp;splash=stacked"></iframe><button class="open" aria-label="Open the stacked splash full screen"></button></div></figure>
-<figure><figcaption>01 · Landing page, original illustrations</figcaption>
-<div class="preview" data-name="02" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="DabbaDay interactive landing page with original illustrations" src="landing/two.html?card-art=original"></iframe><button class="open" aria-label="Open original landing page 01 full screen"></button></div></figure>
-<figure><figcaption>02 · Meals delivered, original illustrations</figcaption>
-<div class="preview" data-name="02" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="DabbaDay landing page at 9:15 pm with original illustrations" src="landing/two.html?at=21:15&amp;meal=lunch&amp;card-art=original"></iframe><button class="open" aria-label="Open original landing page 02 full screen"></button></div></figure>
-<figure><figcaption>Meal balance page</figcaption>
-<div class="preview" data-name="02" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="Discarded meal balance page: meals skipped this month and what happens to them" src="landing/two.html?card-art=glossy&amp;balance-page&amp;open=balance"></iframe><button class="open" aria-label="Open the meal balance page full screen"></button></div></figure>
-<figure><figcaption>Notifications page</figcaption>
-<div class="preview" data-name="02" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="Parked notifications page: messages from DabbaDay and your reminders" src="landing/two.html?card-art=glossy&amp;notifications-page&amp;open=inbox"></iframe><button class="open" aria-label="Open the notifications page full screen"></button></div></figure>
-<figure><figcaption>Landing page, day cards</figcaption><div class="preview" data-page="rough/day-cards.html"><img width="722" height="1728" src="rough/day-cards.png" alt="Discarded landing page: a cream banner reading 3 meals shared, above a card for each day with coloured breakfast, lunch and dinner tiles"><button class="open" aria-label="Open the day cards version full screen"></button></div></figure>
+<section id="rough" class="p1"><h2>Rough screens</h2><p>Other versions, and directions that were discarded or parked. Click one to use it.</p>
+<div class="row">
+<figure><figcaption>01 · Landing page, stacked splash</figcaption><div class="preview" data-name="02" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="DabbaDay landing page with the words stacked under the logo on the splash" src="landing/two.html?card-art=glossy&amp;splash=stacked"></iframe><button class="open" aria-label="Open landing page 01 with the stacked splash full screen"></button></div></figure>
+<figure><figcaption>04 · Visual exploration <button class="tune" aria-label="Design options for 04" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.700"/><circle cx="9" cy="16" r="2.700"/></svg></button></figcaption><div class="preview" data-name="04" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="DabbaDay visual exploration, iteration 04" src="landing/two.html?card-art=glossy&amp;iteration=04"></iframe><button class="open" aria-label="Open visual exploration 04 full screen"></button></div></figure>
+<figure><figcaption>Splash, words stacked under the logo</figcaption><div class="preview" data-name="04" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="DabbaDay splash with both words under the logo" src="landing/two.html?card-art=glossy&amp;iteration=04&amp;splash=stacked"></iframe><button class="open" aria-label="Open the stacked splash full screen"></button></div></figure>
+<figure><figcaption>01 · Landing page, original illustrations</figcaption><div class="preview" data-name="02" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="DabbaDay landing page with original illustrations" src="landing/two.html?card-art=original"></iframe><button class="open" aria-label="Open original landing page 01 full screen"></button></div></figure>
+<figure><figcaption>02 · Meals delivered, original illustrations</figcaption><div class="preview" data-name="02" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="DabbaDay landing page at 9:15 pm with original illustrations" src="landing/two.html?at=21:15&amp;meal=lunch&amp;card-art=original"></iframe><button class="open" aria-label="Open original landing page 02 full screen"></button></div></figure>
+<figure><figcaption>Meal balance page</figcaption><div class="preview" data-name="02" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="Discarded meal balance page" src="landing/two.html?card-art=glossy&amp;balance-page&amp;open=balance"></iframe><button class="open" aria-label="Open the meal balance page full screen"></button></div></figure>
+<figure><figcaption>Notifications page</figcaption><div class="preview" data-name="02" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="Parked notifications page" src="landing/two.html?card-art=glossy&amp;notifications-page&amp;open=inbox"></iframe><button class="open" aria-label="Open the notifications page full screen"></button></div></figure>
+<figure><figcaption>Landing page, day cards</figcaption><div class="preview" data-page="rough/day-cards.html"><img width="722" height="1728" src="rough/day-cards.png" alt="Discarded landing page with a card for each day"><button class="open" aria-label="Open the day cards version full screen"></button></div></figure>
 <figure><figcaption>Landing page, tiffins on a hill</figcaption><div class="preview"><iframe title="Discarded landing page with tiffins on a hill" src="rough/hill.html?v=2"></iframe><button class="open" aria-label="Open the tiffins on a hill version full screen"></button></div></figure>
 <figure><figcaption>Landing page, curved top</figcaption><div class="preview"><iframe title="Discarded landing page with a curved top" src="landing/index.html?v=lid67"></iframe><button class="open" aria-label="Open the curved top version full screen"></button></div></figure>
-<figure><figcaption>Lock screen reminder, change of plans</figcaption><div class="preview"><iframe title="Discarded lock screen reminder asking about a change of plans" src="landing/lock.html?routine&v=13"></iframe><button class="open" aria-label="Open the change of plans reminder full screen"></button></div></figure></div>
+<figure><figcaption>Lock screen reminder, change of plans</figcaption><div class="preview"><iframe title="Discarded lock screen reminder asking about a change of plans" src="landing/lock.html?routine&amp;v=13"></iframe><button class="open" aria-label="Open the change of plans reminder full screen"></button></div></figure>
+</div></section>
+
+<!-- Page 2 -->
+<section id="final" class="p2" aria-labelledby="finalTitle"><h2 id="finalTitle">Final prototypes</h2>
+<figure><figcaption>Breakfast delivered, lunch on the way <button class="tune" aria-label="Design options" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.700"/><circle cx="9" cy="16" r="2.700"/></svg></button></figcaption><div class="preview" data-name="02" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="DabbaDay with breakfast delivered and lunch on the way" src="landing/two.html?card-art=glossy&amp;splash=stacked" data-intro></iframe><button class="open" aria-label="Open DabbaDay with breakfast delivered and lunch on the way full screen"></button></div></figure>
+<figure><figcaption>No meals delivered yet <button class="tune" aria-label="Design options" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.700"/><circle cx="9" cy="16" r="2.700"/></svg></button></figcaption><div class="preview" data-name="02" data-edge="blur" data-dates="hidden" data-font="figtree" data-tiffins="realistic"><iframe title="DabbaDay before any of today’s meals are delivered" src="landing/two.html?card-art=glossy&amp;at=06:00&amp;meal=breakfast&amp;splash=stacked" data-intro></iframe><button class="open" aria-label="Open DabbaDay before any of today’s meals are delivered full screen"></button></div></figure>
 </section>
+<section id="flows" class="p2"><h2>Flows</h2><div class="row"></div></section>
+<section id="messaging" class="p2"><h2>Communicating with the user</h2>
+<div class="row">
+<figure><figcaption>01 · Standard reminder</figcaption><div class="preview"><iframe title="DabbaDay standard reminder on a lock screen" src="landing/lock.html?v=13"></iframe><button class="open" aria-label="Open the standard reminder full screen"></button></div></figure>
+<figure><figcaption>02 · Pattern-based reminder</figcaption><div class="preview"><iframe title="DabbaDay pattern-based reminder on a lock screen" src="landing/lock.html?pattern&amp;v=13"></iframe><button class="open" aria-label="Open the pattern-based reminder full screen"></button></div></figure>
+<figure><figcaption>03 · Alarm reminder</figcaption><div class="preview"><iframe title="DabbaDay skip reminder ringing as an alarm on a lock screen" src="landing/lock.html?alarm&amp;v=17"></iframe><button class="open" aria-label="Open the alarm reminder full screen"></button></div></figure>
+</div></section>
+
 </main></div>
-<nav hidden aria-label="Board sections"><button onclick="jump(0)">Brief</button><button onclick="jump(1)">Maths</button><button onclick="jump(2)">Personas</button><button onclick="jump(3)">Ideas</button><button onclick="jump(4)">Landing</button><button onclick="jump(5)">Reminders</button><button onclick="jump(7)">Avoiding waste</button><button onclick="jump(9)">Reschedule</button><button onclick="jump(6)">Patterns</button><button onclick="jump(8)">Fit all</button></nav>
+<!-- The Brainstorming board loads on demand. -->
+<iframe id="brain" title="Brainstorming: the research board" hidden></iframe>
+<div id="pages" role="group" aria-label="Canvas pages"><button aria-pressed="true" onclick="jump('brainstorming')">Brainstorming</button><button aria-pressed="false" onclick="jump('screens',true)">Screens</button><button aria-pressed="false" onclick="jump('final',true)">Prototype</button></div>
 <div id="hint">Drag to pan · Scroll to explore · Pinch to zoom</div>
-<aside aria-label="Zoom"><button aria-label="Zoom out" onclick="zoom(.8)">−</button><output id="scale"></output><button aria-label="Zoom in" onclick="zoom(1.25)">+</button><button onclick="jump(0)">Home</button><button onclick="jump(10)">Visuals</button><button onclick="jump(11)">App</button><button onclick="jump(13)">Messages</button><button onclick="jump(12)">Rough work</button></aside>
+<aside aria-label="Zoom"><button aria-label="Zoom out" onclick="zoom(.8)">−</button><output id="scale"></output><button aria-label="Zoom in" onclick="zoom(1.25)">+</button></aside>
+<!-- Sections of the page you're on, as on Medium: small dashes at the side that open into a list on hover. -->
+<nav id="toc" aria-label="Sections on this page"></nav>
 <div id="bar"><button id="barTune" aria-label="Design options" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.700"/><circle cx="9" cy="16" r="2.700"/></svg></button><button id="barClose" aria-label="Close full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <div id="options" role="dialog" aria-label="Design options" hidden></div>
+
+<script src="states/states.js?v=2"></script>
+<script src="states/videos.js?v=2"></script>
+<script src="states/notes.js?v=4"></script>
 <script>
-const groups=[
-['#dceecf','01 · Managing meals','Make skipping a meal easy with minimal navigation. Show past deliveries and skips alongside upcoming meals and planned skips.',[
-'make the right meal easy to find and skip?',
-'show which meals are skipped and which are still coming?',
-'make it feel good to see what they’ve saved by skipping?']],
-['#ffedab','02 · Reaching subscribers','Explore different channels for reminding subscribers to skip meals before the deadline.',[
-'let people skip without opening the app?',
-'reach people before 9 pm through channels they already check?']],
-['#ffdac6','03 · Avoiding waste','Help subscribers avoid wasting a meal when plans change, especially after the skip deadline.',[
-'make an unwanted delivery less frustrating?',
-'help someone put a delivered meal to good use?']],
-['#d9e9fa','04 · Recognising patterns','Use past behaviour to recognise recurring plans and suggest likely skips before the cutoff.',[
-'use past skips to suggest the next one at the right time?',
-'let people adjust deliveries around recurring plans?']]
-]
-const board=document.querySelector('main'),view=document.querySelector('#view'),lines=document.querySelector('#lines')
-groups.forEach(([color,title,problem,notes],i)=>{
- const y=2030+i*300, end=887
- function add(cls,x,t,angle,html){
- const el=document.createElement('section')
- el.className=cls;el.style.cssText='left:'+x+'px;top:'+t+'px;transform:rotate('+angle+'deg)'
- el.innerHTML=html;board.append(el);return el}
- const link=i===3?'<button class="linked" onclick="jump(6)">Supports 01 and 02 →</button>':''
- add('problem',end,y+3,0,'<h3>'+title+'</h3><p>'+problem+'</p>'+link)
- notes.forEach((q,j)=>{
- const x=notes.length===3?20+j*262:[48,135,0,90][i]+j*328,t=y+[4,-14,7,-5][i]+[0,19,-11][j]
- add('note',x,t,[-3,2,-2,3][(i+j)%4],'<em>How might we</em> '+q).style.background=color
- const lane=notes.length-1-j
- const tip=y+55+lane*35
- const start=x+110, bottom=y+246-j*24
- const bend=notes.length===3?700-j*25:Math.max(590,x+505)
- // S reflects the previous control point for a continuous tangent.
- const d=lane===0
-   ? `M ${x+216} ${t+95} C ${x+280} ${t+95} 819 ${tip} 875 ${tip}`
-   : `M ${start} ${t+171} C ${start} ${bottom} ${bend-110} ${bottom} ${bend} ${bottom} S ${805-j*55} ${tip} 875 ${tip}`
- lines.innerHTML+='<path d="'+d+' m-12 -7 q6 4 12 7 q-6 3 -12 7" fill="none" stroke="#546b5c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>'
- })
-})
-lines.innerHTML+='<path d="M1276 2120 C1610 2120 1470 58 1850 58 m-13 -7 13 7 -13 7" fill="none" stroke="#546b5c" stroke-width="2.4" stroke-linejoin="round"/>'
-lines.innerHTML+='<path d="M1276 2420 C1650 2420 1510 1638 1850 1638 m-13 -7 13 7 -13 7" fill="none" stroke="#546b5c" stroke-width="2.4" stroke-linejoin="round"/>'
-lines.innerHTML+='<path d="M1276 3020 C1610 3020 1460 5578 1850 5578 m-13 -7 13 7 -13 7" fill="none" stroke="#546b5c" stroke-width="2.4" stroke-linejoin="round"/>'
-const dates=n=>Array.from({length:n},(_,i)=>'<i class="'+(i===2?'today':'')+'">'+(i+1)+'</i>').join('')
-const meals=['Breakfast','Lunch','Dinner']
-const days=['Today · 3 Nov','Tomorrow · 4 Nov','5 Nov']
-const states=[['Delivered','Delivered','Due 8:30'],['Skip','Skipped','Skip'],['Skip','Skip','Skip']]
-function day(i,tile,suggest=false){
- const items=meals.map((m,j)=>{
-  if(suggest&&j===1)return '<i class="suggested">Lunch<br>1 pm</i>'
-  const state=states[i][j]
-  if(tile) return '<i class="'+(state==='Skipped'?'off':'')+'">'+m+'<br>'+(state==='Skip'?['7:30 am','1 pm','8:30 pm'][j]:state)+'</i>'
-  return '<span>'+m+'<label class="'+(state==='Skip'?'skip':'')+'">'+state+'</label></span>'
- }).join('')
- const action=tile&&i>0?'<label class="skip">Skip</label>':''
- const heading=tile?'<div class="tileDate">'+(3+i)+' Nov<small>'+(['Today','Tomorrow',''][i])+'</small>'+action+'</div>':'<span>'+days[i]+'</span>'
- const hint=suggest?'<div class="hint">You usually skip Sunday lunch.</div>':''
- return '<div class="day">'+heading+(tile?'<div class="tiles">'+items+'</div>':items)+hint+'</div>'
+const board = document.querySelector('main'), view = document.querySelector('#view'), $ = s => document.querySelector(s)
+const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]))
+const wait = ms => new Promise(done => setTimeout(done, ms))
+const OPEN = '<button class="open" aria-label="Open full screen"></button>'
+const STATE = {}
+FLOWS.forEach(([, list]) => list.forEach(([id, title, when, page, steps = []]) => STATE[id] = {title, page, steps}))
+
+/* ---------- Page 1: Screens ---------- */
+const screens = $('#screens'), drafts = JSON.parse(localStorage.getItem('stateNotes') || '{}')
+const noteLines = id => NOTES[id] || (drafts[id] || '').split('\n').filter(l => l.trim())
+FLOWS.forEach(([name, list], f) => screens.insertAdjacentHTML('beforeend', '<div class="flow"><h3>' + (f + 1) + ' · ' + esc(name) + '<span>' + list.length + ' ' + (list.length === 1 ? 'state' : 'states') + '</span></h3><div>'
+  + list.map(([id, title, when], k) => '<article class="state"><div class="still"><img src="states/shots/' + id + '.png?v=2" width="788" height="1704" alt="' + esc(title) + ': ' + esc(when) + '">'
+    + '</div>'
+    + '<div class="about"><h4>' + esc(title) + '</h4><div class="written"><span>Notes</span><ul data-note="' + id + '">' + noteLines(id).map(n => '<li>' + esc(n) + '</li>').join('') + '</ul></div>' + '</div></article>').join('') + '</div></div>'))
+// Notes can be typed into when the canvas is served by states/serve.py, which saves them into states/notes.js.
+// Anywhere else (the published link) they are read-only.
+fetch('save-note').then(r => {
+  if(!r.ok) return
+  document.querySelectorAll('.written ul').forEach(ul => {
+    ul.previousElementSibling.setAttribute('role', 'status')
+    ul.setAttribute('aria-label', 'Notes for ' + STATE[ul.dataset.note].title)
+    ul.contentEditable = 'true'
+    if(!ul.children.length) ul.innerHTML = '<li><br></li>'
+  })
+}).catch(() => {})
+const saving = new Map()
+function saveNote(ul){
+  clearTimeout(saving.get(ul)); saving.delete(ul)
+  const lines = ul.innerText.split('\n').map(l => l.trim()).filter(Boolean), label = ul.previousElementSibling
+  label.textContent = 'Saving…'
+  fetch('save-note', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id:ul.dataset.note, lines}), keepalive:true})
+    .then(r => label.textContent = r.ok ? 'Notes · saved' : 'Notes · not saved')
+    .catch(() => label.textContent = 'Notes · not saved')
 }
-document.querySelector('#suggestions').innerHTML='<strong>November</strong>'+days.map((_,k)=>day(k,true,k===1)).join('')+'<span class="tabs"><u>Home</u> Profile</span>'
-lines.innerHTML+='<path d="M1276 2720 C1610 2720 1510 3278 1850 3278 m-13 -7 13 7 -13 7" fill="none" stroke="#546b5c" stroke-width="2.4" stroke-linejoin="round"/>'
-function donationPreview(id,banner,status){
- const phone=document.getElementById(id)
- function render(){
-  const available=status.map((v,i)=>v.startsWith('Due')?i:-1).filter(i=>i>=0)
-  const action=available.length?'<button class="donate">Donate</button>':''
-  const today='<div class="day"><div class="tileDate">3 Nov<small>Today</small>'+action+'</div><div class="tiles">'+meals.map((m,i)=>'<i>'+m+'<br>'+status[i]+'</i>').join('')+'</div></div>'
-  const tomorrow=day(1,true).slice(0,-6)+'<small class="deadline">Changes until 9 pm tonight</small></div>'
-  phone.innerHTML='<div class="spot">'+banner+'</div>'+today+tomorrow+day(2,true)+'<span class="tabs"><u>Home</u> Profile</span>'
-  if(!available.length)return
-  phone.querySelector('.donate').onclick=()=>{
-   if(phone.querySelector('.sheet'))return
-   const sheet=document.createElement('div')
-   sheet.className='sheet'
-   sheet.innerHTML='<strong>Donate today’s meals</strong><p>Choose what to share with [NGO name].</p>'+available.map(i=>'<label><input type="checkbox" value="'+i+'"> '+meals[i]+' · '+status[i]+'</label>').join('')+'<small>Donated meals won’t be delivered to you or credited back.</small><br><button class="confirm" disabled>Confirm donation</button><button class="cancel">Cancel</button>'
-   phone.append(sheet)
-   const confirm=sheet.querySelector('.confirm')
-   sheet.onchange=()=>confirm.disabled=!sheet.querySelector(':checked')
-   sheet.querySelector('.cancel').onclick=()=>sheet.remove()
-   confirm.onclick=()=>{
-    sheet.querySelectorAll(':checked').forEach(input=>status[input.value]='Donation pending')
-    render()
-   }
-  }
- }
- render()
+screens.addEventListener('input', e => {
+  const ul = e.target.closest('ul[data-note]'); if(!ul) return
+  if(!ul.querySelector('li')){ ul.innerHTML = '<li><br></li>'; getSelection().collapse(ul.firstChild, 0) } // keep a bullet to type in
+  clearTimeout(saving.get(ul)); saving.set(ul, setTimeout(saveNote, 600, ul))
+})
+screens.addEventListener('focusout', e => { const ul = e.target.closest('ul[data-note]'); if(ul && saving.has(ul)) saveNote(ul) })
+// Pasted text comes in plain, without the styles it was copied with.
+screens.addEventListener('paste', e => { if(!e.target.closest('ul[data-note]')) return; e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')) })
+addEventListener('beforeunload', () => [...saving.keys()].forEach(saveNote))
+$('#rough').style.top = screens.offsetTop + screens.offsetHeight + 40 + 'px'
+
+// Taps through a state's steps inside a frame. A step is a selector to click, or scroll:<selector>.
+async function step(doc, s){
+  const scroll = s.startsWith('scroll:'), target = doc?.querySelector(scroll ? s.slice(7) : s)
+  if(!target) return false
+  if(scroll) target.scrollTo({top:target.scrollHeight}); else target.click()
+  return true
 }
-donationPreview('planDays','<strong>Every portion counts</strong>Early skips help our cooks prepare just enough food.', ['Delivered','Delivered','Due 8:30'])
-donationPreview('donation','<strong>You’ve shared 3 meals</strong>Our partner confirmed all three reached someone.', ['Delivered','Due 1 pm','Due 8:30'])
-const extras='<div class="extras"><p><strong>Upgrade your meal plan ↗</strong>Explore premium menus</p><p><strong>3 meals saved</strong>Last month</p><p><strong>Kitchen update</strong>New winter menu next week</p></div>'
-const daily=days.map((_,k)=>day(k,false)).join('')
-const colours={Delivered:'#25816b',Skipped:'#db8522',Donated:'#8160bd',Planned:'#afb8c3'}
-const bar=status=>'<em style="--meal:'+colours[status]+'"></em>'
-const key=Object.keys(colours).map(status=>'<div>'+bar(status)+status+'</div>').join('')
-const calendar=Array.from({length:30},(_,k)=>{
- const row=k===0?['Delivered','Skipped','Delivered']:k===1?['Donated','Delivered','Delivered']:states[k-2]||[]
- const statuses=meals.map((_,j)=>Object.hasOwn(colours,row[j])?row[j]:'Planned')
- const info=meals.map((meal,j)=>meal+' '+statuses[j]).join(', ')
- return '<i title="'+info+'">'+(k+1)+'<span class="bars">'+statuses.map(bar).join('')+'</span></i>'
-}).join('')
-const carousel=cards=>'<div class="carousel">'+cards+'</div><span class="pager"><button aria-label="Previous day">‹</button>'+ '<i></i>'.repeat((cards.match(/class="day"/g)||[]).length)+'<button aria-label="Next day">›</button></span>'
-const monthly='<div class="month">'+calendar+'</div><span class="key">'+key+'</span>'+carousel(daily)
-const weekCards=Array.from({length:7},(_,k)=>{
- if(k>=2)return day(Math.min(k-2,2),false).replace('5 Nov',(k+1)+' Nov')
- const past=k?['Donated','Delivered','Delivered']:['Delivered','Skipped','Delivered']
- return '<div class="day"><span>'+(k+1)+' Nov</span>'+meals.map((m,j)=>'<span>'+m+'<label>'+past[j]+'</label></span>').join('')+'</div>'
-}).join('')
-document.querySelectorAll('#wire .phone').forEach((el,i)=>{
- el.innerHTML='<strong>November</strong>'+['<div class="week">'+dates(7)+'</div>'+carousel(weekCards)+extras,daily,days.map((_,k)=>day(k,true)).join(''),monthly][i]+'<span class="tabs"><u>Home</u> Profile</span>'
-})
-const flex=document.querySelector('#flex')
-const feedback=document.createElement('output')
-feedback.textContent='Tap a time to change it. Sample slots only.'
-flex.querySelector('.tabs').before(feedback)
-const slots=[['7:00 am','7:30 am','8:00 am'],['12:30 pm','1:00 pm','1:30 pm'],['8:00 pm','8:30 pm','9:00 pm']]
-document.querySelectorAll('#reschedule .phone').forEach((phone,variant)=>{
- phone.innerHTML='<strong>November</strong>'+days.map((_,d)=>day(d,true)).join('')+'<output>Choose an upcoming meal to change its time.</output><span class="tabs"><u>Home</u> Profile</span>'
- phone.querySelectorAll('.day').forEach((card,d)=>card.querySelectorAll('.tiles i').forEach((tile,m)=>{
-  if(!['Skip','Due 8:30'].includes(states[d][m]))return
-  const trigger=document.createElement('button')
-  trigger.className='meal'
-  let time=slots[m][1]
-  const name=meals[m]+' · '+(d+3)+' Nov'
-  function paint(){
-   trigger.setAttribute('aria-label','Edit '+name+' delivery at '+time)
-   trigger.innerHTML=meals[m]+'<span>'+time.replace(' ','')+(variant?'<em>Edit</em>':'<em class="chev">›</em>')+'</span>'
+// The app holds its splash still until told the phone is opening; this plays it (letters, lid and all).
+const opening = (frame, page) => { if(/[?&]splash/.test(page)) frame.contentWindow.postMessage('open', '*') }
+const quiet = frame => frame.contentDocument?.head.insertAdjacentHTML('beforeend', '<style>:focus-visible{outline:none!important}</style>') // the app's focus rings would read as taps
+
+/* ---------- Page 2: flow videos (recorded by states/record.mjs), played only when clicked ---------- */
+const players = new Map() // nothing on this page plays by itself
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg>'
+$('#flows .row').innerHTML = VIDEOS.map(([id, name]) => `<figure><figcaption>${esc(name)}</figcaption>
+  <div class="film"><video src="states/videos/${id}.mp4?v=3" poster="states/videos/${id}.jpg?v=3" playsinline muted preload="none"></video><button aria-label="Play ${esc(name)}"><b>${PLAY}</b></button></div></figure>`).join('')
+document.querySelectorAll('.film').forEach(film => {
+  const video = film.querySelector('video'), button = film.querySelector('button')
+  button.onclick = () => {
+    if(video.paused){ document.querySelectorAll('.film video').forEach(v => v !== video && v.pause()); video.play() } // one at a time
+    else video.pause()
   }
-  paint()
-  tile.replaceWith(trigger)
-  trigger.onclick=()=>{
-   if(phone.querySelector('form'))return
-   const sheet=document.createElement('form')
-   sheet.className='sheet'
-   sheet.innerHTML='<strong>'+name+'</strong><p>Choose a delivery time</p>'+slots[m].map(t=>'<label><input type="radio" name="slot" value="'+t+'" '+(time===t?'checked':'')+'> '+t+'</label>').join('')+'<button type="submit">Save time</button><button type="button">Cancel</button>'
-   const close=()=>{sheet.remove();trigger.focus({preventScroll:true})}
-   sheet.querySelector('button[type=button]').onclick=close
-   sheet.onkeydown=e=>{if(e.key==='Escape')close()}
-   sheet.onsubmit=e=>{
-    e.preventDefault()
-    time=sheet.elements.slot.value
-    paint()
-    phone.querySelector('output').textContent=name+' set for '+time
-    close()
-   }
-   phone.append(sheet)
-   sheet.querySelector(':checked').focus({preventScroll:true})
-  }
- }))
+  video.onplay = () => { film.classList.add('playing'); button.setAttribute('aria-label', button.getAttribute('aria-label').replace('Play', 'Pause')) }
+  video.onpause = video.onended = () => { film.classList.remove('playing'); button.setAttribute('aria-label', button.getAttribute('aria-label').replace('Pause', 'Play')) }
 })
-flex.querySelectorAll('.day').forEach((card,d)=>{
- card.querySelectorAll('.tiles i').forEach((tile,m)=>{
-  const state=states[d][m]
-  if(state!=='Skip'&&!state.startsWith('Due'))return
-  const picker=document.createElement('select')
-  picker.setAttribute('aria-label',days[d]+' '+meals[m]+' delivery time')
-  slots[m].forEach(time=>picker.add(new Option(time,time)))
-  picker.selectedIndex=1
-  tile.replaceChildren(meals[m],picker)
-  picker.onchange=()=>{feedback.textContent=(3+d)+' Nov · '+meals[m]+' set for '+picker.value}
- })
-})
-document.querySelectorAll('.carousel').forEach(rail=>{
-const pager=rail.nextElementSibling,week=rail.parentElement.querySelector('.week')
-const datesShown=rail.parentElement.querySelectorAll('.week i,.month i')
-if(week)datesShown.forEach((date,k)=>{date.onpointerdown=e=>e.stopPropagation();date.onclick=()=>slide(k)})
-let current=0,startX
-function slide(n){
- current=Math.max(0,Math.min(rail.children.length-1,n))
- rail.scrollLeft=rail.children[current].offsetLeft-rail.children[0].offsetLeft
- pager.querySelectorAll('i').forEach((dot,k)=>dot.classList.toggle('active',k===current))
- datesShown.forEach((d,k)=>d.classList.toggle('today',k===current+(week?0:2)))
- pager.firstElementChild.disabled=current===0
- pager.lastElementChild.disabled=current===rail.children.length-1
+
+/* ---------- The board: pan, zoom, pages ---------- */
+function layout(){
+  $('#flows').style.top = $('#final').offsetTop + $('#final').offsetHeight + 240 + 'px'
+  $('#messaging').style.top = $('#flows').offsetTop + $('#flows').offsetHeight + 240 + 'px'
 }
-pager.onpointerdown=e=>e.stopPropagation()
-pager.firstElementChild.onclick=()=>slide(current-1)
-pager.lastElementChild.onclick=()=>slide(current+1)
-rail.onpointerdown=e=>{e.stopPropagation();rail.setPointerCapture(e.pointerId);startX=e.clientX}
-rail.onpointerup=e=>{if(Math.abs(startX-e.clientX)>12)slide(current+Math.sign(startX-e.clientX))}
-slide(week?2:0)
-})
-let x,y,z
+layout()
+let x, y, z
 function draw(){
- board.style.transform='translate('+x+'px,'+y+'px) scale('+z+')'
- const detail=Math.min(1,z)
- const spacing=Math.max(15,22*z)
- view.style.setProperty('--dot-radius',(.4+.45*detail)+'px')
- view.style.setProperty('--dot-alpha',.09+.11*detail)
- view.style.backgroundSize=spacing+'px '+spacing+'px'
- view.style.backgroundPosition=x+'px '+y+'px'
- document.querySelector('aside output').value=Math.round(z*100)+'%'
+  board.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')'
+  const detail = Math.min(1, z), spacing = Math.max(15, 22 * z)
+  view.style.setProperty('--dot-radius', (.4 + .45 * detail) + 'px')
+  view.style.setProperty('--dot-alpha', .09 + .11 * detail)
+  view.style.backgroundSize = spacing + 'px ' + spacing + 'px'
+  view.style.backgroundPosition = x + 'px ' + y + 'px'
+  $('#scale').value = Math.round(z * 100) + '%'
 }
-function jump(i){
- const row=document.querySelector({11:'#prototype',12:'#roughwork',13:'#messaging'}[i]||null) // these grow as phones are added
- const width=row?row.offsetWidth:i===8?5430:1280
- z=Math.min((innerWidth-26)/width,row?Math.max(.12,(innerHeight-108)/(row.offsetHeight+30)):i===8?(innerHeight-145)/6570:1.18)
- x=(innerWidth-width*z)/2-(row?row.offsetLeft*z:i===10?3385*z:i>=4&&i!==8?1835*z:0);y=(document.querySelector("nav").hidden?18:77)-[0,505,1210,1890,0,1580,5520,3220,0,document.querySelector("#reschedule").offsetTop+3220,0,0,0,row?.offsetTop-30][i]*z
- document.querySelectorAll('nav button').forEach((b,k)=>b.classList.toggle('selected',[0,1,2,3,4,5,7,9,6,8][k]===i));draw()
+const PAGE2 = ['final', 'flows', 'messaging']
+function showPage(two){
+  board.classList.toggle('proto', two)
+  document.querySelectorAll('.p1').forEach(e => e.inert = two)
+  document.querySelectorAll('.p2').forEach(e => e.inert = !two)
+  document.querySelectorAll('#pages button').forEach((b, k) => b.setAttribute('aria-pressed', k === +two + 1))
 }
-function zoom(f,a=innerWidth/2,b=innerHeight/2){
- const n=Math.max(.05,Math.min(3,z*f));x=a-(a-x)*n/z;y=b-(b-y)*n/z;z=n;draw()
+let current = 'brainstorming'
+function jump(name, smooth, researchHash = ''){
+  if(shown) return
+  current = name
+  const brain = $('#brain'), brainstorming = name === 'brainstorming'
+  document.body.classList.toggle('brain', brainstorming)
+  buildToc(brainstorming ? 'brain' : PAGE2.includes(name) ? 'proto' : 'screens')
+  view.inert = brainstorming
+  brain.hidden = !brainstorming
+  if(brainstorming){
+    if(!brain.getAttribute('src') || researchHash) brain.src = 'brainstorming.html' + researchHash
+    document.querySelectorAll('#pages button').forEach((b, k) => b.setAttribute('aria-pressed', k === 0))
+    history.replaceState(null, '', location.pathname + researchHash)
+    return
+  }
+  const two = PAGE2.includes(name), sec = $('#' + name)
+  showPage(two)
+  history.replaceState(null, '', '#' + name)
+  // Screens open on the first flows at a readable size; the rest fit their section to the window.
+  const width = name === 'screens' ? 1300 : sec.offsetWidth
+  z = Math.min((innerWidth - 26) / width, name === 'screens' ? .6 : (innerHeight - 170) / (sec.offsetHeight + 30))
+  x = (innerWidth - width * z) / 2 - sec.offsetLeft * z
+  y = 96 - (sec.offsetTop - 10) * z
+  if(smooth) glide()
+  draw()
 }
-view.onwheel=e=>{e.preventDefault();hideOptions();if(shown)return;if(e.ctrlKey||e.metaKey)zoom(Math.exp(-e.deltaY*.01),e.clientX,e.clientY);else{x-=e.deltaX;y-=e.deltaY;draw()}}
-const pts=new Map()
-let pressed,from
-view.onpointerdown=e=>{if(shown){if(e.target===shown)closePreview();return}
- // A phone can be dragged like the rest of the board; only a still press opens it.
- pressed=e.button||pts.size?null:e.target.closest('.open')
- if(!pressed&&e.target.closest('button:not(.open),a,input,label,select,.sheet'))return
- from=e;view.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)}
-view.onpointerup=e=>{if(pressed&&Math.hypot(e.clientX-from.clientX,e.clientY-from.clientY)<(e.pointerType==='touch'?12:6))openPreview(pressed.parentElement);pressed=null}
-view.onlostpointercapture=e=>pts.delete(e.pointerId)
-view.onpointermove=e=>{
- const p=pts.get(e.pointerId);if(!p)return
- const other=[...pts.values()].find(v=>v!==p)
- if(other){const dist=v=>Math.hypot(v.clientX-other.clientX,v.clientY-other.clientY);zoom(dist(e)/(dist(p)||1),other.clientX,other.clientY)}
- else{x+=e.clientX-p.clientX;y+=e.clientY-p.clientY;draw()}
- pts.set(e.pointerId,e)
+/* ---------- The side nav: what's on this page ---------- */
+const brainWin = () => $('#brain').contentWindow
+// Each entry: [label, the element it stands for, how to get there].
+function sections(page){
+  const onBoard = (name, el) => [name, () => el, () => goTo(el)]
+  if(page === 'proto') return [['Final prototypes', () => $('#final'), () => jump('final', true)], ['Flows', () => $('#flows'), () => jump('flows', true)]]
+  if(page === 'screens') return [...[...document.querySelectorAll('.flow')].map((el, f) => onBoard(FLOWS[f][0], el)), ['Rough screens', () => $('#rough'), () => jump('rough', true)]]
+  return [['Brief', '#facts', 0], ['Maths', '#math', 1], ['Personas', '#people', 2], ['Ideas', '#title', 3], ['Landing', '#wire', 4], ['Reminders', '#reach', 5], ['Avoiding waste', '#waste', 7], ['Reschedule', '#reschedule', 9], ['Patterns', '#patterns', 6], ['Visuals', '#visuals', 10], ['Process book', '#book', null]]
+    .map(([name, sel, i]) => [name, () => brainWin().document.querySelector(sel), () => i === null ? brainWin().toBook() : brainWin().jump(i)])
 }
-// Full screen: the board itself glides until the phone fills the window, so the prototype keeps its state.
-let shown=null,before,asleep=[],settling
+// Brings one flow's heading to the top left, at a size you can read.
+function goTo(el){
+  const sec = el.closest('main>section')
+  current = sec.id; showPage(false)
+  z = Math.min(.6, (innerWidth - 40) / 700)
+  x = 32 - (sec.offsetLeft + el.offsetLeft) * z
+  y = 96 - (sec.offsetTop + el.offsetTop - 10) * z
+  glide(); draw()
+}
+let toc = [], tocPage
+function buildToc(page){
+  if(page === tocPage) return
+  tocPage = page; toc = sections(page)
+  $('#toc').innerHTML = '<div class="dashes" aria-hidden="true">' + toc.map(() => '<i></i>').join('') + '</div><div class="list">' + toc.map(([name], k) => '<button data-k="' + k + '">' + esc(name) + '</button>').join('') + '</div>'
+  markToc()
+}
+$('#toc').onclick = e => {
+  const b = e.target.closest('[data-k]'); if(!b) return
+  toc[b.dataset.k][2](); b.blur()
+  setTimeout(markToc, 500)
+}
+// The current section is the one under (or nearest) the upper middle of the window.
+function markToc(){
+  let best = -1, near = Infinity
+  toc.forEach(([, find], k) => {
+    const el = find(); if(!el) return
+    const r = el.getBoundingClientRect(), px = innerWidth / 2, py = innerHeight * .35
+    const d = Math.hypot(Math.max(r.left - px, 0, px - r.right), Math.max(r.top - py, 0, py - r.bottom))
+    if(d < near){ near = d; best = k }
+  })
+  $('#toc').querySelectorAll('.dashes i').forEach((i, k) => i.classList.toggle('on', k === best))
+  $('#toc').querySelectorAll('.list button').forEach((b, k) => b.classList.toggle('on', k === best))
+}
+setInterval(markToc, 300) // follows panning and scrolling, on this board and the research one in its frame
+
+function zoom(f, a = innerWidth / 2, b = innerHeight / 2){
+  const n = Math.max(.05, Math.min(3, z * f)); x = a - (a - x) * n / z; y = b - (b - y) * n / z; z = n; draw()
+}
+view.onwheel = e => { e.preventDefault(); hideOptions(); if(shown) return; if(e.ctrlKey || e.metaKey) zoom(Math.exp(-e.deltaY * .01), e.clientX, e.clientY); else { x -= e.deltaX; y -= e.deltaY; draw() } }
+const pts = new Map()
+let pressed, from
+view.onpointerdown = e => {
+  if(shown){ if(e.target === shown) closePreview(); return }
+  // A phone can be dragged like the rest of the board; only a still press opens it.
+  pressed = e.button || pts.size ? null : e.target.closest('.open')
+  if(!pressed && e.target.closest('button:not(.open),a,input,label,select,textarea,[contenteditable]')) return
+  from = e; view.setPointerCapture(e.pointerId); pts.set(e.pointerId, e)
+}
+view.onpointerup = e => { if(pressed && Math.hypot(e.clientX - from.clientX, e.clientY - from.clientY) < (e.pointerType === 'touch' ? 12 : 6)) openPreview(pressed.parentElement); pressed = null }
+view.onlostpointercapture = e => pts.delete(e.pointerId)
+view.onpointermove = e => {
+  const p = pts.get(e.pointerId); if(!p) return
+  const other = [...pts.values()].find(v => v !== p)
+  if(other){ const dist = v => Math.hypot(v.clientX - other.clientX, v.clientY - other.clientY); zoom(dist(e) / (dist(p) || 1), other.clientX, other.clientY) }
+  else { x += e.clientX - p.clientX; y += e.clientY - p.clientY; draw() }
+  pts.set(e.pointerId, e)
+}
+
+/* ---------- Full screen: the board glides until the phone fills the window, so it keeps its state ---------- */
+let shown = null, before, asleep = [], settling
 function fit(p){
- let left=0,top=0
- for(let e=p;e!==board;e=e.offsetParent){left+=e.offsetLeft;top+=e.offsetTop}
- const w=p.offsetWidth,h=p.offsetHeight
- let above=20
- z=Math.min((innerHeight-40)/h,(innerWidth-24)/w)
- if((innerWidth-w*z)/2<128){above=72;z=Math.min((innerHeight-84)/h,(innerWidth-24)/w)} // leave room for the buttons
- x=(innerWidth-w*z)/2-left*z;y=above+(innerHeight-above-(above===72?12:20)-h*z)/2-top*z;draw()
+  const r = p.getBoundingClientRect(), w = r.width / z, h = r.height / z, left = (r.left - x) / z, top = (r.top - y) / z
+  let above = 20
+  z = Math.min((innerHeight - 40) / h, (innerWidth - 24) / w)
+  if((innerWidth - w * z) / 2 < 128){ above = 72; z = Math.min((innerHeight - 84) / h, (innerWidth - 24) / w) } // leave room for the buttons
+  x = (innerWidth - w * z) / 2 - left * z; y = above + (innerHeight - above - (above === 72 ? 12 : 20) - h * z) / 2 - top * z; draw()
 }
 function glide(done){
- clearTimeout(settling);board.classList.add('glide')
- settling=setTimeout(()=>{board.classList.remove('glide');done?.()},460)
+  clearTimeout(settling); board.classList.add('glide')
+  settling = setTimeout(() => { board.classList.remove('glide'); done?.() }, 460)
 }
-function settle(){document.querySelectorAll('.front,.preview.on').forEach(e=>{if(!shown||!e.contains(shown))e.classList.remove('front','on')})}
-// On a real phone the design opens as its own page, edge to edge. Going back returns to the same spot on the board.
-const onPhone=matchMedia('(pointer:coarse) and (max-width:600px)')
-function openOnPhone(p){
- const page=new URL(p.dataset.page||p.querySelector('iframe').getAttribute('src'),location.href)
- page.searchParams.set('phone','')
- if(p.dataset.name)OPTIONS.forEach(o=>page.searchParams.set(o.key,choice(p,o.key)))
- try{sessionStorage.setItem('boardAt',JSON.stringify([x,y,z]))}catch{}
- location.href=page
+function settle(){
+  document.querySelectorAll('.front,.preview.on').forEach(e => { if(!shown || !e.contains(shown)) e.classList.remove('front', 'on') })
 }
 function openPreview(p){
- if(shown)return
- if(onPhone.matches)return openOnPhone(p)
- hideOptions();settle();shown=p;before=[x,y,z]
- p.classList.add('on');p.closest('main>section').classList.add('front')
- const frame=p.querySelector('iframe');if(frame){frame.inert=false;frame.contentWindow.postMessage('open','*')}
- for(let e=p;e!==board;e=e.parentElement)for(const other of e.parentElement.children)if(other!==e&&!other.inert){other.inert=true;asleep.push(other)}
- document.body.classList.add('showing')
- document.querySelector('#barTune').hidden=!p.dataset.name
- glide();fit(p);document.querySelector('#barClose').focus({preventScroll:true})
+  if(shown) return
+  hideOptions(); settle(); shown = p; before = [x, y, z]
+  p.classList.add('on'); p.closest('main>section').classList.add('front')
+  const frame = p.querySelector(':scope>iframe')
+  if(players.has(p)){ players.get(p).hold(); frame.inert = false; frame.focus() }
+  else if(frame){ frame.inert = false; frame.contentWindow.postMessage('open', '*') }
+  for(let e = p; e !== board; e = e.parentElement) for(const other of e.parentElement.children) if(other !== e && !other.inert){ other.inert = true; asleep.push(other) }
+  document.body.classList.add('showing')
+  $('#barTune').hidden = !p.dataset.name
+  glide(); fit(p); $('#barClose').focus({preventScroll:true})
 }
 // The lock screen leads into the app, so closing it puts the lock screen back.
 function rewind(frame){
- try{if(frame&&frame.contentWindow.location.pathname!==new URL(frame.src).pathname)frame.contentWindow.location.replace(frame.src)}catch{}
+  try{ if(frame && frame.contentWindow.location.pathname !== new URL(frame.src).pathname) frame.contentWindow.location.replace(frame.src) }catch{}
 }
 function closePreview(){
- if(!shown)return
- const p=shown,frame=p.querySelector('iframe')
- hideOptions();shown=null;if(frame){frame.inert=true;frame.contentWindow.postMessage('preview-closed','*')}
- asleep.forEach(e=>e.inert=false);asleep=[]
- document.body.classList.remove('showing')
- ;[x,y,z]=before;glide(()=>{settle();rewind(frame)});draw()
- p.querySelector('.open').style.display='block';p.querySelector('.open').focus({preventScroll:true});p.querySelector('.open').style.display=''
+  if(!shown) return
+  const p = shown, frame = p.querySelector(':scope>iframe')
+  hideOptions(); shown = null
+  if(players.has(p)){ frame.inert = true; players.get(p).release() }
+  else if(frame){ frame.inert = true; if(!frame.hasAttribute('data-intro')) frame.contentWindow.postMessage('preview-closed', '*') }
+  asleep.forEach(e => e.inert = false); asleep = []
+  showPage(board.classList.contains('proto')) // puts back the other page's inert
+  document.body.classList.remove('showing')
+  ;[x, y, z] = before; glide(() => { settle(); if(!players.has(p)) rewind(frame) }); draw()
+  const open = p.querySelector('.open'); open.style.display = 'block'; open.focus({preventScroll:true}); open.style.display = ''
 }
-document.querySelector('#barClose').onclick=closePreview
-document.querySelectorAll('.preview iframe').forEach(f=>f.inert=true)
-document.querySelectorAll('.open').forEach(b=>b.onclick=e=>{if(!e.detail)openPreview(b.parentElement)}) // keyboard; the pointer is handled by the board
+$('#barClose').onclick = closePreview
+document.querySelectorAll('.preview>iframe').forEach(f => f.inert = true)
+// The final app plays its splash on the board once it loads, and again each time it opens full screen.
+document.querySelectorAll('iframe[data-intro]').forEach(f => f.addEventListener('load', () => setTimeout(() => f.contentWindow.postMessage('open', '*'), 600)))
+document.addEventListener('click', e => { const b = e.target.closest('.open'); if(b && !e.detail) openPreview(b.parentElement) }) // keyboard; the pointer is handled by the board
 
-// Design options, one row each. Add a setting here and teach the prototypes' preview.js the same key.
-const OPTIONS=[{key:'edge',label:'Top section edge',values:[['blur','Blurred off'],['down','Downward curve'],['up','Upward curve']]},
- {key:'dates',label:'Row of dates',values:[['hidden','Hidden'],['shown','Shown']]},
- {key:'font',label:'Font',values:[['figtree','Figtree'],['instrument','Instrument Sans'],['onest','Onest'],['anek','Anek Latin']]},
- {key:'tiffins',label:'Tiffins',values:[['realistic','Realistic'],['illustrated','Illustrated']]}]
-const menu=document.querySelector('#options')
-let menuFor=null,chosen={}
-try{chosen=JSON.parse(localStorage.getItem('designOptions'))||{}}catch{}
-const choice=(p,key)=>chosen[p.dataset.name]?.[key]||p.dataset[key]
-const send=p=>p.querySelector('iframe').contentWindow.postMessage(Object.fromEntries(OPTIONS.map(o=>[o.key,choice(p,o.key)])),'*')
-document.querySelectorAll('.preview[data-name]').forEach(p=>{send(p);p.querySelector('iframe').addEventListener('load',()=>send(p))})
+/* ---------- Design options (the tools), shared with the first canvas ---------- */
+const OPTIONS = [{key:'edge', label:'Top section edge', values:[['blur', 'Blurred off'], ['down', 'Downward curve'], ['up', 'Upward curve']]},
+  {key:'dates', label:'Row of dates', values:[['hidden', 'Hidden'], ['shown', 'Shown']]},
+  {key:'font', label:'Font', values:[['figtree', 'Figtree'], ['instrument', 'Instrument Sans'], ['onest', 'Onest'], ['anek', 'Anek Latin']]},
+  {key:'tiffins', label:'Tiffins', values:[['realistic', 'Realistic'], ['illustrated', 'Illustrated']]}]
+const menu = $('#options')
+let menuFor = null, chosen = {}
+try{ chosen = JSON.parse(localStorage.getItem('designOptions')) || {} }catch{}
+const choice = (p, key) => chosen[p.dataset.name]?.[key] || p.dataset[key]
+const send = p => p.querySelector('iframe').contentWindow.postMessage(Object.fromEntries(OPTIONS.map(o => [o.key, choice(p, o.key)])), '*')
+document.querySelectorAll('.preview[data-name]').forEach(p => { send(p); p.querySelector('iframe').addEventListener('load', () => send(p)) })
 function hideOptions(){
- if(!menuFor)return
- menuFor.setAttribute('aria-expanded',false);menuFor=null;menu.hidden=true;menu.textContent='' // takes any open dropdown with it
+  if(!menuFor) return
+  menuFor.setAttribute('aria-expanded', false); menuFor = null; menu.hidden = true; menu.textContent = ''
 }
-function showOptions(button,p){
- const again=menuFor===button
- hideOptions();if(again)return
- menuFor=button;button.setAttribute('aria-expanded',true)
- menu.innerHTML=OPTIONS.map(o=>'<label><span>'+o.label+'</span><select data-key="'+o.key+'">'+o.values.map(([value,label])=>'<option value="'+value+'"'+(choice(p,o.key)===value?' selected':'')+'>'+label+'</option>').join('')+'</select></label>').join('')
- menu.hidden=false
- const r=button.getBoundingClientRect()
- menu.style.left=Math.max(12,Math.min(innerWidth-menu.offsetWidth-12,r.right-menu.offsetWidth))+'px'
- menu.style.top=Math.max(12,Math.min(innerHeight-menu.offsetHeight-12,r.bottom+8))+'px'
- menu.querySelector('select').focus({preventScroll:true})
- menu.onchange=e=>{
-  ;(chosen[p.dataset.name]??={})[e.target.dataset.key]=e.target.value
-  try{localStorage.setItem('designOptions',JSON.stringify(chosen))}catch{}
-  document.querySelectorAll('.preview[data-name="'+p.dataset.name+'"]').forEach(send)
- }
+function showOptions(button, p){
+  const again = menuFor === button
+  hideOptions(); if(again) return
+  menuFor = button; button.setAttribute('aria-expanded', true)
+  menu.innerHTML = OPTIONS.map(o => '<label><span>' + o.label + '</span><select data-key="' + o.key + '">' + o.values.map(([value, label]) => '<option value="' + value + '"' + (choice(p, o.key) === value ? ' selected' : '') + '>' + label + '</option>').join('') + '</select></label>').join('')
+  menu.hidden = false
+  const r = button.getBoundingClientRect()
+  menu.style.left = Math.max(12, Math.min(innerWidth - menu.offsetWidth - 12, r.left)) + 'px'
+  menu.style.top = Math.max(12, Math.min(innerHeight - menu.offsetHeight - 12, r.bottom + 8)) + 'px'
+  menu.querySelector('select').focus({preventScroll:true})
+  menu.onchange = e => {
+    (chosen[p.dataset.name] ??= {})[e.target.dataset.key] = e.target.value
+    try{ localStorage.setItem('designOptions', JSON.stringify(chosen)) }catch{}
+    document.querySelectorAll('.preview[data-name="' + p.dataset.name + '"]').forEach(send)
+  }
 }
-document.querySelectorAll('.tune').forEach(b=>b.onclick=()=>showOptions(b,b.closest('figcaption').nextElementSibling))
-document.querySelector('#barTune').onclick=e=>showOptions(e.currentTarget,shown)
-addEventListener('pointerdown',e=>{if(menuFor&&!menu.contains(e.target)&&!menuFor.contains(e.target))hideOptions()},true)
-addEventListener('blur',hideOptions) // a tap inside the prototype
-addEventListener('message',e=>{if(e.data==='close'&&shown?.querySelector('iframe')?.contentWindow===e.source)closePreview()})
-addEventListener('keydown',e=>{
- if(e.key==='Escape'){if(menu.querySelector('select:is(:open)'))return // closes just that dropdown
-  if(menuFor){const b=menuFor;hideOptions();b.focus({preventScroll:true})}else closePreview()}
+document.querySelectorAll('.tune').forEach(b => b.onclick = () => showOptions(b, b.closest('figcaption').nextElementSibling))
+$('#barTune').onclick = e => showOptions(e.currentTarget, shown)
+addEventListener('pointerdown', e => { if(menuFor && !menu.contains(e.target) && !menuFor.contains(e.target)) hideOptions() }, true)
+addEventListener('message', e => { if(e.data === 'close' && shown?.querySelector('iframe')?.contentWindow === e.source) closePreview() })
+// The brainstorming board's PDF reader takes the whole window; the page buttons step aside while it's open.
+addEventListener('message', e => { if(e.source === $('#brain').contentWindow && /^book-(open|closed)$/.test(e.data)) $('#pages').hidden = $('#toc').hidden = e.data === 'book-open' })
+addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ if(menuFor){ const b = menuFor; hideOptions(); b.focus({preventScroll:true}) } else closePreview() }
 })
-function openSection(){jump(location.hash==="#rough"?12:location.hash==="#messages"?13:location.hash==="#app"?11:location.hash==="#design"?10:0)}
-window.onhashchange=openSection
-let wide=innerWidth
-window.onresize=()=>{hideOptions();if(shown)fit(shown);else if(!onPhone.matches||innerWidth!==wide)openSection();wide=innerWidth} // a phone's address bar sliding away isn't a new size
+function openSection(){
+  const hash = location.hash.slice(1)
+  const section = {app:'final', states:'screens', messages:'messaging'}[hash] || hash
+  if(['screens', 'rough', ...PAGE2].includes(section)) return jump(section)
+  jump('brainstorming', false, ['design', 'book'].includes(hash) ? location.hash : '')
+}
+addEventListener('resize', () => { hideOptions(); if(shown) fit(shown); else if(current !== 'brainstorming') jump(current) })
 openSection()
-try{
- const at=JSON.parse(sessionStorage.getItem('boardAt'));sessionStorage.removeItem('boardAt')
- if(at&&performance.getEntriesByType('navigation')[0]?.type==='back_forward'){[x,y,z]=at;draw()}
-}catch{}
 </script>
 </html>
