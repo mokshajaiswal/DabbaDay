@@ -602,9 +602,9 @@ let x,y,z
 function draw(){
  board.style.transform='translate('+x+'px,'+y+'px) scale('+z+')'
  const detail=Math.min(1,z)
- const spacing=Math.max(15,22*z)
- view.style.setProperty('--dot-radius',(.4+.45*detail)+'px')
- view.style.setProperty('--dot-alpha',.09+.11*detail)
+ const spacing=Math.max(26,38*z)
+ view.style.setProperty('--dot-radius',(.8+.5*detail)+'px')
+ view.style.setProperty('--dot-alpha',.22+.12*detail)
  view.style.backgroundSize=spacing+'px '+spacing+'px'
  view.style.backgroundPosition=x+'px '+y+'px'
  document.querySelector('aside output').value=Math.round(z*100)+'%'
