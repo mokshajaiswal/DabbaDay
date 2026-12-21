@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DabbaDay · Splash screen explorations</title>
+<style>
+@font-face{font-family:"Satoshi";src:url(fonts/Satoshi-Black.otf) format("opentype");font-weight:900}
+@font-face{font-family:"Satoshi";src:url(fonts/Satoshi-Bold.otf) format("opentype");font-weight:700}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1ea;color:#1f1d1a;font:400 15px/1.45 system-ui,-apple-system,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:56px 32px 80px}
+header h1{margin:0;font-family:"Satoshi",sans-serif;font-weight:900;font-size:40px;letter-spacing:-.5px}
+header p{margin:8px 0 0;max-width:640px;color:#5d5a53}
+section{margin-top:56px}
+h2{margin:0 0 4px;font-family:"Satoshi",sans-serif;font-weight:900;font-size:22px}
+section>p{margin:0 0 22px;color:#5d5a53;max-width:680px}
+.row{display:flex;flex-wrap:wrap;gap:28px 22px;align-items:flex-start}
+figure{margin:0;width:min-content}
+.shot{display:block;position:relative;overflow:hidden;border-radius:22px;background:#ddd;box-shadow:0 1px 0 #0000000d,0 10px 30px -14px #0006;transition:transform .2s}
+.shot:hover{transform:translateY(-3px)}
+.shot iframe{position:absolute;left:0;top:0;width:1170px;height:2532px;border:0;transform-origin:0 0;pointer-events:none}
+.shot img{display:block;width:100%;height:100%}
+figcaption{margin-top:10px;font-size:14px}
+figcaption b{display:block;font-weight:700}
+figcaption span{display:block;color:#6b675f;font-size:13px}
+.selected{padding:24px;border-radius:30px;background:#fff;box-shadow:0 1px 0 #0000000f}
+.selected .row{gap:28px}
+.pill{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:99px;background:#1f1d1a;color:#fff;font-size:12px;font-weight:700;vertical-align:4px}
+.refs .shot{background:#fff}
+footer{margin-top:64px;color:#8a867d;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>DabbaDay splash screen explorations</h1>
+  <p>Everything tried for the DabbaDay splash screen: the two selected directions first, then the orange route, the green layouts and the references behind them. Click any screen to open it full size.</p>
+</header>
+
+<section class="selected">
+  <h2>Selected <span class="pill">2</span></h2>
+  <p>The two directions taken forward.</p>
+  <div class="row">
+    <figure><a class="shot" href="splash.html" style="width:290px;height:628px" title="Open Orange"><iframe src="splash.html?export=1" style="transform:scale(0.24786)" tabindex="-1"></iframe></a><figcaption><b>Orange</b><span>Lotus and chilli damask on #F25E0F, light paper texture, wobbly yellow border with pink dots</span></figcaption></figure>
+    <figure><a class="shot" href="splash-green.html" style="width:290px;height:628px" title="Open Green"><iframe src="splash-green.html?export=1" style="transform:scale(0.24786)" tabindex="-1"></iframe></a><figcaption><b>Green</b><span>Lotus damask background, yellow Dendora lettering with magenta, dabba logo</span></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Orange route</h2>
+  <p>A tonal lotus, chilli and leaf damask in deep orange, built up step by step.</p>
+  <div class="row">
+    <figure><a class="shot" href="exports/dabbaday-splash-background.png" style="width:200px;height:433px"><img src="exports/dabbaday-splash-background.png" alt="" style="object-fit:cover"></a><figcaption><b>Background only</b><span>Pattern and paper texture, no text or border</span></figcaption></figure>
+    <figure><a class="shot" href="exports/dabbaday-splash-with-border.png" style="width:200px;height:433px"><img src="exports/dabbaday-splash-with-border.png" alt="" style="object-fit:cover"></a><figcaption><b>With card border</b><span>Wobbly yellow band, pink dots, dotted inner line</span></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Green route · layouts</h2>
+  <p>Fifteen ways to set DABBA DAY and the dabba logo over the green damask.</p>
+  <div class="row">
+    <figure><a class="shot" href="images/splash-green-bg.webp" style="width:200px;height:433px"><img src="images/splash-green-bg.webp" alt="" style="object-fit:cover"></a><figcaption><b>Background</b><span>The green damask on its own</span></figcaption></figure>
+    <figure><a class="shot" href="splash-layouts/01-ribbon.html" style="width:200px;height:433px" title="Open 01 · Ribbon"><iframe src="splash-layouts/01-ribbon.html?export=1" style="transform:scale(0.17094)" tabindex="-1"></iframe></a><figcaption><b>01 · Ribbon</b></figcaption></figure><figure><a class="shot" href="splash-layouts/02-stamp.html" style="width:200px;height:433px" title="Open 02 · Stamp"><iframe src="splash-layouts/02-stamp.html?export=1" style="transform:scale(0.17094)" tabindex="-1"></iframe></a><figcaption><b>02 · Stamp</b></figcaption></figure><figure><a class="shot" href="splash-layouts/03-arch.html" style="width:200px;height:433px" title="Open 03 · Arch"><iframe src="splash-layouts/03-arch.html?export=1" style="transform:scale(0.17094)" tabindex="-1"></iframe></a><figcaption><b>03 · Arch</b></figcaption></figure><figure><a class="shot" href="splash-layouts/04-minimal.html" style="width:200px;height:433px" title="Open 04 · Minimal"><iframe src="splash-layouts/04-minimal.html?export=1" style="transform:scale(0.17094)" tabindex="-1"></iframe></a><figcaption><b>04 · Minimal</b></figcaption></figure><figure><a class="shot" href="splash-layouts/05-sticker.html" style="width:200px;height:433px" title="Open 05 · Sticker"><iframe src="splash-layouts/05-sticker.html?export=1" style="transform:scale(0.17094)" tabindex="-1"></iframe></a><figcaption><b>05 · Sticker</b></figcaption></figure><figure><a class="shot" href="splash-layouts/06-hero.html" style="width:200px;height:433px" title="Open 06 · Hero"><iframe src="splash-layouts/06-hero.html?export=1" style="transform:scale(0.17094)" tabindex="-1"></iframe></a><figcaption><b>06 · Hero</b></figcaption></figure><figure><a class="shot" href="splash-layouts/07-inline.html" style="width:200px;height:433px" title="Open 07 · Inline"><iframe src="splash-layouts/07-inline.html?export=1" style="transform:scale(0.17094)" tabindex="-1"></iframe></a><figcaption><b>07 · Inline</b></figcaption></figure><figure><a class="shot" href="splash-layouts/08-stack.html" style="width:200px;height:433px" title="Open 08 · Stack"><iframe src="splash-layouts/08-stack.html?export=1" style="transform:scale(0.17094)" tabindex="-1"></iframe></a><figcaption><b>08 · Stack</b></figcaption></figure><figure><a class="shot" href="splash-layouts/09-split.html" style="width:200px;height:433px" title="Open 09 · Split"><iframe src="splash-layouts/09-split.html?export=1" style="transform:scale(0.17094)" tabindex="-1"></iframe></a><figcaption><b>09 · Split</b></figcaption></figure><figure><a class="shot" href="splash-layouts/10-truck.html" style="width:200px;height:433px" title="Open 10 · Truck art"><iframe src="splash-layouts/10-truck.html?export=1" style="transform:scale(0.17094)" tabindex="-1"></iframe></a><figcaption><b>10 · Truck art</b></figcaption></figure><figure><a class="shot" href="splash-layouts/11-ring.html" style="width:200px;height:433px" title="Open 11 · Ring"><iframe src="splash-layouts/11-ring.html?export=1" style="transform:scale(0.17094)" tabindex="-1"></iframe></a><figcaption><b>11 · Ring</b></figcaption></figure><figure><a class="shot" href="splash-layouts/12-tiffin.html" style="width:200px;height:433px" title="Open 12 · Tiffin"><iframe src="splash-layouts/12-tiffin.html?export=1" style="transform:scale(0.17094)" tabindex="-1"></iframe></a><figcaption><b>12 · Tiffin</b></figcaption></figure><figure><a class="shot" href="splash-layouts/13-corner.html" style="width:200px;height:433px" title="Open 13 · Corner"><iframe src="splash-layouts/13-corner.html?export=1" style="transform:scale(0.17094)" tabindex="-1"></iframe></a><figcaption><b>13 · Corner</b></figcaption></figure><figure><a class="shot" href="splash-layouts/14-tag.html" style="width:200px;height:433px" title="Open 14 · Tag"><iframe src="splash-layouts/14-tag.html?export=1" style="transform:scale(0.17094)" tabindex="-1"></iframe></a><figcaption><b>14 · Tag</b></figcaption></figure><figure><a class="shot" href="splash-layouts/15-marquee.html" style="width:200px;height:433px" title="Open 15 · Marquee"><iframe src="splash-layouts/15-marquee.html?export=1" style="transform:scale(0.17094)" tabindex="-1"></iframe></a><figcaption><b>15 · Marquee</b></figcaption></figure>
+  </div>
+</section>
+
+<section class="refs">
+  <h2>References</h2>
+  <p>Images that shaped the pattern, border, logo and colours.</p>
+  <div class="row">
+    <figure><a class="shot" href="explorations/refs/zesty-spice-splash.png" style="width:200px;height:433px"><img src="explorations/refs/zesty-spice-splash.png" alt="" style="object-fit:contain"></a><figcaption><b>Spice brand splash</b><span>Pattern spacing and colour</span></figcaption></figure>
+    <figure><a class="shot" href="explorations/refs/orange-vine-pattern.webp" style="width:200px;height:433px"><img src="explorations/refs/orange-vine-pattern.webp" alt="" style="object-fit:contain"></a><figcaption><b>Orange vine pattern</b><span>Zoomed-out, flowing motifs</span></figcaption></figure>
+    <figure><a class="shot" href="explorations/refs/orange-vine-detail.png" style="width:200px;height:433px"><img src="explorations/refs/orange-vine-detail.png" alt="" style="object-fit:contain"></a><figcaption><b>Vine detail</b><span>Chillies and leaves mixed in</span></figcaption></figure>
+    <figure><a class="shot" href="explorations/refs/namaste-ji-card-border.png" style="width:200px;height:433px"><img src="explorations/refs/namaste-ji-card-border.png" alt="" style="object-fit:contain"></a><figcaption><b>Card border</b><span>Thick band, dots, corner motifs</span></figcaption></figure>
+    <figure><a class="shot" href="explorations/refs/tiffin-logo.webp" style="width:200px;height:433px"><img src="explorations/refs/tiffin-logo.webp" alt="" style="object-fit:contain"></a><figcaption><b>Tiffin logo</b><span>Tall tiers on a wire carrier</span></figcaption></figure>
+    <figure><a class="shot" href="explorations/refs/green-pink-border-splash.webp" style="width:200px;height:433px"><img src="explorations/refs/green-pink-border-splash.webp" alt="" style="object-fit:contain"></a><figcaption><b>Green with pink border</b><span>Starting point for the green route</span></figcaption></figure>
+  </div>
+</section>
+
+<footer>The Dendora lettering only shows on a computer with the Dendora font installed; elsewhere it falls back to Satoshi.</footer>
+</div>
+</body>
+</html>

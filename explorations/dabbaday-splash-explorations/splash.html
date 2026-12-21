@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DabbaDay · Splash screen</title>
+<style>
+@font-face{font-family:"Satoshi";src:url(fonts/Satoshi-Black.otf) format("opentype");font-weight:900;font-display:block}
+/* Dendora is installed on this Mac only (free for personal use) — not bundled in the repo */
+@font-face{font-family:"Dendora";src:local("Dendora"),local("Dendora Free"),local("DendoraFree-Regular");font-display:block}
+
+:root{
+  --bg:#f25e0f;      /* deep red-orange */
+  --motif:#e5540b;   /* tonal motifs, a step deeper */
+  --text:#ffee00;    /* bright marigold yellow */
+  --shadow:#8a2600;  /* deep burnt-orange shadow that makes the yellow pop */
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:grid;place-items:center;overflow:hidden;background:#2a1a12;font-family:"Satoshi",system-ui,sans-serif}
+
+.phone{position:relative;width:390px;height:844px;overflow:hidden;border-radius:44px;background:var(--bg);box-shadow:0 30px 80px #0007}
+.phone{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--fit,1))}
+@media(max-width:500px){.phone{inset:0;width:100vw;height:100dvh;border-radius:0;transform:none}}
+.layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+
+/* very light paper texture */
+.paper{mix-blend-mode:multiply;opacity:.25}
+.grain{mix-blend-mode:soft-light;opacity:.38}
+
+/* card border, after the "Namaste Ji" reference: thick band, notched inner corners, dot row, corner lotuses, dotted inner line */
+:root{--band:#ffd21a;--band-dot:#e3287c;--corner:#24479a}
+.border{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+/* ?export=1 : lay the screen out at 390×844 and scale it 3× from the top-left, for PNG export */
+.export .phone{left:0;top:0;transform:scale(3);transform-origin:0 0;border-radius:0;box-shadow:none}
+</style>
+</head>
+<body>
+<main class="phone" aria-label="DabbaDay splash background">
+  <svg class="layer" aria-hidden="true">
+    <defs>
+      <!-- lotus petal · base at origin, pointing up -->
+      <path id="lp" d="M0 0C-17-18-17-48 0-70C17-48 17-18 0 0Z"/>
+      <!-- lotus: seven petals on a curved base; thin orange gaps keep petals distinct -->
+      <g id="lotus" stroke="var(--bg)" stroke-width="3.5" stroke-linejoin="round">
+        <use href="#lp" transform="rotate(-90) scale(.5)"/><use href="#lp" transform="rotate(90) scale(.5)"/>
+        <use href="#lp" transform="rotate(-66) scale(.74)"/><use href="#lp" transform="rotate(66) scale(.74)"/>
+        <use href="#lp" transform="rotate(-33) scale(.9)"/><use href="#lp" transform="rotate(33) scale(.9)"/>
+        <use href="#lp"/>
+        <path d="M-46-8C-28 20 28 20 46-8C26 1-26 1-46-8Z"/>
+      </g>
+      <g id="bud" stroke="var(--bg)" stroke-width="3" stroke-linejoin="round">
+        <use href="#lp" transform="rotate(-24) scale(.62)"/><use href="#lp" transform="rotate(24) scale(.62)"/><use href="#lp" transform="scale(.72)"/>
+      </g>
+      <!-- chilli · stem at origin, body hanging down -->
+      <g id="chilli">
+        <path d="M0 0C17-2 25 16 21 40C17 64 1 80-22 90C-8 68-16 45-16 24C-16 9-9 1 0 0Z" stroke="var(--bg)" stroke-width="3.5" paint-order="stroke"/>
+        <path d="M0 2C0-10-8-18-17-18" fill="none" stroke="var(--motif)" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="4" cy="24" r="4" fill="var(--bg)" stroke="none"/><circle cx="2" cy="41" r="4" fill="var(--bg)" stroke="none"/>
+      </g>
+      <!-- almond leaf · base at origin, tip to the right -->
+      <g id="leaf">
+        <path d="M0 0C20-24 62-28 92 0C62 28 20 24 0 0Z"/>
+        <path d="M12 0C36-3 58-3 78 0" fill="none" stroke="var(--bg)" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <!-- five-petal fan flower, as in the reference · centre at origin, fan pointing up -->
+      <path id="fp" d="M0 0C-15-15-15-42 0-56C15-42 15-15 0 0Z"/>
+      <g id="flower">
+        <use href="#fp" transform="rotate(-70) scale(.86)"/><use href="#fp" transform="rotate(70) scale(.86)"/>
+        <use href="#fp" transform="rotate(-35)"/><use href="#fp" transform="rotate(35)"/><use href="#fp"/>
+        <circle r="15" fill="var(--bg)"/><circle r="10"/>
+      </g>
+      <g id="dots"><circle r="5"/><circle cx="14" cy="-7" r="4"/><circle cx="13" cy="9" r="4.5"/></g>
+
+      <!-- one ornament: lotus crowned on curling stems, chillies and leaves tucked beneath -->
+      <!-- one ornament: lotus crowned on curling stems, chillies and leaves tucked beneath -->
+      <g id="half">
+        <path d="M-6 12C-44 30-92 22-104-18C-112-50-84-72-62-58C-46-48-54-28-68-33" fill="none" stroke="var(--motif)" stroke-width="10" stroke-linecap="round"/>
+        <use href="#leaf" transform="translate(-58 28) rotate(160) scale(.9)"/>
+        <use href="#chilli" transform="translate(-20 30) rotate(44) scale(.95)"/>
+      </g>
+      <g id="ornament">
+        <use href="#half"/><use href="#half" transform="scale(-1 1)"/>
+        <use href="#leaf" transform="translate(0 40) rotate(90) scale(.62)" stroke="var(--bg)" stroke-width="3.5"/>
+        <use href="#lotus" transform="scale(1.25)"/>
+        <use href="#flower" transform="translate(0 204) scale(.72)"/>
+        <use href="#dots" transform="translate(-8 150) scale(.66)"/>
+      </g>
+
+      <!-- half-drop repeat: ornaments at the corners and the centre of a 324 tile -->
+      <pattern id="damask" width="324" height="324" patternUnits="userSpaceOnUse" patternTransform="translate(195 300) scale(.95)">
+        <g fill="var(--motif)">
+          <use href="#ornament"/><use href="#ornament" transform="translate(324 0)"/>
+          <use href="#ornament" transform="translate(0 324)"/><use href="#ornament" transform="translate(324 324)"/>
+          <use href="#ornament" transform="translate(162 162)"/>
+          <use href="#ornament" transform="translate(162 -162)"/><use href="#ornament" transform="translate(162 486)"/>
+          <use href="#ornament" transform="translate(-162 162)"/><use href="#ornament" transform="translate(486 162)"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#damask)"/>
+  </svg>
+
+
+  <!-- very light paper texture over everything -->
+  <svg class="layer" aria-hidden="true">
+    <filter id="f-paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="5" seed="3" result="n"/>
+      <feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="1.6"><feDistantLight azimuth="45" elevation="62"/></feDiffuseLighting>
+    </filter>
+    <filter id="f-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9"/><feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect class="paper" width="100%" height="100%" filter="url(#f-paper)"/>
+    <rect class="grain" width="100%" height="100%" filter="url(#f-grain)"/>
+  </svg>
+
+  <svg class="border" aria-hidden="true"></svg>
+</main>
+<script>
+/* shrink the phone frame to fit the window on desktop, so the whole screen is always visible */
+if(new URLSearchParams(location.search).has('export'))document.documentElement.classList.add('export');
+const fit=()=>document.documentElement.style.setProperty('--fit',Math.min(1,(innerHeight-32)/844,(innerWidth-32)/390));
+fit();addEventListener('resize',fit);
+/* draws the border to fit whatever size the screen is; the inner edge wobbles like a hand-drawn card */
+const drawBorder=()=>{
+  const svg=document.querySelector('.border'), ph=document.querySelector('.phone');
+  const W=ph.offsetWidth, H=ph.offsetHeight, b=18, r=20;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  // a smooth, irregular wobble keyed to position along each side, so every line on that side wobbles together
+  const wob=(s,e)=>2.2+3.6*Math.sin(s/67+e)+2.6*Math.sin(s/29+e*2.3)+1.6*Math.sin(s/13+e*4.1)+.8*Math.sin(s/6+e*5.7);
+  const f=n=>n.toFixed(1);
+  // one side: from (x1,y1) to (x2,y2), pushed along the inward normal (nx,ny) by the wobble × k
+  const side=(x1,y1,x2,y2,nx,ny,e,k)=>{const L=Math.hypot(x2-x1,y2-y1),pts=[];
+    for(let d=0;d<=L;d+=4){const t=Math.min(d,L)/L,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t,s=nx?y:x,
+      tap=Math.min(1,d/22,(L-d)/22),o=wob(s,e)*tap*k;pts.push(`${f(x+nx*o)} ${f(y+ny*o)}`)}
+    return 'L'+pts.join('L')};
+  // inner panel: wobbly sides joined by concave notches at the corners
+  const panel=(i,rr,k)=>{const A=`A${rr} ${rr} 0 0 0`;
+    return `M${i+rr} ${i}`+side(i+rr,i,W-i-rr,i,0,1,1,k)+`${A} ${W-i} ${i+rr}`+side(W-i,i+rr,W-i,H-i-rr,-1,0,2,k)
+      +`${A} ${W-i-rr} ${H-i}`+side(W-i-rr,H-i,i+rr,H-i,0,-1,3,k)+`${A} ${i} ${H-i-rr}`+side(i,H-i-rr,i,i+rr,1,0,4,k)+`${A} ${i+rr} ${i}Z`};
+  let s=`<path d="M0 0H${W}V${H}H0Z${panel(b,r,1)}" fill="var(--band)" fill-rule="evenodd"/>`;
+  s+=`<path d="${panel(b+7,r+7,1)}" fill="none" stroke="var(--band)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0 8"/>`;
+  // yellow dots down the middle of the band, riding half the wobble
+  const row=(x1,y1,x2,y2,nx,ny,e)=>{const L=Math.hypot(x2-x1,y2-y1),n=Math.max(1,Math.round(L/22));
+    for(let k=0;k<=n;k++){const t=k/n,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t,o=wob(nx?y:x,e)*.5;
+      s+=`<circle cx="${f(x+nx*o)}" cy="${f(y+ny*o)}" r="1.8" fill="var(--band-dot)"/>`}};
+  const m=b/2, c=b+r+6;
+  row(c,m,W-c,m,0,1,1); row(W-m,c,W-m,H-c,-1,0,2); row(c,H-m,W-c,H-m,0,-1,3); row(m,c,m,H-c,1,0,4);
+  svg.innerHTML=s;
+};
+drawBorder();addEventListener('resize',drawBorder);new ResizeObserver(drawBorder).observe(document.querySelector('.phone'));
+</script>
+</body>
+</html>

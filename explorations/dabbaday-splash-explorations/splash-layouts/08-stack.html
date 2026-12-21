@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DabbaDay · Splash 08 · Stack</title>
+<style>
+@font-face{font-family:"Satoshi";src:url(../fonts/Satoshi-Black.otf) format("opentype");font-weight:900;font-display:block}
+/* Dendora is installed on this Mac only (free for personal use) — not bundled in the repo */
+@font-face{font-family:"Dendora";src:local("Dendora"),local("Dendora Free"),local("DendoraFree-Regular");font-display:block}
+
+:root{
+  --bg:#07561f;      /* deep leaf green */
+  --motif:#11662b;   /* tonal motifs, a step lighter */
+  --text:#ffee00;    /* bright yellow wordmark */
+  --shadow:#e80fae;  /* magenta shadow under the wordmark */
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:grid;place-items:center;overflow:hidden;background:#10180f;font-family:"Satoshi",system-ui,sans-serif}
+
+.phone{position:fixed;left:50%;top:50%;width:390px;height:844px;overflow:hidden;border-radius:44px;background:var(--bg);box-shadow:0 30px 80px #0007;transform:translate(-50%,-50%) scale(var(--fit,1))}
+@media(max-width:500px){.phone{inset:0;width:100vw;height:100dvh;border-radius:0;transform:none}}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+
+
+
+/* lockup: centred, with a soft dark pool behind it so it reads over the pattern */
+:root{--ribbon:#e80fae;--fold:#a8087d;--knot:#6e0552}
+.lockup{position:absolute;inset:0;z-index:2;display:grid;place-items:center;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.lockup::before{content:"";position:absolute;left:50%;top:50%;width:420px;height:360px;transform:translate(-50%,-52%);background:radial-gradient(closest-side,#00330f99,#00330f00);pointer-events:none}
+.mark{position:relative;width:330px;height:auto;overflow:visible;transform:translateY(-14px)}
+.mark text{font-family:"Dendora","Satoshi",sans-serif}
+.mark .big{font-size:84px;letter-spacing:2px;fill:var(--text);paint-order:stroke;stroke:#043d15;stroke-width:5px;stroke-linejoin:round;filter:drop-shadow(3px 3px 0 var(--shadow))}
+.mark .day{font-size:34px;letter-spacing:6px;fill:var(--text)}
+.mark .ribbon{filter:drop-shadow(0 3px 0 #0006)}
+.mark .tag{font-family:"Satoshi",system-ui,sans-serif;font-weight:900;font-size:10.5px;letter-spacing:3.4px;fill:var(--text);opacity:.9}
+/* layouts: ?layout=ribbon (default), stamp, arch, minimal, sticker */
+.mark{display:none}
+.mark.on{display:block}
+.mark .arc{font-size:44px;letter-spacing:4px;fill:var(--text);filter:drop-shadow(2px 2px 0 var(--shadow))}
+.mark .arc.sm{font-size:34px;letter-spacing:8px}
+.mark .mid{font-size:50px;letter-spacing:6px;fill:var(--text);filter:drop-shadow(2.5px 2.5px 0 var(--shadow))}
+.mark .spaced{font-size:38px;letter-spacing:14px;fill:var(--text)}
+.mark .stx{font-size:34px;letter-spacing:1px;fill:var(--ribbon)}
+.mark .stk{filter:drop-shadow(2px 3px 0 #0007)}
+.mark.full{position:absolute;inset:0;width:100%;height:100%;transform:none}
+.mark .t{fill:var(--text);filter:drop-shadow(2.5px 2.5px 0 var(--shadow))}
+.mark .t.mag{fill:var(--ribbon);filter:drop-shadow(2.5px 2.5px 0 var(--text))}
+.mark .t.ol{paint-order:stroke;stroke:#043d15;stroke-width:4px;stroke-linejoin:round;filter:drop-shadow(2px 2px 0 #043d15)}
+.mark .in{font-family:"Dendora","Satoshi",sans-serif}
+.mark .spin{transform-origin:160px 160px;animation:spin 40s linear infinite}
+.mark .sway{transform-origin:195px 280px;animation:sway 4s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.export .mark .spin,.export .mark .sway{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.lockup{animation:none}}
+
+/* ?export=1 : lay the screen out at 390×844 and scale it 3× from the top-left, for PNG export */
+.export .phone{left:0;top:0;transform:scale(3);transform-origin:0 0;border-radius:0;box-shadow:none}
+.export .lockup{animation:none}
+</style>
+</head>
+<body>
+<main class="phone" aria-label="DabbaDay splash screen">
+  <!-- background: your green lotus-and-chilli damask image -->
+  <img class="bg" src="../images/splash-green-bg.webp" alt="">
+
+
+  <!-- lockup: lotus crest, DABBA, DAY on a magenta ribbon, a short line beneath -->
+  <div class="lockup">
+  <!-- shared dabba logo: a three-tier tiffin on a wire carrier, centred on 0,0 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="dab">
+      <path d="M-17 -4V-20Q-17 -27 -10 -27H10Q17 -27 17 -20V-4" fill="none" stroke="var(--text)" stroke-width="3"/>
+      <rect x="-8" y="-34" width="16" height="5.5" rx="2.75" fill="var(--text)"/>
+      <rect x="-19.5" y="-7" width="3.6" height="31" rx="1.4" fill="var(--text)"/><rect x="15.9" y="-7" width="3.6" height="31" rx="1.4" fill="var(--text)"/>
+      <g fill="var(--text)" stroke="#043d15" stroke-width="1.3" paint-order="stroke">
+        <path d="M-12.5 -12Q-12.5 -21 0 -21Q12.5 -21 12.5 -12Z"/>
+        <rect x="-16" y="-13" width="32" height="3.4" rx="1.6"/>
+        <rect x="-13" y="-9.6" width="26" height="8.6"/>
+        <rect x="-16" y="-1.6" width="32" height="3.4" rx="1.6"/>
+        <rect x="-13" y="1.8" width="26" height="8.6"/>
+        <rect x="-16" y="9.8" width="32" height="3.4" rx="1.6"/>
+        <path d="M-13 13.2H13V20Q13 24 9 24H-9Q-13 24 -13 20Z"/>
+      </g>
+      <g fill="var(--ribbon)"><circle cx="-7" cy="6.1" r="1.4"/><circle cy="6.1" r="1.4"/><circle cx="7" cy="6.1" r="1.4"/></g>
+      <circle cy="-16.5" r="1.6" fill="var(--ribbon)"/>
+    </g>
+  </defs></svg>
+
+
+
+
+
+
+
+    <!-- 3 · stack: giant type filling the screen, left aligned -->
+    <svg class="mark full" data-l="stack" viewBox="0 0 390 844" role="img" aria-label="DabbaDay">
+      <text class="t" x="26" y="320" style="font-size:190px;letter-spacing:-2px">DAB</text>
+      <text class="t" x="26" y="470" style="font-size:190px;letter-spacing:-2px">BA</text>
+      <text class="t mag" x="26" y="620" style="font-size:190px;letter-spacing:-2px">DAY</text>
+      <use href="#dab" transform="translate(300 404) scale(1.7)"/>
+      <text class="tag" x="30" y="680">HOME-COOKED · EVERY DAY</text>
+    </svg>
+
+
+
+
+
+
+
+  </div>
+</main>
+<script>
+const qs=new URLSearchParams(location.search);if(qs.has('export'))document.documentElement.classList.add('export');const lay='stack';(document.querySelector(`.mark[data-l="${lay}"]`)||document.querySelector('.mark[data-l="ribbon"]')).classList.add('on');
+/* shrink the phone frame to fit the window on desktop, so the whole screen is always visible */
+const fit=()=>document.documentElement.style.setProperty('--fit',Math.min(1,(innerHeight-32)/844,(innerWidth-32)/390));
+fit();addEventListener('resize',fit);
+
+</script>
+</body>
+</html>
