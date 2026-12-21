@@ -93,7 +93,8 @@ if(current < 0) current = 2
 
 const when = ({offset, index}) => offset || Math.sign(index - TODAY)
 const art = (m, open) => `assets/${names[m].toLowerCase()}-${open ? 'open' : 'closed'}.png`
-const glossyCards = new URLSearchParams(location.search).get('card-art') === 'glossy'
+// Older installs can still launch the bare meal URL. Rough work opts into the original artwork.
+const glossyCards = new URLSearchParams(location.search).get('card-art') !== 'original'
 // The meal tiffins on the day cards, the calendar, Profile and the balance: realistic photos by default, or the illustrated set.
 // The board's design options switch it (data-tiffins on <html>), as does ?tiffins=illustrated.
 const illustrated = () => document.documentElement.dataset.tiffins === 'illustrated'
@@ -139,7 +140,7 @@ function renderToday(animate){
   marker.Sharing = marker['On the way']
   if(AHEAD) marker[''] = marker.Skipped = '<p class="eta"><b>Tomorrow</b></p>'
   const at = `<p class="wait">At ${meal.time}</p>`
-  const below = {Delivered:`<p class="wait">Today at ${meal.time}</p>`, Donated:at, Pending:`<p class="wait">${AHEAD ? 'Tomorrow' : ['This morning', 'This afternoon', 'Tonight'][current]} at ${meal.time}</p>`, Skipped:'<p class="wait">The meal is in your balance</p>', '':`<p class="wait">Don’t want it? <button class="link" data-do="donate" aria-label="Donate ${name.toLowerCase()}">Donate${icon('donated')}</button></p>`, 'On the way':`<div class="trip${animate ? ' go' : ''}" style="--done:${done / 100}" role="progressbar" aria-label="Delivery progress" aria-valuenow="${done}" aria-valuetext="On the way, ${done}% of the journey done">
+  const below = {Delivered:`<p class="wait">Today at ${meal.time}</p>`, Donated:at, Pending:`<p class="wait">${AHEAD ? 'Tomorrow' : ['This morning', 'This afternoon', 'Tonight'][current]} at ${meal.time}</p>`, Skipped:'<p class="wait">The meal is in your balance</p>', '':`<p class="wait offerGive">Don’t want it? <button class="link" data-do="donate" aria-label="Donate ${name.toLowerCase()}">Donate${icon('donated')}</button></p>`, 'On the way':`<div class="trip${animate ? ' go' : ''}" style="--done:${done / 100}" role="progressbar" aria-label="Delivery progress" aria-valuenow="${done}" aria-valuetext="On the way, ${done}% of the journey done">
       <span class="road"><i></i></span>${meal.status === 'Sharing' ? `<span class="end">${icon('donated')}</span>` : ''}<span class="rider">${icon(glossyCards ? 'courier-scooter' : 'rider')}</span>
     </div>`}
   below.Sharing = below['On the way']
@@ -1376,7 +1377,7 @@ function remPreview(mode, time){
 }
 function remindersCard(){
   const r = reminders[0], now = remMode(r), time = clock(r.time)
-  return `<div class="face prefs reminders${r.on ? '' : ' stopped'}"><div class="remHead"><div><h2 id="remHeading">Review meals for the next day</h2>
+  return `<div class="face prefs reminders${r.on ? '' : ' stopped'}"><div class="remHead"><div><h2 id="remHeading">Meal skip reminder</h2>
       <p class="remNote" id="remNote">${r.on ? remModes.find(m => m.mode === now).note.replace('at TIME every day', `<span class="keep">at ${time} every day</span>`) : 'You won’t get a reminder before skipping closes.'}</p></div>
       <button class="switch" role="switch" aria-checked="${r.on}" data-rem="toggle" aria-labelledby="remHeading" aria-describedby="remNote"></button></div>
     <div class="remModes" role="radiogroup" aria-label="How to remind you"${r.on ? '' : ' aria-disabled="true"'}>${remModes.map(({mode, label}) => `

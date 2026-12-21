@@ -71,6 +71,10 @@ h1 b{font-weight:700}
 .link .icon{width:14px;height:14px;margin-left:4px;vertical-align:-2px;color:#dc4a41}
 .link::after{content:'';position:absolute;inset:-8px -12px -16px}
 [data-meal=breakfast] .link{color:#7d5200}
+/* The offer to donate stays quiet: set further from the time, smaller and lighter, the link only a touch stronger. */
+.wait.offerGive{margin-top:14px;font-size:13px;font-weight:400;opacity:.85}
+.offerGive .link{font-weight:500}
+.offerGive .link .icon{width:12px;height:12px;margin-left:3px;vertical-align:-1px;opacity:.85}
 .trip{position:relative;display:flex;align-items:center;gap:6px;width:calc(100% - min(38vw,152px) - 4px);height:36px;margin-top:auto;margin-bottom:26px}
 .road{flex:1;height:6px;border-radius:6px;background:#fffc;overflow:hidden}
 .road i{display:block;width:calc(var(--done)*100%);height:100%;border-radius:6px;background:var(--strong)}
@@ -291,6 +295,7 @@ i.mark::after{content:'';width:5px;height:5px;border-radius:50%;background:#c1c1
 .three svg{position:absolute;right:2px;bottom:0;width:30px;height:30px;padding:6.500px;border-radius:50%;background:#fff;color:#dc4a41;box-shadow:0 2px 8px #7a2b2029}
 
 .tip p,.impact p{text-wrap:balance}
+.glossy-tip.away p{inline-size:min(calc(100% + 8px),13.5em);text-wrap:pretty}
 
 /* Learn more about donating */
 .impact{display:grid;justify-items:center;padding:10px 0 4px;text-align:center}
@@ -371,7 +376,8 @@ dialog p{color:var(--sub);margin:8px 0 0;font-size:14px}
 /* Manage: a page that slides over home. The calendar lies straight on the surface; only the day's meals get a card. */
 .page{position:absolute;inset:0;z-index:2;overflow-y:auto;scroll-padding-top:calc(var(--bar,46px) + 60px);overscroll-behavior:contain;scrollbar-width:none;padding:46px 20px calc(70px + env(safe-area-inset-bottom));background:var(--ground);visibility:hidden;transform:translateX(100%);transition:transform .42s var(--ease),visibility 0s .42s,--ground .45s var(--ease)}
 /* The calendar covers every meal, so it doesn't change with the one chosen on home: a neutral page, with the app's green for anything to tap. */
-#manage{--ground:#f7f5f2;--wash:#dce9e2;--deep:#17513f;--strong:var(--green);--onStrong:#fff;--solid:#33413b}
+#manage{--ground:#f1f3f2;--wash:#dce9e2;--deep:#17513f;--strong:var(--green);--onStrong:#fff;--solid:#33413b}
+#manage.pausing{--ground:#f7f5f2} /* pausing keeps the earlier warm ground; managing matches Profile */
 #manage .act[data-do=skip]{color:var(--strong)}
 .page::-webkit-scrollbar{display:none}
 main{transition:transform .42s var(--ease)}
@@ -442,11 +448,11 @@ main{transition:transform .42s var(--ease)}
 .prefs .slot span{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--sub)}
 .prefs .slot strong{font-weight:500}
 .prefs .stopped strong{color:var(--sub)}
-.switch{position:relative;flex:none;width:32px;height:18px;margin-right:2px;border-radius:99px;background:#b8bfbb;color:var(--deep);transition:background-color .2s}
-.switch::before{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:transform .25s var(--ease)}
-.switch::after{content:'';position:absolute;inset:-13px -8px}
+.switch{position:relative;flex:none;width:44px;height:26px;margin-right:2px;border-radius:99px;background:#b8bfbb;color:var(--deep);transition:background-color .2s}
+.switch::before{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:transform .25s var(--ease)}
+.switch::after{content:'';position:absolute;inset:-9px -2px}
 .switch[aria-checked=true]{background:#456b5a}
-.switch[aria-checked=true]::before{transform:translateX(14px)}
+.switch[aria-checked=true]::before{transform:translateX(18px)}
 /* Reminders: a list like the meals above, and a sheet to add or change one. */
 .remIcon{grid-area:1/1/3/2;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--wash);color:var(--deep)}
 .remIcon .icon{width:21px;height:21px}
@@ -799,7 +805,7 @@ p.plusOne::after{content:none}
 .split i.ringDone{background:var(--strong)}
 .split i.ringMissed{background:#e08a4f}
 .switch:disabled{opacity:.4;cursor:default}
-/* Review meals for the next day: a switch, then one of two ways, each with a small phone showing what arrives at 8:30 pm. */
+/* The meal skip reminder offers two ways to get the 8:30 pm alert. */
 .remHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .remHead .switch{flex:none}
 .remHead h2{line-height:1.4;text-wrap:balance}
