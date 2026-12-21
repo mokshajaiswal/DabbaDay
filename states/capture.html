@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0}iframe{display:block;margin:0 auto;width:394px;height:852px;border:0}</style>
+<iframe></iframe>
+<script src="states.js"></script>
+<script>
+// Opens one state (?id=) in a phone-sized frame and clicks through to it, for capture.sh to photograph.
+const id = new URLSearchParams(location.search).get('id')
+const [,,, page, steps = []] = FLOWS.flatMap(([, list]) => list).find(state => state[0] === id)
+const frame = document.querySelector('iframe'), wait = ms => new Promise(done => setTimeout(done, ms))
+// Jumps every one-off animation to its end, so nothing is photographed half way. Endless ones can't finish, and stay.
+const finish = doc => doc.getAnimations().forEach(motion => { try{ motion.finish() }catch{} })
+addEventListener('error', e => document.body.dataset.err = e.message)
+addEventListener('unhandledrejection', e => document.body.dataset.err = String(e.reason))
+frame.onload = async () => {
+  const inside = frame.contentDocument
+  inside.head.insertAdjacentHTML('beforeend', '<style>:focus-visible{outline:none!important}</style>') // no focus rings in a mock
+  await wait(1500)
+  for(const step of steps){
+    const scroll = step.startsWith('scroll:'), target = inside.querySelector(scroll ? step.slice(7) : step)
+    if(!target){ document.body.textContent = `Missing: ${step}`; return }
+    scroll ? target.scrollTop = 99999 : target.click()
+    document.body.dataset.log = (document.body.dataset.log || '') + step + '; '
+    await wait(700)
+    finish(inside)
+    await wait(900)
+  }
+  finish(inside)
+  await wait(300)
+  document.title = 'ready'
+}
+frame.src = '../' + page
+</script>

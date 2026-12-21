@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>recording</title>
+<!-- Plays one flow from states/videos.js on a phone-sized page, with a finger showing each tap. record.mjs films it. -->
+<style>
+html,body{margin:0;width:394px;height:852px;overflow:hidden;background:#f2f2f2}
+iframe{display:block;width:394px;height:852px;border:0}
+.tap{position:fixed;z-index:2;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#305d4838;border:2px solid #305d48aa;pointer-events:none;opacity:0;transform:scale(1.4);transition:opacity .25s,transform .25s}
+.tap.show{opacity:1;transform:scale(1)}
+.tap.press{transform:scale(.72);background:#305d4870}
+</style>
+<iframe title="DabbaDay"></iframe><i class="tap"></i>
+<script src="videos.js?v=2"></script>
+<script>
+const wait = ms => new Promise(done => setTimeout(done, ms))
+const id = new URLSearchParams(location.search).get('flow'), [, , page, actions] = VIDEOS.find(v => v[0] === id)
+const frame = document.querySelector('iframe'), tap = document.querySelector('.tap'), log = []
+frame.onload = async () => {
+  const doc = frame.contentDocument
+  doc.head.insertAdjacentHTML('beforeend', '<style>:focus-visible{outline:none!important}</style>')
+  await wait(900)
+  for(const [kind, sel, top] of actions){
+    if(kind === 'open') frame.contentWindow.postMessage('open', '*')
+    if(kind === 'wait') await wait(sel)
+    if(kind === 'scroll') doc.querySelector(sel)?.scrollTo({top, behavior:'smooth'})
+    if(kind === 'card'){ const rail = doc.querySelector(sel), card = rail?.children[top]; if(card) rail.scrollTo({left:card.offsetLeft - rail.firstElementChild.offsetLeft, behavior:'smooth'}); else log.push('no card ' + top) }
+    if(kind.startsWith('tap')){
+      const target = doc.querySelector(sel)
+      if(!target){ log.push('missing ' + sel); continue }
+      const r = target.getBoundingClientRect()
+      tap.style.left = r.left + r.width / 2 + 'px'
+      tap.style.top = r.top + r.height / 2 + 'px'
+      tap.classList.add('show'); await wait(600)
+      tap.classList.add('press'); await wait(160)
+      tap.classList.remove('press'); target.click()
+      await wait(200); tap.classList.remove('show')
+    }
+  }
+  document.body.dataset.log = log.join(' | ')
+  document.title = 'done'
+}
+frame.src = '../' + page
+</script>
